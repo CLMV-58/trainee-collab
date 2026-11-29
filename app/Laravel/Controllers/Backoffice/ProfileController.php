@@ -4,8 +4,10 @@ namespace App\Laravel\Controllers\Backoffice;
 
 use App\Laravel\Requests\PageRequest;
 use App\Laravel\Requests\Backoffice\AdminAccountUpdateRequest;
+use App\Laravel\Requests\Backoffice\AdminChangePasswordRequest;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
@@ -56,6 +58,44 @@ class ProfileController extends Controller
 
             session()->flash('notification-status', "success");
             session()->flash('notification-msg', "Profile successfully updated.");
+            return redirect()->route('backoffice.profile.show');
+        } catch (\Exception $e) {
+            DB::rollback();
+
+            session()->flash('notification-status', "failed");
+            session()->flash('notification-msg', "Server failed. Please try again later.");
+            return redirect()->back();
+        }
+    }
+
+    public function password(PageRequest $request)
+    {
+        $this->data['record'] = Auth('admin')->user();
+
+        return view('backoffice.profile.password', $this->data);
+    }
+
+    public function updatePassword(AdminChangePasswordRequest $request)
+    {
+        $admin = Auth('admin')->user();
+
+        // Require administrator's current password verification
+        if (!Hash::check($request->input('current_password'), $admin->password)) {
+            return redirect()->back()
+                ->withErrors(['current_password' => 'The current password you provided is incorrect.'])
+                ->withInput();
+        }
+
+        DB::beginTransaction();
+
+        try {
+            $admin->password = Hash::make($request->input('password'));
+            $admin->save();
+
+            DB::commit();
+
+            session()->flash('notification-status', "success");
+            session()->flash('notification-msg', "Password successfully updated.");
             return redirect()->route('backoffice.profile.show');
         } catch (\Exception $e) {
             DB::rollback();

@@ -36,6 +36,7 @@
                         </div>
                     </div>
 
+                    {{--
                     <a href="{{ route('backoffice.admin_account_management.password', $record->id) }}"
                         class="btn btn-sm btn-outline-warning d-inline-flex align-items-center justify-content-center gap-1 flex-shrink-0">
                         <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
@@ -44,6 +45,7 @@
                         </svg>
                         <span>Change Password</span>
                     </a>
+                    --}}
                 </div>
 
                 <form action="{{ route('backoffice.admin_account_management.update', $record->id) }}" method="POST">

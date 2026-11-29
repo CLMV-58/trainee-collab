@@ -52,6 +52,7 @@ class AdminAccountManagementController extends Controller
         }
     }
 
+    /*
     public function password(PageRequest $request, $id = null)
     {
         $this->data['record'] = Admin::findOrFail($id);
@@ -80,6 +81,7 @@ class AdminAccountManagementController extends Controller
             return redirect()->back();
         }
     }
+    */
 
     public function show(PageRequest $request, $id = null)
     {
