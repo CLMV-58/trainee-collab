@@ -43,7 +43,7 @@
                                     Current Password
                                 </label>
                                 <input type="password" class="form-control @error('current_password') is-invalid @enderror"
-                                    id="current_password" name="current_password" placeholder="Enter your current password" required>
+                                    id="current_password" name="current_password" placeholder="Enter your current password">
                                 @if ($errors->first('current_password'))
                                     <div class="text-danger small mt-1">{{ $errors->first('current_password') }}</div>
                                 @endif
@@ -54,7 +54,7 @@
                                     New Password
                                 </label>
                                 <input type="password" class="form-control @error('password') is-invalid @enderror"
-                                    id="password" name="password" placeholder="Enter new password (min. 8 characters)" required>
+                                    id="password" name="password" placeholder="Enter new password (min. 8 characters)">
                                 @if ($errors->first('password'))
                                     <div class="text-danger small mt-1">{{ $errors->first('password') }}</div>
                                 @endif
@@ -68,7 +68,7 @@
                                 <input type="password"
                                     class="form-control @error('password_confirmation') is-invalid @enderror"
                                     id="password_confirmation" name="password_confirmation"
-                                    placeholder="Re-enter new password" required>
+                                    placeholder="Re-enter new password">
                             </div>
                         </div>
 

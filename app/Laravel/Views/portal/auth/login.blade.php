@@ -82,6 +82,7 @@
                         </div>
                     </div>
 
+                    {{--
                     <div class="card-footer bg-white text-center py-3">
                         <small class="text-body-secondary">
                             Don't have an account?
@@ -89,6 +90,7 @@
                                 here</a>
                         </small>
                     </div>
+                    --}}
                 </form>
             </div>
         </div>

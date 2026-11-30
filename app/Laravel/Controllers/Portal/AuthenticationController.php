@@ -47,6 +47,7 @@ class AuthenticationController extends Controller
         return redirect()->back()->withInput($request->only('email'));
     }
 
+    /*
     public function register(PageRequest $request)
     {
         $this->data['page_title'] = "Register Page";
@@ -76,4 +77,5 @@ class AuthenticationController extends Controller
             return redirect()->back();
         }
     }
+    */
 }

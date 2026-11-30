@@ -5,6 +5,7 @@ namespace App\Laravel\Controllers\Backoffice;
 use App\Laravel\Requests\PageRequest;
 use App\Laravel\Models\User;
 use Illuminate\Support\Facades\DB;
+use App\Laravel\Requests\Backoffice\UserAccountCreateRequest;
 use App\Laravel\Requests\Backoffice\UserAccountUpdateRequest;
 use App\Laravel\Requests\Backoffice\UserAccountPasswordRequest;
 
@@ -20,6 +21,36 @@ class UserAccountManagementController extends Controller
         $this->data['records'] = User::paginate(10);
 
         return view('backoffice.user-account-management.index', $this->data);
+    }
+
+    public function create(PageRequest $request)
+    {
+        return view('backoffice.user-account-management.create', $this->data);
+    }
+
+    public function store(UserAccountCreateRequest $request)
+    {
+        DB::beginTransaction();
+
+        try {
+            $user = new User();
+            $user->name = strtoupper($request->input('name'));
+            $user->email = strtolower($request->input('email'));
+            $user->password = bcrypt($request->input('password'));
+            $user->save();
+
+            DB::commit();
+
+            session()->flash('notification-status', "success");
+            session()->flash('notification-msg', "User account successfully created.");
+            return redirect()->route('backoffice.user_account_management.index');
+        } catch (\Exception $e) {
+            DB::rollback();
+
+            session()->flash('notification-status', "failed");
+            session()->flash('notification-msg', "Server failed. Please try again later.");
+            return redirect()->back()->withInput();
+        }
     }
 
     public function edit(PageRequest $request, $id = null)
