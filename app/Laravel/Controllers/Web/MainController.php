@@ -71,7 +71,7 @@ class MainController extends Controller
     public function index(PageRequest $request)
     {
         $this->data['page_title'] = 'Home Page';
-        $this->data['home'] = CMS::home(Auth::guard('user')->id());
+        $this->data['home'] = CMS::home();
         $this->data['articles'] = $this->visibleArticles();
 
         return view('web.home', $this->data);
@@ -80,7 +80,7 @@ class MainController extends Controller
     public function about(PageRequest $request)
     {
         $this->data['page_title'] = 'About Page';
-        $this->data['about'] = CMS::about(Auth::guard('user')->id());
+        $this->data['about'] = CMS::about();
 
         return view('web.about', $this->data);
     }
@@ -88,7 +88,7 @@ class MainController extends Controller
     public function contact(PageRequest $request)
     {
         $this->data['page_title'] = 'Contact Page';
-        $this->data['contact'] = CMS::contact(Auth::guard('user')->id());
+        $this->data['contact'] = CMS::contact();
 
         return view('web.contact', $this->data);
     }

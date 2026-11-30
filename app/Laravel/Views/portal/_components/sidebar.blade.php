@@ -38,6 +38,7 @@
                     CMS Modules
                 </li>
 
+                {{--
                 <li class="nav-item">
                     <a href="{{ route('portal.cms.home') }}" title="Home Page"
                         class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('portal.cms.home*') ? 'active fw-semibold' : 'text-dark' }}"
@@ -77,6 +78,7 @@
                         <span class="sidebar-text">Contact Us</span>
                     </a>
                 </li>
+                --}}
 
                 <li class="nav-item">
                     <a href="{{ route('portal.cms.articles') }}" title="Articles"

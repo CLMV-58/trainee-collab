@@ -183,6 +183,7 @@
                                                 style="width: 30px; height: 30px;">&#8599;</span>
                                         </a>
 
+                                        {{--
                                         <a href="{{ route('portal.cms.home') }}"
                                             class="p-3 rounded-3 text-decoration-none d-flex justify-content-between align-items-center border"
                                             style="background-color: honeydew;">
@@ -196,6 +197,7 @@
                                                 class="bg-white text-dark rounded-circle border d-inline-flex align-items-center justify-content-center flex-shrink-0"
                                                 style="width: 30px; height: 30px;">&#8594;</span>
                                         </a>
+                                        --}}
                                     </div>
                                 </div>
                             </div>

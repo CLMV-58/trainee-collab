@@ -20,6 +20,7 @@ Route::group([
 
         include app_path("Laravel/Routes/Backoffice/AdminAccountManagement.php");
         include app_path("Laravel/Routes/Backoffice/UserAccountManagement.php");
+        include app_path("Laravel/Routes/Backoffice/CMS.php");
         include app_path("Laravel/Routes/Backoffice/Profile.php");
     });
 });

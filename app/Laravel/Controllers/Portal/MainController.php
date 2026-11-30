@@ -15,14 +15,15 @@ class MainController extends Controller
         $userId = Auth::guard('user')->id();
         $this->data['page_title'] = 'Dashboard';
         $this->data['stats'] = [
-            'editable_pages' => 3,
+            'editable_pages' => 1,
             'published_articles' => Article::where('user_id', $userId)->count(),
             'site_status' => 'Live',
         ];
         $this->data['cms_pages'] = [
-            ['title' => 'Home Page', 'subtitle' => 'Main landing page', 'route_path' => '/', 'sections' => 'Hero, highlights, articles', 'preview_route' => 'web.home', 'edit_route' => 'portal.cms.home'],
-            ['title' => 'About Page', 'subtitle' => 'Organization information', 'route_path' => '/about', 'sections' => 'Heading, mission, team', 'preview_route' => 'web.about', 'edit_route' => 'portal.cms.about'],
-            ['title' => 'Contact Page', 'subtitle' => 'Contact details', 'route_path' => '/contact', 'sections' => 'Form, address, social links', 'preview_route' => 'web.contact', 'edit_route' => 'portal.cms.contact'],
+            // ['title' => 'Home Page', 'subtitle' => 'Main landing page', 'route_path' => '/', 'sections' => 'Hero, highlights, articles', 'preview_route' => 'web.home', 'edit_route' => 'portal.cms.home'],
+            // ['title' => 'About Page', 'subtitle' => 'Organization information', 'route_path' => '/about', 'sections' => 'Heading, mission, team', 'preview_route' => 'web.about', 'edit_route' => 'portal.cms.about'],
+            // ['title' => 'Contact Page', 'subtitle' => 'Contact details', 'route_path' => '/contact', 'sections' => 'Form, address, social links', 'preview_route' => 'web.contact', 'edit_route' => 'portal.cms.contact'],
+            ['title' => 'Articles', 'subtitle' => 'Manage your articles', 'route_path' => '/articles', 'sections' => 'Title, summary, content, image', 'preview_route' => 'web.articles', 'edit_route' => 'portal.cms.articles'],
         ];
         $this->data['recent_articles'] = Article::where('user_id', $userId)
             ->orderByDesc('updated_at')

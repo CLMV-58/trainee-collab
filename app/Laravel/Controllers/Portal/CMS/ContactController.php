@@ -2,6 +2,7 @@
 
 namespace App\Laravel\Controllers\Portal\CMS;
 
+/*
 use App\Laravel\Controllers\Portal\Controller;
 use App\Laravel\Requests\PageRequest;
 use App\Laravel\Requests\Portal\CMS\ContactRequest;
@@ -56,3 +57,4 @@ class ContactController extends Controller
         }
     }
 }
+*/

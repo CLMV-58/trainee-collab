@@ -34,29 +34,20 @@ class CMS extends Model
 
     public static function home(?int $userId = null): ?CMSHome
     {
-        if ($userId === null) {
-            return null;
-        }
-
-        return (new CMSHome)->newQuery()->where('user_id', $userId)->first();
+        // Global CMS: returns the active CMS configuration regardless of individual user
+        return (new CMSHome)->newQuery()->first();
     }
 
     public static function about(?int $userId = null): ?CMSAbout
     {
-        if ($userId === null) {
-            return null;
-        }
-
-        return (new CMSAbout)->newQuery()->where('user_id', $userId)->first();
+        // Global CMS: returns the active CMS configuration regardless of individual user
+        return (new CMSAbout)->newQuery()->first();
     }
 
     public static function contact(?int $userId = null): ?CMSContact
     {
-        if ($userId === null) {
-            return null;
-        }
-
-        return (new CMSContact)->newQuery()->where('user_id', $userId)->first();
+        // Global CMS: returns the active CMS configuration regardless of individual user
+        return (new CMSContact)->newQuery()->first();
     }
 }
 
