@@ -23,39 +23,57 @@
                         <div class="card-body p-4 p-md-5">
                             <h5 class="fw-bold text-dark mb-4">Send a Message</h5>
 
-                            <form action="#" method="POST">
+                            <form action="{{ route('web.contact.store') }}" method="POST">
                                 @csrf
 
                                 <div class="row g-3 mb-3">
                                     <div class="col-md-6 text-start">
                                         <label for="name"
                                             class="form-label fw-semibold text-secondary small text-uppercase">Name</label>
-                                        <input type="text" class="form-control bg-white border-secondary border-opacity-25"
-                                            id="name" name="name" placeholder="Enter your name here" required>
+                                        <input type="text" class="form-control bg-white border-secondary border-opacity-25 @error('name') is-invalid @enderror"
+                                            id="name" name="name" placeholder="Enter your name here" value="{{ old('name') }}">
+                                        @error('name')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
                                     </div>
 
                                     <div class="col-md-6 text-start">
                                         <label for="email"
                                             class="form-label fw-semibold text-secondary small text-uppercase">Email</label>
-                                        <input type="email" class="form-control bg-white border-secondary border-opacity-25"
+                                        <input type="email" class="form-control bg-white border-secondary border-opacity-25 @error('email') is-invalid @enderror"
                                             id="email" name="email" placeholder="Enter email here"
-                                            value="{{ old('email') }}" required>
+                                            value="{{ old('email') }}">
+                                        @error('email')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
                                     </div>
+                                </div>
+
+                                <div class="mb-3 text-start">
+                                    <label for="subject"
+                                        class="form-label fw-semibold text-secondary small text-uppercase">Subject (Optional)</label>
+                                    <input type="text" class="form-control bg-white border-secondary border-opacity-25 @error('subject') is-invalid @enderror"
+                                        id="subject" name="subject" placeholder="Enter subject" value="{{ old('subject') }}">
+                                    @error('subject')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
                                 </div>
 
                                 <div class="mb-4 text-start">
                                     <label for="content"
                                         class="form-label fw-semibold text-secondary small text-uppercase">Message</label>
-                                    <textarea class="form-control bg-white border-secondary border-opacity-25" id="content"
-                                        name="content" rows="5" placeholder="Write your message here..."
-                                        required></textarea>
+                                    <textarea class="form-control bg-white border-secondary border-opacity-25 @error('content') is-invalid @enderror" id="content"
+                                        name="content" rows="5" placeholder="Write your message here...">{{ old('content') }}</textarea>
+                                    @error('content')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
                                 </div>
 
                                 <div class="d-flex justify-content-end gap-2">
                                     <a href="{{ route('web.about') }}" class="btn btn-outline-secondary">
                                         Cancel
                                     </a>
-                                    <button type="submit" class="btn btn-primary px-4">
+                                    <button type="submit" class="btn submit-btn btn-primary px-4">
                                         Send Message
                                     </button>
                                 </div>
@@ -150,4 +168,32 @@
             background-color: seashell;
         }
     </style>
+@endsection
+
+@section('page-scripts')
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const submitBtn = document.querySelector('.submit-btn');
+            const form = submitBtn.closest('form');
+
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "Do you want to send this message?",
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, send message!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+            });
+        });
+    </script>
 @endsection

@@ -4,8 +4,11 @@ namespace App\Laravel\Controllers\Web;
 
 use App\Laravel\Models\Article;
 use App\Laravel\Models\CMS;
+use App\Laravel\Models\ContactMessage;
 use App\Laravel\Requests\PageRequest;
+use App\Laravel\Requests\Web\ContactMessageRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class MainController extends Controller
 {
@@ -93,6 +96,32 @@ class MainController extends Controller
         return view('web.contact', $this->data);
     }
 
+    public function submitContact(ContactMessageRequest $request)
+    {
+        DB::beginTransaction();
+
+        try {
+            $message = new ContactMessage();
+            $message->name = strip_tags($request->input('name'));
+            $message->email = strtolower(trim($request->input('email')));
+            $message->subject = $request->filled('subject') ? strip_tags($request->input('subject')) : null;
+            $message->content = strip_tags($request->input('content'));
+            $message->save();
+
+            DB::commit();
+
+            session()->flash('notification-status', 'success');
+            session()->flash('notification-msg', 'Your message has been sent! We will get back to you soon.');
+            return redirect()->route('web.contact');
+        } catch (\Exception $e) {
+            DB::rollback();
+
+            session()->flash('notification-status', 'failed');
+            session()->flash('notification-msg', 'Unable to send your message right now. Please try again later.');
+            return redirect()->back()->withInput();
+        }
+    }
+
     public function article(PageRequest $request, $id = null)
     {
         $this->data['page_title'] = 'Article Page';
@@ -131,7 +160,14 @@ class MainController extends Controller
     {
         $this->data['page_title'] = 'Articles Page';
         $search = strtolower(trim((string) $request->query('search')));
+        $filter = strtolower(trim((string) $request->query('filter', 'all')));
         $articles = collect($this->visibleArticles());
+
+        if ($filter === 'featured') {
+            $articles = $articles->filter(fn(array $article) => !empty($article['is_featured']));
+        } elseif ($filter === 'recent') {
+            $articles = $articles->sortByDesc(fn(array $article) => $article['published_at'] ?? '');
+        }
 
         if ($search !== '') {
             $articles = $articles->filter(function (array $article) use ($search) {
@@ -142,6 +178,7 @@ class MainController extends Controller
 
         $this->data['articles'] = $articles->values()->all();
         $this->data['search'] = $search;
+        $this->data['filter'] = $filter;
 
         return view('web.articles', $this->data);
     }
@@ -192,6 +229,7 @@ class MainController extends Controller
             'image' => $image,
             'author' => $author,
             'published_at' => $article->created_at?->format('Y-m-d') ?? '',
+            'is_featured' => (bool) $article->is_featured,
             'is_user_article' => true,
         ];
     }

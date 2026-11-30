@@ -11,6 +11,20 @@
                     Explore our collection of published articles, tutorials, and editorial stories curated for readers and
                     contributors.
                 </p>
+                <div class="d-flex justify-content-center gap-2 mt-4">
+                    <a href="{{ route('web.articles', array_filter(['filter' => 'all', 'search' => $search ?? ''])) }}"
+                        class="btn btn-sm {{ ($filter ?? 'all') === 'all' ? 'btn-primary' : 'btn-outline-primary' }}">
+                        All Articles
+                    </a>
+                    <a href="{{ route('web.articles', array_filter(['filter' => 'featured', 'search' => $search ?? ''])) }}"
+                        class="btn btn-sm {{ ($filter ?? 'all') === 'featured' ? 'btn-primary' : 'btn-outline-primary' }}">
+                        Featured Articles
+                    </a>
+                    <a href="{{ route('web.articles', array_filter(['filter' => 'recent', 'search' => $search ?? ''])) }}"
+                        class="btn btn-sm {{ ($filter ?? 'all') === 'recent' ? 'btn-primary' : 'btn-outline-primary' }}">
+                        Recent Articles
+                    </a>
+                </div>
             </div>
 
             <div class="row g-4">
@@ -24,10 +38,16 @@
                             </a>
                             <div class="card-body d-flex flex-column p-4">
                                 <div class="d-flex align-items-center justify-content-between text-muted small mb-2">
-                                    <span class="badge bg-primary-subtle text-primary">Editorial</span>
+                                    <div>
+                                        <span class="badge bg-primary-subtle text-primary">Editorial</span>
+                                        @if (!empty($article['is_featured']))
+                                            <span class="badge bg-warning-subtle text-warning border border-warning-subtle">Featured</span>
+                                        @endif
+                                    </div>
                                     <span>{{ $article['published_at'] ?? 'June 10, 2026' }}</span>
                                 </div>
-                                <h5 class="card-title fw-bold text-dark mb-2">{{ $article['title'] }}</h5>
+                                <h5 class="card-title fw-bold text-dark mb-1">{{ $article['title'] }}</h5>
+                                <p class="text-muted small mb-2">By {{ $article['author'] ?? 'Unknown Author' }}</p>
                                 <p class="card-text text-secondary small mb-4 flex-grow-1">
                                     {{ Str::limit($article['summary'], 125) }}
                                 </p>
