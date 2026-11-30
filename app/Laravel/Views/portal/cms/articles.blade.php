@@ -45,6 +45,13 @@
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" value="1" id="new-featured" name="is_featured"
+                            {{ old('is_featured') ? 'checked' : '' }}>
+                        <label class="form-check-label fw-semibold" for="new-featured">
+                            Mark as Featured Article
+                        </label>
+                    </div>
                     <button type="submit" class="btn btn-primary">Create Article</button>
                 </div>
             </form>
@@ -67,6 +74,16 @@
                                     alt="{{ $article->name }}" class="rounded object-fit-cover" width="160" height="120">
                             @endif
                             <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge {{ ($article->status ?? 'active') === 'active' ? 'bg-success-subtle text-success border border-success-subtle' : 'bg-secondary-subtle text-secondary border border-secondary-subtle' }}">
+                                        {{ ucfirst($article->status ?? 'active') }}
+                                    </span>
+                                    @if ($article->is_featured)
+                                        <span class="badge bg-warning-subtle text-warning border border-warning-subtle">
+                                            Featured
+                                        </span>
+                                    @endif
+                                </div>
                                 <div class="mb-3">
                                     <label for="name-{{ $article->id }}" class="form-label fw-semibold">Title</label>
                                     <input id="name-{{ $article->id }}" name="name" value="{{ $article->name }}"
@@ -84,6 +101,14 @@
                                     <label for="image-{{ $article->id }}" class="form-label fw-semibold">Replace image (optional)</label>
                                     <input id="image-{{ $article->id }}" type="file" name="image" accept=".jpg,.jpeg,.png"
                                         class="form-control">
+                                </div>
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" value="1"
+                                        id="featured-{{ $article->id }}" name="is_featured"
+                                        {{ $article->is_featured ? 'checked' : '' }}>
+                                    <label class="form-check-label fw-semibold" for="featured-{{ $article->id }}">
+                                        Mark as Featured Article
+                                    </label>
                                 </div>
                                 <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
                             </div>

@@ -98,16 +98,22 @@ class MainController extends Controller
         $this->data['page_title'] = 'Article Page';
 
         if (preg_match('/^user-(\d+)$/D', (string) $id, $matches) === 1) {
+            /*
             $user = Auth::guard('user')->user();
             $article = $user
                 ? Article::where('user_id', $user->id)->whereKey((int) $matches[1])->first()
                 : null;
+            */
+            $article = Article::with('user')
+                ->where('status', 'active')
+                ->whereKey((int) $matches[1])
+                ->first();
 
             if (! $article) {
                 abort(404);
             }
 
-            $this->data['article'] = $this->formatUserArticle($article, $user->name);
+            $this->data['article'] = $this->formatUserArticle($article, $article->user->name ?? 'Unknown Author');
         } elseif (ctype_digit((string) $id)) {
             $this->data['article'] = collect($this->data['articles'])->firstWhere('id', (int) $id);
 
@@ -142,6 +148,7 @@ class MainController extends Controller
 
     private function visibleArticles(): array
     {
+        /*
         $user = Auth::guard('user')->user();
 
         if (! $user) {
@@ -155,6 +162,16 @@ class MainController extends Controller
             ->all();
 
         return array_merge($this->data['articles'], $userArticles);
+        */
+
+        $dbArticles = Article::with('user')
+            ->where('status', 'active')
+            ->orderByDesc('created_at')
+            ->get()
+            ->map(fn(Article $article) => $this->formatUserArticle($article, $article->user->name ?? 'Unknown Author'))
+            ->all();
+
+        return array_merge($dbArticles, $this->data['articles']);
     }
 
     private function formatUserArticle(Article $article, string $author): array

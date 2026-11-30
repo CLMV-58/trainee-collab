@@ -27,6 +27,8 @@ class ArticleController extends Controller
         $article->user_id = Auth::guard('user')->id();
         $article->name = $request->input('name');
         $article->description = $request->input('description');
+        $article->status = 'active';
+        $article->is_featured = $request->boolean('is_featured');
 
         $this->setArticleImage($article, $request);
         $article->save();
@@ -45,6 +47,7 @@ class ArticleController extends Controller
 
         $article->name = $request->input('name');
         $article->description = $request->input('description');
+        $article->is_featured = $request->boolean('is_featured');
 
         $this->setArticleImage($article, $request);
         $article->save();

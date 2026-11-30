@@ -1,0 +1,120 @@
+@extends('backoffice._layouts.main')
+
+@section('content')
+    @php
+        $totalRecords = method_exists($records, 'total') ? $records->total() : $records->count();
+    @endphp
+    <div class="container py-4 py-md-5">
+        <div class="mb-4">
+            <div class="d-flex align-items-center gap-2">
+                <h3 class="mb-0 fw-bold text-dark">Article Status Management</h3>
+                <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle">
+                    {{ $totalRecords }} {{ Str::plural('Article', $totalRecords) }}
+                </span>
+            </div>
+            <p class="text-muted small mb-0 mt-1">Moderate articles by activating or deactivating their public visibility.</p>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light text-uppercase small text-muted">
+                            <tr>
+                                <th scope="col" class="ps-4" style="width: 60px;">#</th>
+                                <th scope="col">Article Title</th>
+                                <th scope="col">Author</th>
+                                <th scope="col">Created Date</th>
+                                <th scope="col">Status</th>
+                                <th scope="col" class="text-end pe-4">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse ($records as $index => $record)
+                                <tr>
+                                    <td class="ps-4 text-muted">
+                                        {{ ($records->currentPage() - 1) * $records->perPage() + $index + 1 }}
+                                    </td>
+                                    <td class="fw-semibold text-dark">{{ $record->name }}</td>
+                                    <td class="text-secondary">{{ $record->user->name ?? 'Unknown Author' }}</td>
+                                    <td class="text-secondary small">
+                                        {{ $record->created_at ? $record->created_at->format('M d, Y h:i A') : 'N/A' }}
+                                    </td>
+                                    <td>
+                                        @if ($record->status === 'active')
+                                            <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">
+                                                Active
+                                            </span>
+                                        @else
+                                            <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-2 py-1">
+                                                Inactive
+                                            </span>
+                                        @endif
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <form action="{{ route('backoffice.article_status_management.toggle', $record->id) }}"
+                                            method="POST" class="d-inline m-0 toggle-status-form"
+                                            data-title="{{ $record->name }}"
+                                            data-action="{{ $record->status === 'active' ? 'deactivate' : 'activate' }}">
+                                            @csrf
+                                            @if ($record->status === 'active')
+                                                <button type="submit" class="btn btn-sm btn-outline-warning">
+                                                    Deactivate
+                                                </button>
+                                            @else
+                                                <button type="submit" class="btn btn-sm btn-outline-success">
+                                                    Activate
+                                                </button>
+                                            @endif
+                                        </form>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="6" class="text-center py-5 text-muted">
+                                        <div class="fw-semibold mb-1">No articles found</div>
+                                        <div class="small">Articles created by portal users will appear here for moderation.</div>
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            @if ($records->hasPages())
+                <div class="card-footer bg-white py-3">
+                    {{ $records->links() }}
+                </div>
+            @endif
+        </div>
+    </div>
+@endsection
+
+@section('page-scripts')
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.toggle-status-form').forEach(form => {
+                form.addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    const title = this.dataset.title || 'this article';
+                    const action = this.dataset.action || 'update';
+
+                    Swal.fire({
+                        title: 'Are you sure?',
+                        text: `Do you want to ${action} "${title}"?`,
+                        icon: 'question',
+                        showCancelButton: true,
+                        confirmButtonColor: '#3085d6',
+                        cancelButtonColor: '#6c757d',
+                        confirmButtonText: `Yes, ${action}!`
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            this.submit();
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+@endsection
