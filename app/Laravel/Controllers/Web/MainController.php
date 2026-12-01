@@ -172,7 +172,8 @@ class MainController extends Controller
         if ($search !== '') {
             $articles = $articles->filter(function (array $article) use ($search) {
                 return str_contains(strtolower($article['title']), $search)
-                    || str_contains(strtolower($article['summary']), $search);
+                    || str_contains(strtolower($article['summary']), $search)
+                    || str_contains(strtolower((string) ($article['author'] ?? '')), $search);
             });
         }
 

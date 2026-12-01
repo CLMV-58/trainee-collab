@@ -68,7 +68,9 @@
               <a href="{{ route('portal.auth.login') }}" class="btn btn-outline-secondary btn-sm flex-fill text-nowrap">Sign
                 In</a>
             @endif
-            <a href="{{ route('portal.auth.register') }}" class="btn btn-primary btn-sm flex-fill text-nowrap">Sign Up</a>
+            @if (Route::has('portal.auth.register'))
+              <a href="{{ route('portal.auth.register') }}" class="btn btn-primary btn-sm flex-fill text-nowrap">Sign Up</a>
+            @endif
           @endauth
         </div>
       </div>

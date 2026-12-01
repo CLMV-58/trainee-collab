@@ -26,6 +26,7 @@
                                 <th scope="col">Author</th>
                                 <th scope="col">Created Date</th>
                                 <th scope="col">Status</th>
+                                <th scope="col">Featured</th>
                                 <th scope="col" class="text-end pe-4">Action</th>
                             </tr>
                         </thead>
@@ -51,27 +52,55 @@
                                             </span>
                                         @endif
                                     </td>
+                                    <td>
+                                        @if ($record->is_featured)
+                                            <span class="badge bg-warning-subtle text-warning border border-warning-subtle px-2 py-1">
+                                                Featured
+                                            </span>
+                                        @else
+                                            <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-2 py-1">
+                                                Not featured
+                                            </span>
+                                        @endif
+                                    </td>
                                     <td class="text-end pe-4">
-                                        <form action="{{ route('backoffice.article_status_management.toggle', $record->id) }}"
-                                            method="POST" class="d-inline m-0 toggle-status-form"
-                                            data-title="{{ $record->name }}"
-                                            data-action="{{ $record->status === 'active' ? 'deactivate' : 'activate' }}">
-                                            @csrf
-                                            @if ($record->status === 'active')
-                                                <button type="submit" class="btn btn-sm btn-outline-warning">
-                                                    Deactivate
-                                                </button>
-                                            @else
-                                                <button type="submit" class="btn btn-sm btn-outline-success">
-                                                    Activate
-                                                </button>
-                                            @endif
-                                        </form>
+                                        <div class="d-inline-flex align-items-center gap-2">
+                                            <form action="{{ route('backoffice.article_status_management.toggle', $record->id) }}"
+                                                method="POST" class="d-inline m-0 toggle-status-form"
+                                                data-title="{{ $record->name }}"
+                                                data-action="{{ $record->status === 'active' ? 'deactivate' : 'activate' }}">
+                                                @csrf
+                                                @if ($record->status === 'active')
+                                                    <button type="submit" class="btn btn-sm btn-outline-warning">
+                                                        Deactivate
+                                                    </button>
+                                                @else
+                                                    <button type="submit" class="btn btn-sm btn-outline-success">
+                                                        Activate
+                                                    </button>
+                                                @endif
+                                            </form>
+                                            <form action="{{ route('backoffice.article_status_management.toggle_featured', $record->id) }}"
+                                                method="POST" class="d-inline m-0 toggle-featured-form"
+                                                data-title="{{ $record->name }}"
+                                                data-action="{{ $record->is_featured ? 'remove from featured' : 'mark as featured' }}">
+                                                @csrf
+                                                @if ($record->is_featured)
+                                                    <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                                        Remove featured
+                                                    </button>
+                                                @else
+                                                    <button type="submit" class="btn btn-sm btn-outline-primary">
+                                                        Mark featured
+                                                    </button>
+                                                @endif
+                                            </form>
+                                        </div>
                                     </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="6" class="text-center py-5 text-muted">
+                                    <td colspan="7" class="text-center py-5 text-muted">
                                         <div class="fw-semibold mb-1">No articles found</div>
                                         <div class="small">Articles created by portal users will appear here for moderation.</div>
                                     </td>
@@ -94,7 +123,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            document.querySelectorAll('.toggle-status-form').forEach(form => {
+            document.querySelectorAll('.toggle-status-form, .toggle-featured-form').forEach(form => {
                 form.addEventListener('submit', function (event) {
                     event.preventDefault();
                     const title = this.dataset.title || 'this article';

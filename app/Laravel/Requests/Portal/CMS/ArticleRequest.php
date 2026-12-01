@@ -14,7 +14,6 @@ class ArticleRequest extends RequestManager
             'name' => "required|between:2,30|regex:/^[A-Za-z0-9'-. \s]+$/",
             'description' => 'required|string|min:2',
             'image' => ($isUpdate ? 'nullable' : 'required') . '|mimetypes:image/jpeg,image/jpg,image/png,image/pjpeg|max:5000',
-            'is_featured' => 'nullable|boolean',
         ];
     }
 

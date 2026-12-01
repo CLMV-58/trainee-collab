@@ -45,13 +45,6 @@
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
-                    <div class="form-check mb-3">
-                        <input class="form-check-input" type="checkbox" value="1" id="new-featured" name="is_featured"
-                            {{ old('is_featured') ? 'checked' : '' }}>
-                        <label class="form-check-label fw-semibold" for="new-featured">
-                            Mark as Featured Article
-                        </label>
-                    </div>
                     <button type="submit" class="btn btn-primary">Create Article</button>
                 </div>
             </form>
@@ -101,14 +94,6 @@
                                     <label for="image-{{ $article->id }}" class="form-label fw-semibold">Replace image (optional)</label>
                                     <input id="image-{{ $article->id }}" type="file" name="image" accept=".jpg,.jpeg,.png"
                                         class="form-control">
-                                </div>
-                                <div class="form-check mb-3">
-                                    <input class="form-check-input" type="checkbox" value="1"
-                                        id="featured-{{ $article->id }}" name="is_featured"
-                                        {{ $article->is_featured ? 'checked' : '' }}>
-                                    <label class="form-check-label fw-semibold" for="featured-{{ $article->id }}">
-                                        Mark as Featured Article
-                                    </label>
                                 </div>
                                 <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
                             </div>

@@ -44,4 +44,21 @@ class ArticleStatusController extends Controller
             return redirect()->back();
         }
     }
+
+    public function toggleFeatured(PageRequest $request, $id = null)
+    {
+        $article = Article::findOrFail($id);
+        $article->is_featured = ! (bool) $article->is_featured;
+        $article->save();
+
+        session()->flash('notification-status', 'success');
+        session()->flash(
+            'notification-msg',
+            $article->is_featured
+                ? 'Article successfully marked as featured.'
+                : 'Article successfully removed from featured articles.'
+        );
+
+        return redirect()->route('backoffice.article_status_management.index');
+    }
 }
