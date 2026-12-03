@@ -46,11 +46,6 @@ class Admin extends Authenticatable implements JWTSubject
         'remember_token',
     ];
 
-    public function getAuthIdentifierName()
-    {
-        return 'email';
-    }
-
     public function getAuthPasswordName()
     {
         return 'password';

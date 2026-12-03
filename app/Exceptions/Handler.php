@@ -5,20 +5,16 @@ namespace App\Exceptions;
 use App\Laravel\Traits\ResponseGenerator;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Foundation\Configuration\Exceptions;
-use PHPUnit\Event\Code\Throwable;
 
 class Handler extends ExceptionHandler
 {
     use ResponseGenerator;
+
     public static function registerInExceptions(Exceptions $exceptions): void
     {
-        $exceptions->renderable(function (Throwable $exception, $request) {
-            $api_response = false;
-            if (in_array(strtolower($request->segment(1)), ["api", "wh"]) == "api" or $request->header('host') == env("API_URL", "")) {
-                $api_response = true;
-            }
-
-            dd($exception);
+        $exceptions->renderable(function (\Throwable $exception, $request) {
+            $api_response = $request->is('api/*')
+                || $request->header('host') === env('API_URL', '');
 
             switch (get_class($exception)) {
                 case "libphonenumber\NumberParseException":
@@ -165,9 +161,9 @@ class Handler extends ExceptionHandler
                         }
 
                         return response()->view("custom::errors.503", [], 503);
-                    } else {
-                        dd($exception);
                     }
+
+                    return null;
             }
 
             callback:

@@ -70,6 +70,12 @@
                     </div>
                 @endforelse
             </div>
+
+            @if ($articles->hasPages())
+                <div class="d-flex justify-content-center mt-5">
+                    {{ $articles->links('pagination::bootstrap-5') }}
+                </div>
+            @endif
         </div>
     </main>
 @endsection

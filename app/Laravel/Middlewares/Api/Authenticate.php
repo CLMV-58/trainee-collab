@@ -4,6 +4,7 @@ namespace App\Laravel\Middlewares\Api;
 
 use App\Laravel\Traits\ResponseGenerator;
 use Helper;
+use Illuminate\Auth\AuthenticationException;
 use PHPOpenSourceSaver\JWTAuth\Exceptions\JWTException;
 use PHPOpenSourceSaver\JWTAuth\Exceptions\TokenExpiredException;
 use PHPOpenSourceSaver\JWTAuth\Http\Middleware\BaseMiddleware;
@@ -21,35 +22,40 @@ class Authenticate extends BaseMiddleware
      */
     public function handle($request, \Closure $next, $guard = "api")
     {
-
+        $authGuard = auth($guard)->setRequest($request);
         try {
-            if (! $token = auth($guard)->setRequest($request)->getToken()) {
-                $token = $request->bearerToken();
-            }
+            $token = $request->bearerToken() ?: $authGuard->getToken();
 
             if (! $token) {
                 return $this->respond('jwt.absent', 'token_not_provided', 400);
             }
 
-            $user = auth($guard)->authenticate($token);
+            $authGuard->setToken($token);
+            $user = $authGuard->authenticate();
         } catch (TokenExpiredException $e) {
-            return $this->respond('jwt.expired', 'token_expired', $e->getStatusCode(), [$e]);
-        } catch (JWTException $e) {
-            return $this->respond('jwt.invalid', 'token_invalid', $e->getStatusCode(), [$e]);
+            return $this->respond('jwt.expired', 'token_expired', 401, [$e]);
         } catch (TokenBlacklistedException $e) {
-            return $this->respond('jwt.expired', 'token_invalid', $e->getStatusCode(), [$e]);
+            return $this->respond('jwt.expired', 'token_invalid', 401, [$e]);
+        } catch (JWTException $e) {
+            return $this->respond('jwt.invalid', 'token_invalid', 401, [$e]);
+        } catch (AuthenticationException $e) {
+            return $this->respond('jwt.invalid', 'token_invalid', 401, [$e]);
         }
 
         if (! $user) {
             return $this->respond('jwt.user_not_found', 'user_not_found', 404);
         }
 
+        auth($guard)->setUser($user);
+        $request->setUserResolver(function ($requestedGuard = null) use ($guard, $user) {
+            return $requestedGuard === null || $requestedGuard === $guard ? $user : null;
+        });
+
         // event( new UserAction($user, ['update_device']) );
 
         // $request->get('device_reg_id');
         // $request->get('device_name');
         // $request->get('device_id');
-
 
         return $next($request);
     }

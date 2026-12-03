@@ -8,5 +8,4 @@ Route::group(['as' => 'auth.', 'middleware' => "backoffice.guest"], function () 
 
    Route::get('register', ['as' => 'register', 'uses' => 'AuthenticationController@register']);
    Route::post('register', ['as' => 'register', 'uses' => 'AuthenticationController@store']);
-
 });

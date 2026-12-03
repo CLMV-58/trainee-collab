@@ -14,7 +14,7 @@ class ArticleRequest extends ApiRequestManager
             'image' => "required|mimes:jpeg,jpg,png|max:5000",
         ];
 
-        if (request()->has('article_id') && request()->input('article_id') > 0) {
+        if ($this->route('id') || (request()->has('article_id') && request()->input('article_id') > 0)) {
             $rules['image'] = "nullable|mimes:jpeg,jpg,png|max:5000";
         }
 

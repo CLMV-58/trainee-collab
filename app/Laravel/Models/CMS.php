@@ -35,19 +35,38 @@ class CMS extends Model
     public static function home(?int $userId = null): ?CMSHome
     {
         // Global CMS: returns the active CMS configuration regardless of individual user
-        return (new CMSHome)->newQuery()->first();
+        return (new CMSHome)->newQuery()
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->first();
+    }
+
+    public static function model(string $page): CMS
+    {
+        return match (strtolower($page)) {
+            'home' => new CMSHome,
+            'about' => new CMSAbout,
+            'contact' => new CMSContact,
+            default => abort(404, 'CMS page not found.'),
+        };
     }
 
     public static function about(?int $userId = null): ?CMSAbout
     {
         // Global CMS: returns the active CMS configuration regardless of individual user
-        return (new CMSAbout)->newQuery()->first();
+        return (new CMSAbout)->newQuery()
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->first();
     }
 
     public static function contact(?int $userId = null): ?CMSContact
     {
         // Global CMS: returns the active CMS configuration regardless of individual user
-        return (new CMSContact)->newQuery()->first();
+        return (new CMSContact)->newQuery()
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->first();
     }
 }
 

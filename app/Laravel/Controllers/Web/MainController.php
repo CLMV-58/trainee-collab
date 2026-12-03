@@ -7,14 +7,17 @@ use App\Laravel\Models\CMS;
 use App\Laravel\Models\ContactMessage;
 use App\Laravel\Requests\PageRequest;
 use App\Laravel\Requests\Web\ContactMessageRequest;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class MainController extends Controller
 {
+    private array $sampleArticles = [];
+
     public function __construct()
     {
-        $this->data['articles'] = [
+        $this->sampleArticles = [
             [
                 'id' => 1,
                 'title' => 'Les Misérables',
@@ -75,7 +78,20 @@ class MainController extends Controller
     {
         $this->data['page_title'] = 'Home Page';
         $this->data['home'] = CMS::home();
-        $this->data['articles'] = $this->visibleArticles();
+        $filter = strtolower(trim((string) $request->query('filter', 'latest')));
+        if (! in_array($filter, ['latest', 'featured'], true)) {
+            $filter = 'latest';
+        }
+
+        $articles = collect($this->visibleArticles())
+            ->sortByDesc(fn (array $article) => $article['published_at'] ?? '')
+            ->values();
+
+        $this->data['has_featured_articles'] = $articles->contains(
+            fn (array $article) => ! empty($article['is_featured'])
+        );
+        $this->data['articles'] = $articles->values()->all();
+        $this->data['article_filter'] = $filter;
 
         return view('web.home', $this->data);
     }
@@ -144,7 +160,7 @@ class MainController extends Controller
 
             $this->data['article'] = $this->formatUserArticle($article, $article->user->name ?? 'Unknown Author');
         } elseif (ctype_digit((string) $id)) {
-            $this->data['article'] = collect($this->data['articles'])->firstWhere('id', (int) $id);
+            $this->data['article'] = collect($this->sampleArticles)->firstWhere('id', (int) $id);
 
             if (! $this->data['article']) {
                 abort(404);
@@ -177,7 +193,19 @@ class MainController extends Controller
             });
         }
 
-        $this->data['articles'] = $articles->values()->all();
+        $articles = $articles->values();
+        $perPage = 12;
+        $currentPage = LengthAwarePaginator::resolveCurrentPage();
+        $this->data['articles'] = new LengthAwarePaginator(
+            $articles->forPage($currentPage, $perPage)->values(),
+            $articles->count(),
+            $perPage,
+            $currentPage,
+            [
+                'path' => $request->url(),
+                'query' => $request->query(),
+            ]
+        );
         $this->data['search'] = $search;
         $this->data['filter'] = $filter;
 
@@ -190,7 +218,7 @@ class MainController extends Controller
         $user = Auth::guard('user')->user();
 
         if (! $user) {
-            return $this->data['articles'];
+            return $this->sampleArticles;
         }
 
         $userArticles = Article::where('user_id', $user->id)
@@ -199,7 +227,7 @@ class MainController extends Controller
             ->map(fn(Article $article) => $this->formatUserArticle($article, $user->name))
             ->all();
 
-        return array_merge($this->data['articles'], $userArticles);
+        return array_merge($this->sampleArticles, $userArticles);
         */
 
         $dbArticles = Article::with('user')
@@ -209,7 +237,7 @@ class MainController extends Controller
             ->map(fn(Article $article) => $this->formatUserArticle($article, $article->user->name ?? 'Unknown Author'))
             ->all();
 
-        return array_merge($dbArticles, $this->data['articles']);
+        return array_merge($dbArticles, $this->sampleArticles);
     }
 
     private function formatUserArticle(Article $article, string $author): array

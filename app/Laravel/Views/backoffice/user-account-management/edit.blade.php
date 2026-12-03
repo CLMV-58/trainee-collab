@@ -9,7 +9,7 @@
                         User Account Management
                     </p>
                     <h1 class="h3 fw-bold text-dark mb-1">Edit User Account</h1>
-                    <p class="text-secondary mb-0">Update portal user details or manage account credentials.</p>
+                    <p class="text-secondary mb-0">Update portal user details.</p>
                 </div>
 
                 <a href="{{ route('backoffice.user_account_management.index') }}"
@@ -36,14 +36,6 @@
                         </div>
                     </div>
 
-                    <a href="{{ route('backoffice.user_account_management.password', $record->id) }}"
-                        class="btn btn-sm btn-outline-warning d-inline-flex align-items-center justify-content-center gap-1 flex-shrink-0">
-                        <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-                            <path
-                                d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2m3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2" />
-                        </svg>
-                        <span>Change Password</span>
-                    </a>
                 </div>
 
                 <form action="{{ route('backoffice.user_account_management.update', $record->id) }}" method="POST">

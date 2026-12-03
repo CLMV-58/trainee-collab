@@ -15,9 +15,10 @@ class TransformerManager
         $manager = new Manager();
         $manager->setSerializer(new DataArraySerializer());
         $request = Request();
+        $includes = $request->input('include');
 
-        if($request->has('include')) {
-            $manager->parseIncludes(str_replace(" ", "", $request->get('include')));
+        if (is_string($includes) && $includes !== '') {
+            $manager->parseIncludes(str_replace(' ', '', $includes));
         }
 
         if($type == 'item'){
