@@ -303,6 +303,81 @@ it('supports admin article status, contact-message, and password endpoints', fun
     expect(Hash::check('NewPassword123!', $admin->fresh()->password))->toBeTrue();
 });
 
+it('renders Bootstrap pagination for the backoffice article status list', function () {
+    $admin = Admin::create([
+        'name' => 'STATUS ADMIN',
+        'email' => 'status-pagination-admin@example.test',
+        'password' => Hash::make('Password123!'),
+    ]);
+    $author = User::create([
+        'name' => 'STATUS AUTHOR',
+        'email' => 'status-pagination-author@example.test',
+        'password' => Hash::make('Password123!'),
+    ]);
+
+    for ($i = 1; $i <= 11; $i++) {
+        $article = new Article;
+        $article->user_id = $author->id;
+        $article->name = "Status pagination article {$i}";
+        $article->description = 'Article for backoffice pagination test.';
+        $article->status = 'active';
+        $article->save();
+    }
+
+    $this->actingAs($admin, 'admin')
+        ->get(route('backoffice.article_status_management.index'))
+        ->assertOk()
+        ->assertSee('<ul class="pagination">', false)
+        ->assertSee('class="d-xl-none p-3"', false)
+        ->assertSee('Mark featured')
+        ->assertSee('page=2', false);
+});
+
+it('renders responsive cards for backoffice lists and the portal page directory', function () {
+    $admin = Admin::create([
+        'name' => 'RESPONSIVE ADMIN',
+        'email' => 'responsive-admin@example.test',
+        'password' => Hash::make('Password123!'),
+    ]);
+    $user = User::create([
+        'name' => 'RESPONSIVE USER',
+        'email' => 'responsive-user@example.test',
+        'password' => Hash::make('Password123!'),
+    ]);
+    ContactMessage::create([
+        'name' => 'Responsive Sender',
+        'email' => 'sender@example.test',
+        'subject' => 'Responsive subject',
+        'content' => 'Responsive message content.',
+    ]);
+
+    $this->actingAs($admin, 'admin');
+
+    $this->get(route('backoffice.admin_account_management.index'))
+        ->assertOk()
+        ->assertSee('d-xl-none', false)
+        ->assertSee('RESPONSIVE ADMIN');
+
+    $this->get(route('backoffice.user_account_management.index'))
+        ->assertOk()
+        ->assertSee('d-xl-none', false)
+        ->assertSee('RESPONSIVE USER');
+
+    $this->get(route('backoffice.contact_messages.index'))
+        ->assertOk()
+        ->assertSee('class="d-xl-none p-3"', false)
+        ->assertSee('Responsive message content.')
+        ->assertSee('Delete message');
+
+    $this->actingAs($user, 'user');
+
+    $this->get(route('portal.dashboard'))
+        ->assertOk()
+        ->assertSee('class="d-xl-none p-3"', false)
+        ->assertSee('Editable sections:')
+        ->assertSee('Articles');
+});
+
 it('returns the standard API validation response for invalid request data', function () {
     $this->postJson('/api/admin/auth/login', [
         'email' => 'not-an-email',

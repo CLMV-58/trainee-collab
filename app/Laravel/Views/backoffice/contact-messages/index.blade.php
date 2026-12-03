@@ -16,7 +16,7 @@
         </div>
 
         <div class="card border-0 shadow-sm">
-            <div class="card-body p-0">
+            <div class="card-body p-0 d-none d-xl-block">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
                         <thead class="table-light text-uppercase small text-muted">
@@ -70,9 +70,51 @@
                     </table>
                 </div>
             </div>
+            <div class="d-xl-none p-3">
+                @forelse ($records as $index => $record)
+                    <article class="card border shadow-none mb-3">
+                        <div class="card-body p-3">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <div class="min-w-0">
+                                    <h5 class="h6 fw-bold text-dark mb-1 text-break">{{ $record->name }}</h5>
+                                    <a href="mailto:{{ $record->email }}" class="small text-break">{{ $record->email }}</a>
+                                </div>
+                                <span class="text-muted small flex-shrink-0">
+                                    #{{ ($records->currentPage() - 1) * $records->perPage() + $index + 1 }}
+                                </span>
+                            </div>
+                            <div class="mt-3">
+                                <div class="text-muted text-uppercase small fw-semibold">Subject</div>
+                                <div class="text-dark text-break">{{ $record->subject ?? '—' }}</div>
+                            </div>
+                            <div class="mt-3">
+                                <div class="text-muted text-uppercase small fw-semibold">Message</div>
+                                <div class="text-secondary small text-break" style="white-space: pre-wrap;">
+                                    {{ $record->content }}
+                                </div>
+                            </div>
+                            <div class="text-secondary small mt-3">
+                                Submitted {{ $record->created_at ? $record->created_at->format('M d, Y h:i A') : 'N/A' }}
+                            </div>
+                            <form action="{{ route('backoffice.contact_messages.delete', $record->id) }}"
+                                method="POST" class="delete-form mt-3"
+                                data-name="{{ $record->name }}">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-sm btn-outline-danger w-100">Delete message</button>
+                            </form>
+                        </div>
+                    </article>
+                @empty
+                    <div class="text-center py-4 text-muted">
+                        <div class="fw-semibold mb-1">No contact messages yet</div>
+                        <div class="small">Messages submitted from the public Contact page will appear here.</div>
+                    </div>
+                @endforelse
+            </div>
             @if ($records->hasPages())
                 <div class="card-footer bg-white py-3">
-                    {{ $records->links() }}
+                    {{ $records->links('pagination::bootstrap-5') }}
                 </div>
             @endif
         </div>

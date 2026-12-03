@@ -16,7 +16,7 @@
         </div>
 
         <div class="card border-0 shadow-sm">
-            <div class="card-body p-0">
+            <div class="card-body p-0 d-none d-xl-block">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
                         <thead class="table-light text-uppercase small text-muted">
@@ -64,9 +64,9 @@
                                         @endif
                                     </td>
                                     <td class="text-end pe-4">
-                                        <div class="d-inline-flex align-items-center gap-2">
+                                        <div class="article-status-actions">
                                             <form action="{{ route('backoffice.article_status_management.toggle', $record->id) }}"
-                                                method="POST" class="d-inline m-0 toggle-status-form"
+                                                method="POST" class="m-0 toggle-status-form"
                                                 data-title="{{ $record->name }}"
                                                 data-action="{{ $record->status === 'active' ? 'deactivate' : 'activate' }}">
                                                 @csrf
@@ -81,7 +81,7 @@
                                                 @endif
                                             </form>
                                             <form action="{{ route('backoffice.article_status_management.toggle_featured', $record->id) }}"
-                                                method="POST" class="d-inline m-0 toggle-featured-form"
+                                                method="POST" class="m-0 toggle-featured-form"
                                                 data-title="{{ $record->name }}"
                                                 data-action="{{ $record->is_featured ? 'remove from featured' : 'mark as featured' }}">
                                                 @csrf
@@ -110,13 +110,89 @@
                     </table>
                 </div>
             </div>
+            <div class="d-xl-none p-3">
+                @forelse ($records as $record)
+                    <article class="card border shadow-none mb-3">
+                        <div class="card-body p-3">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <h5 class="h6 fw-bold text-dark mb-1 text-break">{{ $record->name }}</h5>
+                                <span class="text-muted small flex-shrink-0">
+                                    #{{ ($records->currentPage() - 1) * $records->perPage() + $loop->index + 1 }}
+                                </span>
+                            </div>
+                            <div class="text-secondary small mt-1">
+                                Author: {{ $record->user->name ?? 'Unknown Author' }}
+                            </div>
+                            <div class="d-flex flex-wrap gap-2 mt-2">
+                                @if ($record->status === 'active')
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle">Active</span>
+                                @else
+                                    <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">Inactive</span>
+                                @endif
+                                @if ($record->is_featured)
+                                    <span class="badge bg-warning-subtle text-warning border border-warning-subtle">Featured</span>
+                                @else
+                                    <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">Not featured</span>
+                                @endif
+                            </div>
+                            <div class="text-secondary small mt-2">
+                                Created {{ $record->created_at ? $record->created_at->format('M d, Y h:i A') : 'N/A' }}
+                            </div>
+                            <div class="d-grid gap-2 mt-3">
+                                <form action="{{ route('backoffice.article_status_management.toggle', $record->id) }}"
+                                    method="POST" class="m-0 toggle-status-form"
+                                    data-title="{{ $record->name }}"
+                                    data-action="{{ $record->status === 'active' ? 'deactivate' : 'activate' }}">
+                                    @csrf
+                                    @if ($record->status === 'active')
+                                        <button type="submit" class="btn btn-sm btn-outline-warning w-100">Deactivate</button>
+                                    @else
+                                        <button type="submit" class="btn btn-sm btn-outline-success w-100">Activate</button>
+                                    @endif
+                                </form>
+                                <form action="{{ route('backoffice.article_status_management.toggle_featured', $record->id) }}"
+                                    method="POST" class="m-0 toggle-featured-form"
+                                    data-title="{{ $record->name }}"
+                                    data-action="{{ $record->is_featured ? 'remove from featured' : 'mark as featured' }}">
+                                    @csrf
+                                    @if ($record->is_featured)
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Remove featured</button>
+                                    @else
+                                        <button type="submit" class="btn btn-sm btn-outline-primary w-100">Mark featured</button>
+                                    @endif
+                                </form>
+                            </div>
+                        </div>
+                    </article>
+                @empty
+                    <div class="text-center py-4 text-muted">
+                        <div class="fw-semibold mb-1">No articles found</div>
+                        <div class="small">Articles created by portal users will appear here for moderation.</div>
+                    </div>
+                @endforelse
+            </div>
             @if ($records->hasPages())
                 <div class="card-footer bg-white py-3">
-                    {{ $records->links() }}
+                    {{ $records->links('pagination::bootstrap-5') }}
                 </div>
             @endif
         </div>
     </div>
+@endsection
+
+@section('page-styles')
+    <style>
+        .article-status-actions {
+            display: inline-grid;
+            grid-template-columns: 6.5rem 9rem;
+            gap: 0.5rem;
+        }
+
+        .article-status-actions .btn {
+            width: 100%;
+            white-space: nowrap;
+        }
+    </style>
 @endsection
 
 @section('page-scripts')

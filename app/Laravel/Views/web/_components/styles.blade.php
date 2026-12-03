@@ -46,6 +46,13 @@
         text-decoration: none;
     }
 
+    @media (max-width: 1199.98px) {
+        .pagination {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+    }
+
     @media (min-width: 992px) {
         .rtcl-center-nav {
             position: absolute !important;

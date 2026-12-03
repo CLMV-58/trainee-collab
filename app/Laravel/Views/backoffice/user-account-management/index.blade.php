@@ -49,7 +49,7 @@
                 </div>
             </div>
 
-            <div class="card-body p-0 d-none d-md-block">
+            <div class="card-body p-0 d-none d-xl-block">
                 <table class="table table-hover align-middle mb-0" id="userDesktopTable">
                     <thead class="table-light text-uppercase small text-muted">
                         <tr>
@@ -127,7 +127,7 @@
                 </table>
             </div>
 
-            <div class="list-group list-group-flush d-md-none">
+            <div class="list-group list-group-flush d-xl-none">
                 @forelse ($records as $index => $record)
                     <div class="list-group-item py-3 searchable-mobile-record"
                         data-search="{{ strtolower($record->name . ' ' . $record->email) }}">

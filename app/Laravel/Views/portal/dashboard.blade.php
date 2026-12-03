@@ -75,7 +75,7 @@
                             <span class="text-secondary small">Select a page to edit its content</span>
                         </div>
 
-                        <div class="table-responsive">
+                        <div class="table-responsive d-none d-xl-block">
                             <table class="table table-hover align-middle mb-0">
                                 <thead class="table-light">
                                     <tr class="text-uppercase text-secondary"
@@ -115,6 +115,34 @@
                                     @endforeach
                                 </tbody>
                             </table>
+                        </div>
+                        <div class="d-xl-none p-3">
+                            @forelse ($cms_pages as $page)
+                                <article class="card border shadow-none mb-3">
+                                    <div class="card-body p-3">
+                                        <h3 class="h6 fw-bold text-dark mb-1">{{ $page['title'] }}</h3>
+                                        <p class="text-secondary small mb-3">{{ $page['subtitle'] }}</p>
+                                        <div class="small mb-2">
+                                            <span class="text-muted fw-semibold">Public route:</span>
+                                            <code class="text-break">{{ $page['route_path'] }}</code>
+                                        </div>
+                                        <div class="small">
+                                            <span class="text-muted fw-semibold">Editable sections:</span>
+                                            <span class="text-secondary">{{ $page['sections'] }}</span>
+                                        </div>
+                                        <div class="d-grid gap-2 mt-3">
+                                            <a href="{{ route($page['preview_route']) }}" target="_blank"
+                                                class="btn btn-sm btn-light border">Preview</a>
+                                            <a href="{{ route($page['edit_route']) }}"
+                                                class="btn btn-sm btn-primary">Edit</a>
+                                        </div>
+                                    </div>
+                                </article>
+                            @empty
+                                <div class="text-center py-4 text-muted">
+                                    <div class="fw-semibold mb-1">No website pages found</div>
+                                </div>
+                            @endforelse
                         </div>
                     </div>
 
