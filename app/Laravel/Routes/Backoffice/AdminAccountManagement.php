@@ -9,5 +9,6 @@ Route::group(['prefix' => 'admin-account-management', 'as' => 'admin_account_man
     // Route::get('password/{id}', ['as' => 'password', 'uses' => 'AdminAccountManagementController@password']);
     // Route::post('password/{id}', ['as' => 'update_password', 'uses' => 'AdminAccountManagementController@updatePassword']);
     Route::get('show/{id}', ['as' => 'show', 'uses' => 'AdminAccountManagementController@show']);
+    Route::post('restore/{id}', ['as' => 'restore', 'uses' => 'AdminAccountManagementController@restore']);
     Route::delete('delete/{id}', ['as' => 'delete', 'uses' => 'AdminAccountManagementController@delete']);
 });

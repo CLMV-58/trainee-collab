@@ -18,6 +18,9 @@ class AdminAccountManagementController extends Controller
     public function index(PageRequest $request)
     {
         $this->data['records'] = Admin::paginate(10);
+        $this->data['deleted_records'] = Admin::onlyTrashed()
+            ->orderByDesc('deleted_at')
+            ->paginate(10, ['*'], 'deleted_page');
 
         return view('backoffice.admin-account-management.index', $this->data);
     }
@@ -103,6 +106,16 @@ class AdminAccountManagementController extends Controller
 
         session()->flash('notification-status', "success");
         session()->flash('notification-msg', "Admin account successfully deleted.");
+        return redirect()->route('backoffice.admin_account_management.index');
+    }
+
+    public function restore(PageRequest $request, $id = null)
+    {
+        $admin = Admin::onlyTrashed()->findOrFail($id);
+        $admin->restore();
+
+        session()->flash('notification-status', "success");
+        session()->flash('notification-msg', "Admin account successfully restored.");
         return redirect()->route('backoffice.admin_account_management.index');
     }
 }

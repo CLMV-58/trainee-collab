@@ -155,6 +155,88 @@
                 </div>
             @endif
         </div>
+
+        <div class="card border-0 shadow-sm mt-4">
+            <div class="card-header bg-white py-3 border-bottom d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                <div>
+                    <h4 class="h5 mb-1 fw-bold text-dark">Deleted Administrator Accounts</h4>
+                    <p class="text-muted small mb-0">Restore administrator accounts that were soft-deleted.</p>
+                </div>
+                <span class="badge rounded-pill bg-secondary-subtle text-secondary border border-secondary-subtle">
+                    {{ $deleted_records->total() }} {{ Str::plural('Account', $deleted_records->total()) }}
+                </span>
+            </div>
+
+            <div class="card-body p-0 d-none d-xl-block">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light text-uppercase small text-muted">
+                            <tr>
+                                <th scope="col" class="ps-4" style="width: 60px;">#</th>
+                                <th scope="col">Administrator</th>
+                                <th scope="col">Email Address</th>
+                                <th scope="col">Deleted At</th>
+                                <th scope="col" class="text-end pe-4">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse ($deleted_records as $index => $record)
+                                <tr>
+                                    <td class="ps-4 text-muted small">
+                                        {{ ($deleted_records->currentPage() - 1) * $deleted_records->perPage() + $index + 1 }}
+                                    </td>
+                                    <td class="fw-semibold text-dark">{{ $record->name }}</td>
+                                    <td class="text-secondary">{{ $record->email }}</td>
+                                    <td class="text-secondary small">
+                                        {{ $record->deleted_at ? $record->deleted_at->format('M d, Y h:i A') : 'N/A' }}
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <form action="{{ route('backoffice.admin_account_management.restore', $record->id) }}"
+                                            method="POST" class="d-inline restore-form" data-name="{{ $record->name }}">
+                                            @csrf
+                                            <button type="submit" class="btn btn-sm btn-outline-success">Restore</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="5" class="text-center py-5 text-muted">
+                                        No deleted administrator accounts.
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="list-group list-group-flush d-xl-none">
+                @forelse ($deleted_records as $record)
+                    <div class="list-group-item py-3">
+                        <div class="fw-bold text-dark text-break">{{ $record->name }}</div>
+                        <div class="text-muted small text-break">{{ $record->email }}</div>
+                        <div class="text-secondary small mt-1">
+                            Deleted {{ $record->deleted_at ? $record->deleted_at->format('M d, Y h:i A') : 'N/A' }}
+                        </div>
+                        <form action="{{ route('backoffice.admin_account_management.restore', $record->id) }}"
+                            method="POST" class="restore-form mt-2" data-name="{{ $record->name }}">
+                            @csrf
+                            <button type="submit" class="btn btn-sm btn-outline-success w-100">Restore Account</button>
+                        </form>
+                    </div>
+                @empty
+                    <div class="list-group-item text-center py-4 text-muted">
+                        No deleted administrator accounts.
+                    </div>
+                @endforelse
+            </div>
+
+            @if ($deleted_records->hasPages())
+                <div class="card-footer bg-white py-3">
+                    {{ $deleted_records->links('pagination::bootstrap-5') }}
+                </div>
+            @endif
+        </div>
     </div>
 @endsection
 
@@ -196,12 +278,33 @@
 
                     Swal.fire({
                         title: 'Are you sure?',
-                        text: `Do you want to delete ${accountName}? This action cannot be undone.`,
+                        text: `Do you want to move ${accountName} to Deleted Administrator Accounts?`,
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#d33',
                         cancelButtonColor: '#6c757d',
                         confirmButtonText: 'Yes, delete!'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            this.submit();
+                        }
+                    });
+                });
+            });
+
+            document.querySelectorAll('.restore-form').forEach(form => {
+                form.addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    const accountName = this.dataset.name || 'this admin account';
+
+                    Swal.fire({
+                        title: 'Restore account?',
+                        text: `Restore ${accountName}?`,
+                        icon: 'question',
+                        showCancelButton: true,
+                        confirmButtonColor: '#198754',
+                        cancelButtonColor: '#6c757d',
+                        confirmButtonText: 'Yes, restore'
                     }).then((result) => {
                         if (result.isConfirmed) {
                             this.submit();

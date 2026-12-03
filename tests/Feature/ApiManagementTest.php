@@ -378,6 +378,57 @@ it('renders responsive cards for backoffice lists and the portal page directory'
         ->assertSee('Articles');
 });
 
+it('lists and restores soft-deleted administrator and user accounts in the backoffice', function () {
+    $admin = Admin::create([
+        'name' => 'RESTORE ADMIN',
+        'email' => 'restore-admin@example.test',
+        'password' => Hash::make('Password123!'),
+    ]);
+    $deletedAdmin = Admin::create([
+        'name' => 'DELETED ADMIN',
+        'email' => 'deleted-admin@example.test',
+        'password' => Hash::make('Password123!'),
+    ]);
+    $deletedAdmin->delete();
+
+    $deletedUser = User::create([
+        'name' => 'DELETED USER',
+        'email' => 'deleted-user@example.test',
+        'password' => Hash::make('Password123!'),
+    ]);
+    $deletedUser->delete();
+
+    $this->actingAs($admin, 'admin');
+
+    $this->get(route('backoffice.admin_account_management.index'))
+        ->assertOk()
+        ->assertSee('Deleted Administrator Accounts')
+        ->assertSee('DELETED ADMIN')
+        ->assertSee(route('backoffice.admin_account_management.restore', $deletedAdmin->id));
+
+    $this->post(route('backoffice.admin_account_management.restore', $deletedAdmin->id))
+        ->assertRedirect(route('backoffice.admin_account_management.index'));
+
+    $this->assertDatabaseHas('admin', [
+        'id' => $deletedAdmin->id,
+        'deleted_at' => null,
+    ]);
+
+    $this->get(route('backoffice.user_account_management.index'))
+        ->assertOk()
+        ->assertSee('Deleted User Accounts')
+        ->assertSee('DELETED USER')
+        ->assertSee(route('backoffice.user_account_management.restore', $deletedUser->id));
+
+    $this->post(route('backoffice.user_account_management.restore', $deletedUser->id))
+        ->assertRedirect(route('backoffice.user_account_management.index'));
+
+    $this->assertDatabaseHas('user', [
+        'id' => $deletedUser->id,
+        'deleted_at' => null,
+    ]);
+});
+
 it('returns the standard API validation response for invalid request data', function () {
     $this->postJson('/api/admin/auth/login', [
         'email' => 'not-an-email',
