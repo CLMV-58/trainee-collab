@@ -70,7 +70,9 @@
                 <li>
                   <a class="dropdown-item" href="{{ route('portal.dashboard') }}">User Portal</a>
                 </li>
-                <li><hr class="dropdown-divider"></li>
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
                 <li>
                   <form action="{{ route('portal.logout') }}" method="POST" class="m-0">
                     @csrf
