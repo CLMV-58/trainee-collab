@@ -2,14 +2,14 @@
 
 @section('content')
     @php
-        $totalRecords = method_exists($records, 'total') ? $records->total() : $records->count();
+        $total_records = method_exists($records, 'total') ? $records->total() : $records->count();
     @endphp
     <div class="container py-4 py-md-5">
         <div class="mb-4">
             <div class="d-flex align-items-center gap-2">
                 <h3 class="mb-0 fw-bold text-dark">Contact Messages</h3>
                 <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle">
-                    {{ $totalRecords }} {{ Str::plural('Message', $totalRecords) }}
+                    {{ $total_records }} {{ Str::plural('Message', $total_records) }}
                 </span>
             </div>
             <p class="text-muted small mb-0 mt-1">View inquiries submitted through the public Contact page.</p>

@@ -12,11 +12,11 @@ class MainController extends Controller
 
     public function index(PageRequest $request)
     {
-        $userId = Auth::guard('user')->id();
+        $user_id = Auth::guard('user')->id();
         $this->data['page_title'] = 'Dashboard';
         $this->data['stats'] = [
             'editable_pages' => 1,
-            'published_articles' => Article::where('user_id', $userId)->count(),
+            'published_articles' => Article::where('user_id', $user_id)->count(),
             'site_status' => 'Live',
         ];
         $this->data['cms_pages'] = [
@@ -25,7 +25,7 @@ class MainController extends Controller
             // ['title' => 'Contact Page', 'subtitle' => 'Contact details', 'route_path' => '/contact', 'sections' => 'Form, address, social links', 'preview_route' => 'web.contact', 'edit_route' => 'portal.cms.contact'],
             ['title' => 'Articles', 'subtitle' => 'Manage your articles', 'route_path' => '/articles', 'sections' => 'Title, summary, content, image', 'preview_route' => 'web.articles', 'edit_route' => 'portal.cms.articles'],
         ];
-        $this->data['recent_articles'] = Article::where('user_id', $userId)
+        $this->data['recent_articles'] = Article::where('user_id', $user_id)
             ->orderByDesc('updated_at')
             ->limit(5)
             ->get()
@@ -47,14 +47,14 @@ class MainController extends Controller
         return view('portal.dashboard', $this->data);
     }
 
-    public function cmsAbout(PageRequest $request)
+    public function cms_about(PageRequest $request)
     {
         $this->data['page_title'] = 'About Page';
 
         return view('portal.cms.about', $this->data);
     }
 
-    public function cmsContact(PageRequest $request)
+    public function cms_contact(PageRequest $request)
     {
         $this->data['page_title'] = 'Contact Page';
 

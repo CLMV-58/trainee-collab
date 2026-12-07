@@ -75,7 +75,7 @@ class ProfileController extends Controller
         return view('backoffice.profile.password', $this->data);
     }
 
-    public function updatePassword(AdminChangePasswordRequest $request)
+    public function update_password(AdminChangePasswordRequest $request)
     {
         $admin = Auth('admin')->user();
 

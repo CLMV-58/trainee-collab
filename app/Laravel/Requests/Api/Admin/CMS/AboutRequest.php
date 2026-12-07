@@ -7,8 +7,8 @@ class AboutRequest extends PageRequest
     public function rules(): array
     {
         return [
-            'title' => $this->contentRule('string|max:255'),
-            'content' => $this->contentRule('string'),
+            'title' => $this->content_rule('string|max:255'),
+            'content' => $this->content_rule('string'),
             'section_label' => 'sometimes|nullable|string|max:100',
             'mission_title' => 'sometimes|nullable|string|max:120',
             'mission_content' => 'sometimes|nullable|string|max:10000',

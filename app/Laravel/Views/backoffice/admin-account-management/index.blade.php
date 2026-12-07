@@ -2,14 +2,14 @@
 
 @section('content')
     @php
-        $totalRecords = method_exists($records, 'total') ? $records->total() : $records->count();
+        $total_records = method_exists($records, 'total') ? $records->total() : $records->count();
     @endphp
     <div class="container py-4 py-md-5">
         <div class="mb-4">
             <div class="d-flex align-items-center gap-2">
                 <h3 class="mb-0 fw-bold text-dark">Admin Account Management</h3>
                 <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle">
-                    {{ $totalRecords }} {{ Str::plural('Account', $totalRecords) }}
+                    {{ $total_records }} {{ Str::plural('Account', $total_records) }}
                 </span>
             </div>
             <p class="text-muted small mb-0 mt-1">Manage administrator credentials, access levels, and account details.</p>
@@ -32,7 +32,7 @@
                     </div>
                     <div class="col-12 col-md-auto text-muted small">
                         Showing <span id="adminVisibleCount" class="fw-semibold text-dark">{{ $records->count() }}</span> of
-                        {{ $totalRecords }} records
+                        {{ $total_records }} records
                     </div>
                 </div>
             </div>

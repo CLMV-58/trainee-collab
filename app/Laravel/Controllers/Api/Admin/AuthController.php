@@ -29,7 +29,7 @@ class AuthController extends Controller
             ], 401);
         }
 
-        return $this->tokenResponse($token, Auth::guard($this->guard)->user(), 'ADMIN_LOGIN_SUCCESS', 'Successfully logged in.');
+        return $this->token_response($token, Auth::guard($this->guard)->user(), 'ADMIN_LOGIN_SUCCESS', 'Successfully logged in.');
     }
 
     public function logout(PageRequest $request)
@@ -47,7 +47,7 @@ class AuthController extends Controller
     {
         $token = Auth::guard($this->guard)->refresh();
 
-        return $this->tokenResponse($token, Auth::guard($this->guard)->user(), 'ADMIN_TOKEN_REFRESHED', 'New access token assigned.');
+        return $this->token_response($token, Auth::guard($this->guard)->user(), 'ADMIN_TOKEN_REFRESHED', 'New access token assigned.');
     }
 
     public function check_login(PageRequest $request)
@@ -78,7 +78,7 @@ class AuthController extends Controller
         ], 201);
     }
 
-    public function updateOwnPassword(PasswordUpdateRequest $request)
+    public function update_own_password(PasswordUpdateRequest $request)
     {
         $data = $request->validated();
         $admin = Auth::guard($this->guard)->user();
@@ -101,11 +101,11 @@ class AuthController extends Controller
         ]);
     }
 
-    private function tokenResponse(string $token, ?Admin $admin, string $statusCode, string $message)
+    private function token_response(string $token, ?Admin $admin, string $status_code, string $message)
     {
         return response()->json([
             'status' => true,
-            'status_code' => $statusCode,
+            'status_code' => $status_code,
             'msg' => $message,
             'token' => $token,
             'token_type' => 'Bearer',

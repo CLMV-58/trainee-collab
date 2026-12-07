@@ -14,5 +14,5 @@ Route::group([
     Route::get('articles', ['as' => 'articles', 'uses' => 'MainController@articles']);;
     Route::get('article/{id}', ['as' => 'article', 'uses' => 'MainController@article']);;
     Route::get('contact', ['as' => 'contact', 'uses' => 'MainController@contact']);
-    Route::post('contact', ['as' => 'contact.store', 'uses' => 'MainController@submitContact', 'middleware' => 'throttle:10,1']);
+    Route::post('contact', ['as' => 'contact.store', 'uses' => 'MainController@submit_contact', 'middleware' => 'throttle:10,1']);
 });

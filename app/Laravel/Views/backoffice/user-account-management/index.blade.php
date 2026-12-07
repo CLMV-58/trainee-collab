@@ -2,7 +2,7 @@
 
 @section('content')
     @php
-        $totalRecords = method_exists($records, 'total') ? $records->total() : $records->count();
+        $total_records = method_exists($records, 'total') ? $records->total() : $records->count();
     @endphp
     <div class="container py-4 py-md-5">
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
@@ -10,7 +10,7 @@
                 <div class="d-flex align-items-center gap-2">
                     <h3 class="mb-0 fw-bold text-dark">User Account Management</h3>
                     <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle">
-                        {{ $totalRecords }} {{ Str::plural('User', $totalRecords) }}
+                        {{ $total_records }} {{ Str::plural('User', $total_records) }}
                     </span>
                 </div>
                 <p class="text-muted small mb-0 mt-1">Manage portal user accounts, credentials, and profile details.</p>
@@ -44,7 +44,7 @@
                     </div>
                     <div class="col-12 col-md-auto text-muted small">
                         Showing <span id="userVisibleCount" class="fw-semibold text-dark">{{ $records->count() }}</span> of
-                        {{ $totalRecords }} records
+                        {{ $total_records }} records
                     </div>
                 </div>
             </div>

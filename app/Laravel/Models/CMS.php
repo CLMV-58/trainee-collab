@@ -32,7 +32,7 @@ class CMS extends Model
         'support_content',
     ];
 
-    public static function home(?int $userId = null): ?CMSHome
+    public static function home(?int $user_id = null): ?CMSHome
     {
         // Global CMS: returns the active CMS configuration regardless of individual user
         return (new CMSHome)->newQuery()
@@ -51,7 +51,7 @@ class CMS extends Model
         };
     }
 
-    public static function about(?int $userId = null): ?CMSAbout
+    public static function about(?int $user_id = null): ?CMSAbout
     {
         // Global CMS: returns the active CMS configuration regardless of individual user
         return (new CMSAbout)->newQuery()
@@ -60,7 +60,7 @@ class CMS extends Model
             ->first();
     }
 
-    public static function contact(?int $userId = null): ?CMSContact
+    public static function contact(?int $user_id = null): ?CMSContact
     {
         // Global CMS: returns the active CMS configuration regardless of individual user
         return (new CMSContact)->newQuery()

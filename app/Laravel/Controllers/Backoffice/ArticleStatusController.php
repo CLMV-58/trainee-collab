@@ -22,7 +22,7 @@ class ArticleStatusController extends Controller
         return view('backoffice.article-status-management.index', $this->data);
     }
 
-    public function toggleStatus(PageRequest $request, $id = null)
+    public function toggle_status(PageRequest $request, $id = null)
     {
         DB::beginTransaction();
 
@@ -45,7 +45,7 @@ class ArticleStatusController extends Controller
         }
     }
 
-    public function toggleFeatured(PageRequest $request, $id = null)
+    public function toggle_featured(PageRequest $request, $id = null)
     {
         $article = Article::findOrFail($id);
         $article->is_featured = ! (bool) $article->is_featured;

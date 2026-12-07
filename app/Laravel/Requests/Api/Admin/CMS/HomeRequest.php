@@ -7,8 +7,8 @@ class HomeRequest extends PageRequest
     public function rules(): array
     {
         return [
-            'title' => $this->contentRule('string|max:255'),
-            'content' => $this->contentRule('string'),
+            'title' => $this->content_rule('string|max:255'),
+            'content' => $this->content_rule('string'),
             'badge_text' => 'sometimes|nullable|string|max:100',
             'primary_button_label' => 'sometimes|nullable|string|max:80',
             'secondary_button_label' => 'sometimes|nullable|string|max:80',

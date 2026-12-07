@@ -22,16 +22,16 @@ class Authenticate extends BaseMiddleware
      */
     public function handle($request, \Closure $next, $guard = "api")
     {
-        $authGuard = auth($guard)->setRequest($request);
+        $auth_guard = auth($guard)->setRequest($request);
         try {
-            $token = $request->bearerToken() ?: $authGuard->getToken();
+            $token = $request->bearerToken() ?: $auth_guard->getToken();
 
             if (! $token) {
                 return $this->respond('jwt.absent', 'token_not_provided', 400);
             }
 
-            $authGuard->setToken($token);
-            $user = $authGuard->authenticate();
+            $auth_guard->setToken($token);
+            $user = $auth_guard->authenticate();
         } catch (TokenExpiredException $e) {
             return $this->respond('jwt.expired', 'token_expired', 401, [$e]);
         } catch (TokenBlacklistedException $e) {
@@ -47,8 +47,8 @@ class Authenticate extends BaseMiddleware
         }
 
         auth($guard)->setUser($user);
-        $request->setUserResolver(function ($requestedGuard = null) use ($guard, $user) {
-            return $requestedGuard === null || $requestedGuard === $guard ? $user : null;
+        $request->setUserResolver(function ($requested_guard = null) use ($guard, $user) {
+            return $requested_guard === null || $requested_guard === $guard ? $user : null;
         });
 
         // event( new UserAction($user, ['update_device']) );

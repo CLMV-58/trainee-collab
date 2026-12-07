@@ -2,14 +2,14 @@
 
 @section('content')
     @php
-        $totalRecords = method_exists($records, 'total') ? $records->total() : $records->count();
+        $total_records = method_exists($records, 'total') ? $records->total() : $records->count();
     @endphp
     <div class="container py-4 py-md-5">
         <div class="mb-4">
             <div class="d-flex align-items-center gap-2">
                 <h3 class="mb-0 fw-bold text-dark">Article Status Management</h3>
                 <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle">
-                    {{ $totalRecords }} {{ Str::plural('Article', $totalRecords) }}
+                    {{ $total_records }} {{ Str::plural('Article', $total_records) }}
                 </span>
             </div>
             <p class="text-muted small mb-0 mt-1">Moderate articles by activating or deactivating their public visibility.</p>
@@ -71,7 +71,7 @@
                                                 data-action="{{ $record->status === 'active' ? 'deactivate' : 'activate' }}">
                                                 @csrf
                                                 @if ($record->status === 'active')
-                                                    <button type="submit" class="btn btn-sm btn-outline-warning">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger">
                                                         Deactivate
                                                     </button>
                                                 @else
@@ -145,7 +145,7 @@
                                     data-action="{{ $record->status === 'active' ? 'deactivate' : 'activate' }}">
                                     @csrf
                                     @if ($record->status === 'active')
-                                        <button type="submit" class="btn btn-sm btn-outline-warning w-100">Deactivate</button>
+                                        <button type="submit" class="btn btn-sm btn-outline-danger w-100">Deactivate</button>
                                     @else
                                         <button type="submit" class="btn btn-sm btn-outline-success w-100">Activate</button>
                                     @endif

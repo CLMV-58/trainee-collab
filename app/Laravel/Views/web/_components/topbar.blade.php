@@ -61,8 +61,24 @@
 
         <div class="d-flex align-items-center justify-content-between justify-content-lg-end gap-2">
           @auth('user')
-            <span class="text-dark fw-semibold text-nowrap">{{ auth('user')->user()->name }}</span>
-            <a href="{{ route('portal.dashboard') }}" class="btn btn-primary btn-sm text-nowrap">User Portal</a>
+            <div class="dropdown">
+              <button class="btn btn-outline-secondary btn-sm dropdown-toggle text-nowrap" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                {{ auth('user')->user()->name }}
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <a class="dropdown-item" href="{{ route('portal.dashboard') }}">User Portal</a>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                  <form action="{{ route('portal.logout') }}" method="POST" class="m-0">
+                    @csrf
+                    <button type="submit" class="dropdown-item">Logout</button>
+                  </form>
+                </li>
+              </ul>
+            </div>
           @else
             @if (Route::has('portal.auth.login'))
               <a href="{{ route('portal.auth.login') }}" class="btn btn-outline-secondary btn-sm flex-fill text-nowrap">Sign

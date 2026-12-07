@@ -56,20 +56,20 @@ if (!function_exists('create_filename')) {
 }
 
 if (!function_exists('card_issuer')) {
-    function card_issuer($cardNumber) {
-        $cardNumber = preg_replace('/\D/', '', $cardNumber); // Remove non-digit characters
+    function card_issuer($card_number) {
+        $card_number = preg_replace('/\D/', '', $card_number); // Remove non-digit characters
 
-        if (preg_match('/^4\d{12}(\d{3})?$/', $cardNumber)) {
+        if (preg_match('/^4\d{12}(\d{3})?$/', $card_number)) {
             return 'VISA';
-        } elseif (preg_match('/^5[1-5]\d{14}$/', $cardNumber) || preg_match('/^2(2[2-9][1-9]|2[3-9]\d\d|[3-6]\d{3}|7[01]\d{2}|720)\d{12}$/', $cardNumber)) {
+        } elseif (preg_match('/^5[1-5]\d{14}$/', $card_number) || preg_match('/^2(2[2-9][1-9]|2[3-9]\d\d|[3-6]\d{3}|7[01]\d{2}|720)\d{12}$/', $card_number)) {
             return 'Mastercard';
-        } elseif (preg_match('/^3[47]\d{13}$/', $cardNumber)) {
+        } elseif (preg_match('/^3[47]\d{13}$/', $card_number)) {
             return 'American Express';
-        } elseif (preg_match('/^6011\d{12}$/', $cardNumber) || preg_match('/^65\d{14}$/', $cardNumber) || preg_match('/^64[4-9]\d{13}$/', $cardNumber)) {
+        } elseif (preg_match('/^6011\d{12}$/', $card_number) || preg_match('/^65\d{14}$/', $card_number) || preg_match('/^64[4-9]\d{13}$/', $card_number)) {
             return 'Discover';
-        } elseif (preg_match('/^35\d{14}$/', $cardNumber)) {
+        } elseif (preg_match('/^35\d{14}$/', $card_number)) {
             return 'JCB';
-        } elseif (preg_match('/^3(0[0-5]|[68]\d)\d{11}$/', $cardNumber)) {
+        } elseif (preg_match('/^3(0[0-5]|[68]\d)\d{11}$/', $card_number)) {
             return 'Diners Club';
         } else {
             return 'Unknown';

@@ -8,12 +8,12 @@ class ArticleRequest extends RequestManager
 {
     public function rules()
     {
-        $isUpdate = (bool) $this->route('id');
+        $is_update = (bool) $this->route('id');
 
         return [
             'name' => "required|between:2,30|regex:/^[A-Za-z0-9'-. \s]+$/",
             'description' => 'required|string|min:2',
-            'image' => ($isUpdate ? 'nullable' : 'required') . '|mimetypes:image/jpeg,image/jpg,image/png,image/pjpeg|max:5000',
+            'image' => ($is_update ? 'nullable' : 'required') . '|mimetypes:image/jpeg,image/jpg,image/png,image/pjpeg|max:5000',
         ];
     }
 

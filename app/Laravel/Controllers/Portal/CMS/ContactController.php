@@ -28,9 +28,9 @@ class ContactController extends Controller
         DB::beginTransaction();
 
         try {
-            $userId = Auth::guard('user')->id();
-            $contact = CMS::contact($userId) ?? new CMSContact();
-            $contact->user_id = $userId;
+            $user_id = Auth::guard('user')->id();
+            $contact = CMS::contact($user_id) ?? new CMSContact();
+            $contact->user_id = $user_id;
             $contact->title = $request->input('title');
             $contact->content = $request->input('content');
             $contact->section_label = $request->input('section_label');

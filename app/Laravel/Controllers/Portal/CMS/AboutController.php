@@ -28,9 +28,9 @@ class AboutController extends Controller
         DB::beginTransaction();
 
         try {
-            $userId = Auth::guard('user')->id();
-            $about = CMS::about($userId) ?? new CMSAbout();
-            $about->user_id = $userId;
+            $user_id = Auth::guard('user')->id();
+            $about = CMS::about($user_id) ?? new CMSAbout();
+            $about->user_id = $user_id;
             $about->title = $request->input('title');
             $about->content = $request->input('content');
             $about->section_label = $request->input('section_label');

@@ -13,11 +13,11 @@ class HomeController extends Controller
 
     public function store(HomeRequest $request)
     {
-        return $this->storePage($request->validated());
+        return $this->store_page($request->validated());
     }
 
     public function update(HomeRequest $request, int $id)
     {
-        return $this->updatePage($request->validated(), $id);
+        return $this->update_page($request->validated(), $id);
     }
 }

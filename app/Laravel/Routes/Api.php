@@ -13,7 +13,7 @@ Route::group([
 
     Route::get('cms/{page}', ['as' => 'public.cms', 'uses' => 'MainController@cms']);
     Route::get('public/articles', ['as' => 'public.articles', 'uses' => 'MainController@articles']);
-    Route::get('public/articles/{id}', ['as' => 'public.articles.show', 'uses' => 'MainController@showArticle']);
+    Route::get('public/articles/{id}', ['as' => 'public.articles.show', 'uses' => 'MainController@show_article']);
     include_once app_path("Laravel/Routes/Api/User/Contact.php");
 
     include_once app_path("Laravel/Routes/Api/Admin.php");

@@ -32,7 +32,7 @@ class ArticleController extends Controller
             ->orderByDesc('updated_at')
             ->paginate(max(1, min($request->integer('per_page', 10), 100)));
 
-        return $this->collectionResponse($articles, 'ARTICLE_LIST', 'Articles retrieved.');
+        return $this->collection_response($articles, 'ARTICLE_LIST', 'Articles retrieved.');
     }
 
     public function store(ArticleRequest $request)
@@ -42,14 +42,14 @@ class ArticleController extends Controller
             $article->user_id = Auth::guard('api')->id();
             $article->name = $request->input('name');
             $article->description = $request->input('description');
-            $this->setArticleImage($article, $request);
+            $this->set_article_image($article, $request);
             $article->save();
 
             return $article;
         });
         $article->load('user');
 
-        return $this->itemResponse($article, 'ARTICLE_CREATED', 'Article was successfully created.', 201);
+        return $this->item_response($article, 'ARTICLE_CREATED', 'Article was successfully created.', 201);
     }
 
     public function show(PageRequest $request, ?int $id = null)
@@ -68,7 +68,7 @@ class ArticleController extends Controller
             ]), 404);
         }
 
-        return $this->itemResponse($article, 'ARTICLE_DETAIL', 'Article retrieved.');
+        return $this->item_response($article, 'ARTICLE_DETAIL', 'Article retrieved.');
     }
 
     public function update(ArticleRequest $request, ?int $id = null)
@@ -80,12 +80,12 @@ class ArticleController extends Controller
         DB::transaction(function () use ($article, $request) {
             $article->name = $request->input('name');
             $article->description = $request->input('description');
-            $this->setArticleImage($article, $request);
+            $this->set_article_image($article, $request);
             $article->save();
         });
         $article->load('user');
 
-        return $this->itemResponse($article, 'ARTICLE_UPDATED', 'Article was successfully updated.');
+        return $this->item_response($article, 'ARTICLE_UPDATED', 'Article was successfully updated.');
     }
 
     public function destroy(PageRequest $request, ?int $id = null)
@@ -109,7 +109,7 @@ class ArticleController extends Controller
             ->orderByDesc('deleted_at')
             ->paginate(max(1, min($request->integer('per_page', 10), 100)));
 
-        return $this->collectionResponse($articles, 'ARTICLE_DELETED_LIST', 'Deleted articles retrieved.');
+        return $this->collection_response($articles, 'ARTICLE_DELETED_LIST', 'Deleted articles retrieved.');
     }
 
     public function restore(PageRequest $request, int $id)
@@ -120,16 +120,16 @@ class ArticleController extends Controller
         $article->restore();
         $article->load('user');
 
-        return $this->itemResponse($article, 'ARTICLE_RESTORED', 'Article restored.');
+        return $this->item_response($article, 'ARTICLE_RESTORED', 'Article restored.');
     }
 
-    private function setArticleImage(Article $article, ArticleRequest $request): void
+    private function set_article_image(Article $article, ArticleRequest $request): void
     {
         if (! $request->hasFile('image')) {
             return;
         }
 
-        $image = ImageUploader::uploadAutoResize($request->file('image'), 'uploads/articles/images');
+        $image = ImageUploader::upload_auto_resize($request->file('image'), 'uploads/articles/images');
 
         if (! isset($image['path'], $image['directory'], $image['filename'], $image['source'])) {
             throw new \RuntimeException('Article image upload did not return the expected file details.');
@@ -141,23 +141,23 @@ class ArticleController extends Controller
         $article->source = $image['source'];
     }
 
-    private function collectionResponse($paginator, string $statusCode, string $message)
+    private function collection_response($paginator, string $status_code, string $message)
     {
         return response()->json($this->api_response(array_merge([
             'status' => true,
-            'status_code' => $statusCode,
+            'status_code' => $status_code,
             'msg' => $message,
             'data' => $this->transformer->transform($paginator, new ArticleTransformer, 'collection'),
         ], $this->response_pagination($paginator))));
     }
 
-    private function itemResponse(Article $article, string $statusCode, string $message, int $httpStatus = 200)
+    private function item_response(Article $article, string $status_code, string $message, int $http_status = 200)
     {
         return response()->json($this->api_response([
             'status' => true,
-            'status_code' => $statusCode,
+            'status_code' => $status_code,
             'msg' => $message,
             'data' => $this->transformer->transform($article, new ArticleTransformer, 'item'),
-        ]), $httpStatus);
+        ]), $http_status);
     }
 }

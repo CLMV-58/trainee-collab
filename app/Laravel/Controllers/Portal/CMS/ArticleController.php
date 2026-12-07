@@ -29,7 +29,7 @@ class ArticleController extends Controller
         $article->description = $request->input('description');
         $article->status = 'active';
 
-        $this->setArticleImage($article, $request);
+        $this->set_article_image($article, $request);
         $article->save();
 
         session()->flash('notification-status', 'success');
@@ -47,7 +47,7 @@ class ArticleController extends Controller
         $article->name = $request->input('name');
         $article->description = $request->input('description');
 
-        $this->setArticleImage($article, $request);
+        $this->set_article_image($article, $request);
         $article->save();
 
         session()->flash('notification-status', 'success');
@@ -70,13 +70,13 @@ class ArticleController extends Controller
         return redirect()->route('portal.cms.articles');
     }
 
-    private function setArticleImage(Article $article, ArticleRequest $request): void
+    private function set_article_image(Article $article, ArticleRequest $request): void
     {
         if (! $request->hasFile('image')) {
             return;
         }
 
-        $image = ImageUploader::uploadAutoResize($request->file('image'), 'uploads/articles/images');
+        $image = ImageUploader::upload_auto_resize($request->file('image'), 'uploads/articles/images');
 
         if (! isset($image['path'], $image['directory'], $image['filename'], $image['source'])) {
             throw new \RuntimeException('Article image upload did not return the expected file details.');

@@ -7,5 +7,5 @@ Route::group([], function () {
     Route::get('profile/edit', ['as' => 'profile.edit', 'uses' => 'ProfileController@edit']);
     Route::post('profile/edit', ['as' => 'profile.update', 'uses' => 'ProfileController@update']);
     Route::get('profile/password', ['as' => 'profile.password', 'uses' => 'ProfileController@password']);
-    Route::post('profile/password', ['as' => 'profile.update_password', 'uses' => 'ProfileController@updatePassword']);
+    Route::post('profile/password', ['as' => 'profile.update_password', 'uses' => 'ProfileController@update_password']);
 });

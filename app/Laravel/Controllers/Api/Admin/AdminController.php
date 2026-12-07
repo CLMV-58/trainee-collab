@@ -32,7 +32,7 @@ class AdminController extends Controller
     {
         $admins = Admin::query()->orderByDesc('created_at')->paginate($request->integer('per_page', 10));
 
-        return $this->collectionResponse($admins, 'ADMIN_LIST', 'Administrator accounts retrieved.');
+        return $this->collection_response($admins, 'ADMIN_LIST', 'Administrator accounts retrieved.');
     }
 
     public function store(AdminAccountCreateRequest $request)
@@ -49,12 +49,12 @@ class AdminController extends Controller
             return $admin;
         });
 
-        return $this->itemResponse($admin, 'ADMIN_CREATED', 'Administrator account created.', 201);
+        return $this->item_response($admin, 'ADMIN_CREATED', 'Administrator account created.', 201);
     }
 
     public function show(PageRequest $request, int $id)
     {
-        return $this->itemResponse(Admin::findOrFail($id), 'ADMIN_DETAIL', 'Administrator account retrieved.');
+        return $this->item_response(Admin::findOrFail($id), 'ADMIN_DETAIL', 'Administrator account retrieved.');
     }
 
     public function update(AdminAccountUpdateRequest $request, int $id)
@@ -76,7 +76,7 @@ class AdminController extends Controller
 
         $admin->save();
 
-        return $this->itemResponse($admin, 'ADMIN_UPDATED', 'Administrator account updated.');
+        return $this->item_response($admin, 'ADMIN_UPDATED', 'Administrator account updated.');
     }
 
     public function destroy(PageRequest $request, int $id)
@@ -102,7 +102,7 @@ class AdminController extends Controller
     {
         $admins = Admin::onlyTrashed()->orderByDesc('deleted_at')->paginate($request->integer('per_page', 10));
 
-        return $this->collectionResponse($admins, 'ADMIN_DELETED_LIST', 'Deleted administrator accounts retrieved.');
+        return $this->collection_response($admins, 'ADMIN_DELETED_LIST', 'Deleted administrator accounts retrieved.');
     }
 
     public function restore(PageRequest $request, int $id)
@@ -110,10 +110,10 @@ class AdminController extends Controller
         $admin = Admin::onlyTrashed()->findOrFail($id);
         $admin->restore();
 
-        return $this->itemResponse($admin, 'ADMIN_RESTORED', 'Administrator account restored.');
+        return $this->item_response($admin, 'ADMIN_RESTORED', 'Administrator account restored.');
     }
 
-    public function toggleArticleStatus(PageRequest $request, int $id)
+    public function toggle_article_status(PageRequest $request, int $id)
     {
         $article = Article::findOrFail($id);
         $article->status = $article->status === 'active' ? 'inactive' : 'active';
@@ -128,32 +128,32 @@ class AdminController extends Controller
         ]);
     }
 
-    public function contactMessages(PaginationRequest $request)
+    public function contact_messages(PaginationRequest $request)
     {
         $messages = ContactMessage::query()
             ->orderByDesc('created_at')
             ->paginate($request->integer('per_page', 10));
 
-        return $this->collectionResponse($messages, 'CONTACT_MESSAGES_LIST', 'Contact messages retrieved.');
+        return $this->collection_response($messages, 'CONTACT_MESSAGES_LIST', 'Contact messages retrieved.');
     }
 
-    private function collectionResponse($paginator, string $statusCode, string $message)
+    private function collection_response($paginator, string $status_code, string $message)
     {
         return response()->json(array_merge([
             'status' => true,
-            'status_code' => $statusCode,
+            'status_code' => $status_code,
             'msg' => $message,
             'data' => $paginator->items(),
         ], $this->response_pagination($paginator)));
     }
 
-    private function itemResponse(Model $record, string $statusCode, string $message, int $httpStatus = 200)
+    private function item_response(Model $record, string $status_code, string $message, int $http_status = 200)
     {
         return response()->json([
             'status' => true,
-            'status_code' => $statusCode,
+            'status_code' => $status_code,
             'msg' => $message,
             'data' => $record,
-        ], $httpStatus);
+        ], $http_status);
     }
 }

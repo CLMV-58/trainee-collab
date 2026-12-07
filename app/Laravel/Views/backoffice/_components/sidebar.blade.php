@@ -67,7 +67,7 @@
                 </li>
 
                 @php
-                    $cmsMenuExpanded = request()->routeIs(
+                    $cms_menu_expanded = request()->routeIs(
                         'backoffice.cms.*',
                         'backoffice.article_status_management.*',
                         'backoffice.contact_messages.*',
@@ -76,7 +76,7 @@
                 <li class="nav-item mt-3">
                     <button class="nav-link d-flex align-items-center gap-2 w-100 text-dark"
                         type="button" data-bs-toggle="collapse" data-bs-target="#backoffice-cms-menu"
-                        aria-controls="backoffice-cms-menu" aria-expanded="{{ $cmsMenuExpanded ? 'true' : 'false' }}">
+                        aria-controls="backoffice-cms-menu" aria-expanded="{{ $cms_menu_expanded ? 'true' : 'false' }}">
                         <svg class="flex-shrink-0" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
                             <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h11A1.5 1.5 0 0 1 15 2.5v2A1.5 1.5 0 0 1 13.5 6h-11A1.5 1.5 0 0 1 1 4.5zm1.5-.5a.5.5 0 0 0-.5.5v2a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-2a.5.5 0 0 0-.5-.5zm-1.5 7A1.5 1.5 0 0 1 2.5 7.5h11A1.5 1.5 0 0 1 15 9v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5zm1.5-.5a.5.5 0 0 0-.5.5v4.5a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V9a.5.5 0 0 0-.5-.5z" />
                         </svg>
@@ -87,7 +87,7 @@
                     </button>
                 </li>
                 <li class="nav-item">
-                    <div class="collapse {{ $cmsMenuExpanded ? 'show' : '' }}" id="backoffice-cms-menu">
+                    <div class="collapse {{ $cms_menu_expanded ? 'show' : '' }}" id="backoffice-cms-menu">
                         <ul class="nav nav-pills flex-column gap-1 ms-2 mt-1 ps-2 border-start">
                             <li class="nav-item">
                                 <a href="{{ route('backoffice.cms.home') }}" title="Home CMS"

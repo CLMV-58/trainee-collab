@@ -22,32 +22,32 @@ abstract class Controller extends BaseController
             ->orderByDesc('id')
             ->paginate($request->integer('per_page', 10));
 
-        return $this->collectionResponse($records, 'CMS_'.strtoupper($this->page()).'_LIST', 'CMS records retrieved.');
+        return $this->collection_response($records, 'CMS_'.strtoupper($this->page()).'_LIST', 'CMS records retrieved.');
     }
 
-    protected function storePage(array $data)
+    protected function store_page(array $data)
     {
         $record = $this->model()->newInstance();
         $record->fill($data);
         $record->save();
 
-        return $this->itemResponse($record, 'CMS_'.strtoupper($this->page()).'_CREATED', 'CMS record created.', 201);
+        return $this->item_response($record, 'CMS_'.strtoupper($this->page()).'_CREATED', 'CMS record created.', 201);
     }
 
     public function show(int $id)
     {
         $record = $this->model()->newQuery()->findOrFail($id);
 
-        return $this->itemResponse($record, 'CMS_'.strtoupper($this->page()).'_DETAIL', 'CMS record retrieved.');
+        return $this->item_response($record, 'CMS_'.strtoupper($this->page()).'_DETAIL', 'CMS record retrieved.');
     }
 
-    protected function updatePage(array $data, int $id)
+    protected function update_page(array $data, int $id)
     {
         $record = $this->model()->newQuery()->findOrFail($id);
         $record->fill($data);
         $record->save();
 
-        return $this->itemResponse($record, 'CMS_'.strtoupper($this->page()).'_UPDATED', 'CMS record updated.');
+        return $this->item_response($record, 'CMS_'.strtoupper($this->page()).'_UPDATED', 'CMS record updated.');
     }
 
     public function destroy(int $id)
@@ -69,7 +69,7 @@ abstract class Controller extends BaseController
             ->orderByDesc('deleted_at')
             ->paginate($request->integer('per_page', 10));
 
-        return $this->collectionResponse($records, 'CMS_'.strtoupper($this->page()).'_DELETED_LIST', 'Deleted CMS records retrieved.');
+        return $this->collection_response($records, 'CMS_'.strtoupper($this->page()).'_DELETED_LIST', 'Deleted CMS records retrieved.');
     }
 
     public function restore(int $id)
@@ -77,7 +77,7 @@ abstract class Controller extends BaseController
         $record = $this->model()->newQuery()->onlyTrashed()->findOrFail($id);
         $record->restore();
 
-        return $this->itemResponse($record, 'CMS_'.strtoupper($this->page()).'_RESTORED', 'CMS record restored.');
+        return $this->item_response($record, 'CMS_'.strtoupper($this->page()).'_RESTORED', 'CMS record restored.');
     }
 
     private function model(): CMS
@@ -85,23 +85,23 @@ abstract class Controller extends BaseController
         return CMS::model($this->page());
     }
 
-    private function collectionResponse($paginator, string $statusCode, string $message)
+    private function collection_response($paginator, string $status_code, string $message)
     {
         return response()->json(array_merge([
             'status' => true,
-            'status_code' => $statusCode,
+            'status_code' => $status_code,
             'msg' => $message,
             'data' => $paginator->items(),
         ], $this->response_pagination($paginator)));
     }
 
-    private function itemResponse(Model $record, string $statusCode, string $message, int $httpStatus = 200)
+    private function item_response(Model $record, string $status_code, string $message, int $http_status = 200)
     {
         return response()->json([
             'status' => true,
-            'status_code' => $statusCode,
+            'status_code' => $status_code,
             'msg' => $message,
             'data' => $record,
-        ], $httpStatus);
+        ], $http_status);
     }
 }

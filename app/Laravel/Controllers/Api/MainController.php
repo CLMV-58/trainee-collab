@@ -50,7 +50,7 @@ class MainController extends Controller
     {
         $filter = strtolower((string) $request->query('filter', 'all'));
         $search = trim((string) $request->query('search', ''));
-        $perPage = $request->integer('per_page', 10);
+        $per_page = $request->integer('per_page', 10);
         $query = Article::with('user')->where('status', 'active');
 
         if ($filter === 'featured') {
@@ -61,11 +61,11 @@ class MainController extends Controller
             $query->where(function ($builder) use ($search) {
                 $builder->where('name', 'like', "%{$search}%")
                     ->orWhere('description', 'like', "%{$search}%")
-                    ->orWhereHas('user', fn ($userQuery) => $userQuery->where('name', 'like', "%{$search}%"));
+                    ->orWhereHas('user', fn ($user_query) => $user_query->where('name', 'like', "%{$search}%"));
             });
         }
 
-        $articles = $query->orderByDesc('created_at')->paginate($perPage);
+        $articles = $query->orderByDesc('created_at')->paginate($per_page);
 
         return response()->json(array_merge([
             'status' => true,
@@ -75,7 +75,7 @@ class MainController extends Controller
         ], $this->response_pagination($articles)));
     }
 
-    public function showArticle(PageRequest $request, int $id)
+    public function show_article(PageRequest $request, int $id)
     {
         $article = Article::with('user')
             ->where('status', 'active')

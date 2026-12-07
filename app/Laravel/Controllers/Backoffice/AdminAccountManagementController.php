@@ -63,7 +63,7 @@ class AdminAccountManagementController extends Controller
         return view('backoffice.admin-account-management.password', $this->data);
     }
 
-    public function updatePassword(AdminAccountPasswordRequest $request, $id = null)
+    public function update_password(AdminAccountPasswordRequest $request, $id = null)
     {
         DB::beginTransaction();
 

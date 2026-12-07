@@ -10,7 +10,7 @@ class Handler extends ExceptionHandler
 {
     use ResponseGenerator;
 
-    public static function registerInExceptions(Exceptions $exceptions): void
+    public static function register_in_exceptions(Exceptions $exceptions): void
     {
         $exceptions->renderable(function (\Throwable $exception, $request) {
             $api_response = $request->is('api/*')
@@ -88,7 +88,7 @@ class Handler extends ExceptionHandler
                 case "Symfony\Component\HttpKernel\Exception\NotFoundHttpException":
                     $status_code = $exception->getStatusCode();
                     $response = array(
-                        "msg" => "METHOD : {$request->server()["REQUEST_METHOD"]},API : {$request->getRequestUri()} not found.",
+                        "msg" => "The requested resource was not found.",
                         "status" => FALSE,
                         'status_code' => "NOT_FOUND"
                     );

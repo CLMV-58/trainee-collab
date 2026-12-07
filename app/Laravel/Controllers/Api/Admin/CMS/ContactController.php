@@ -13,11 +13,11 @@ class ContactController extends Controller
 
     public function store(ContactRequest $request)
     {
-        return $this->storePage($request->validated());
+        return $this->store_page($request->validated());
     }
 
     public function update(ContactRequest $request, int $id)
     {
-        return $this->updatePage($request->validated(), $id);
+        return $this->update_page($request->validated(), $id);
     }
 }

@@ -237,7 +237,7 @@ class ImageUploader {
         }
     }
 
-    public static function uploadAutoResize($file, $image_directory = "uploads", $submitted_height=512,$submitted_width=512,$resized_size = 1024, $thumbnail_size = 320){
+    public static function upload_auto_resize($file, $image_directory = "uploads", $submitted_height=512,$submitted_width=512,$resized_size = 1024, $thumbnail_size = 320){
 
         $storage = env('IMAGE_STORAGE', "file");
 

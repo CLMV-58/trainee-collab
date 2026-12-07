@@ -663,6 +663,41 @@ it('allows users to list, delete, and restore only their own articles', function
         ->assertJsonPath('data.id', $article->id);
 });
 
+it('returns JSON 404 responses for article IDs that do not exist', function () {
+    $user = User::create([
+        'name' => 'API USER',
+        'email' => 'missing-article-user@example.test',
+        'password' => Hash::make('Password123!'),
+    ]);
+    $token = Auth::guard('api')->login($user);
+
+    $this->getJson('/api/public/articles/999999')
+        ->assertNotFound()
+        ->assertJsonPath('status_code', 'NOT_FOUND')
+        ->assertJsonStructure(['status', 'msg']);
+
+    $this->withToken($token)->postJson('/api/user/articles/info/999999')
+        ->assertNotFound()
+        ->assertJsonPath('status_code', 'ARTICLE_NOT_FOUND');
+
+    $this->withToken($token)->postJson('/api/user/articles/edit/999999', [
+        'name' => 'Missing article',
+        'description' => 'Article content',
+    ])->assertNotFound()
+        ->assertJsonPath('status_code', 'NOT_FOUND')
+        ->assertJsonStructure(['status', 'msg']);
+
+    $this->withToken($token)->postJson('/api/user/articles/delete/999999')
+        ->assertNotFound()
+        ->assertJsonPath('status_code', 'NOT_FOUND')
+        ->assertJsonStructure(['status', 'msg']);
+
+    $this->withToken($token)->postJson('/api/user/articles/restore/999999')
+        ->assertNotFound()
+        ->assertJsonPath('status_code', 'NOT_FOUND')
+        ->assertJsonStructure(['status', 'msg']);
+});
+
 it('replaces an article image when a new image file is uploaded through the API', function () {
     $user = User::create([
         'name' => 'IMAGE ARTICLE USER',

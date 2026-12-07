@@ -6,7 +6,7 @@ use App\Laravel\Requests\ApiRequestManager;
 
 abstract class PageRequest extends ApiRequestManager
 {
-    protected function contentRule(string $constraints): string
+    protected function content_rule(string $constraints): string
     {
         return $this->routeIs('api.admin.cms.*.create')
             ? 'required|'.$constraints

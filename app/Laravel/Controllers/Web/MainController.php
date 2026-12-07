@@ -13,11 +13,11 @@ use Illuminate\Support\Facades\DB;
 
 class MainController extends Controller
 {
-    private array $sampleArticles = [];
+    private array $sample_articles = [];
 
     public function __construct()
     {
-        $this->sampleArticles = [
+        $this->sample_articles = [
             [
                 'id' => 1,
                 'title' => 'Les Misérables',
@@ -83,7 +83,7 @@ class MainController extends Controller
             $filter = 'latest';
         }
 
-        $articles = collect($this->visibleArticles())
+        $articles = collect($this->visible_articles())
             ->sortByDesc(fn (array $article) => $article['published_at'] ?? '')
             ->values();
 
@@ -112,7 +112,7 @@ class MainController extends Controller
         return view('web.contact', $this->data);
     }
 
-    public function submitContact(ContactMessageRequest $request)
+    public function submit_contact(ContactMessageRequest $request)
     {
         DB::beginTransaction();
 
@@ -158,9 +158,9 @@ class MainController extends Controller
                 abort(404);
             }
 
-            $this->data['article'] = $this->formatUserArticle($article, $article->user->name ?? 'Unknown Author');
+            $this->data['article'] = $this->format_user_article($article, $article->user->name ?? 'Unknown Author');
         } elseif (ctype_digit((string) $id)) {
-            $this->data['article'] = collect($this->sampleArticles)->firstWhere('id', (int) $id);
+            $this->data['article'] = collect($this->sample_articles)->firstWhere('id', (int) $id);
 
             if (! $this->data['article']) {
                 abort(404);
@@ -177,7 +177,7 @@ class MainController extends Controller
         $this->data['page_title'] = 'Articles Page';
         $search = strtolower(trim((string) $request->query('search')));
         $filter = strtolower(trim((string) $request->query('filter', 'all')));
-        $articles = collect($this->visibleArticles());
+        $articles = collect($this->visible_articles());
 
         if ($filter === 'featured') {
             $articles = $articles->filter(fn(array $article) => !empty($article['is_featured']));
@@ -194,13 +194,13 @@ class MainController extends Controller
         }
 
         $articles = $articles->values();
-        $perPage = 12;
-        $currentPage = LengthAwarePaginator::resolveCurrentPage();
+        $per_page = 12;
+        $current_page = LengthAwarePaginator::resolveCurrentPage();
         $this->data['articles'] = new LengthAwarePaginator(
-            $articles->forPage($currentPage, $perPage)->values(),
+            $articles->forPage($current_page, $per_page)->values(),
             $articles->count(),
-            $perPage,
-            $currentPage,
+            $per_page,
+            $current_page,
             [
                 'path' => $request->url(),
                 'query' => $request->query(),
@@ -212,35 +212,35 @@ class MainController extends Controller
         return view('web.articles', $this->data);
     }
 
-    private function visibleArticles(): array
+    private function visible_articles(): array
     {
         /*
         $user = Auth::guard('user')->user();
 
         if (! $user) {
-            return $this->sampleArticles;
+            return $this->sample_articles;
         }
 
-        $userArticles = Article::where('user_id', $user->id)
+        $user_articles = Article::where('user_id', $user->id)
             ->orderByDesc('created_at')
             ->get()
-            ->map(fn(Article $article) => $this->formatUserArticle($article, $user->name))
+            ->map(fn(Article $article) => $this->format_user_article($article, $user->name))
             ->all();
 
-        return array_merge($this->sampleArticles, $userArticles);
+        return array_merge($this->sample_articles, $user_articles);
         */
 
-        $dbArticles = Article::with('user')
+        $db_articles = Article::with('user')
             ->where('status', 'active')
             ->orderByDesc('created_at')
             ->get()
-            ->map(fn(Article $article) => $this->formatUserArticle($article, $article->user->name ?? 'Unknown Author'))
+            ->map(fn(Article $article) => $this->format_user_article($article, $article->user->name ?? 'Unknown Author'))
             ->all();
 
-        return array_merge($dbArticles, $this->sampleArticles);
+        return array_merge($db_articles, $this->sample_articles);
     }
 
-    private function formatUserArticle(Article $article, string $author): array
+    private function format_user_article(Article $article, string $author): array
     {
         $description = (string) ($article->description ?? '');
         $image = 'assets/images/home1.svg';

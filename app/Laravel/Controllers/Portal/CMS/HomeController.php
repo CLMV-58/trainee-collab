@@ -28,9 +28,9 @@ class HomeController extends Controller
         DB::beginTransaction();
 
         try {
-            $userId = Auth::guard('user')->id();
-            $home = CMS::home($userId) ?? new CMSHome();
-            $home->user_id = $userId;
+            $user_id = Auth::guard('user')->id();
+            $home = CMS::home($user_id) ?? new CMSHome();
+            $home->user_id = $user_id;
             $home->title = $request->input('title');
             $home->content = $request->input('content');
             $home->badge_text = $request->input('badge_text');

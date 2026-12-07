@@ -37,6 +37,6 @@ return Application::configure(basePath: dirname(__DIR__))
 
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        \App\Exceptions\Handler::registerInExceptions($exceptions);
+        \App\Exceptions\Handler::register_in_exceptions($exceptions);
 
     })->create();

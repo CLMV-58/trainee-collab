@@ -7,8 +7,8 @@ class ContactRequest extends PageRequest
     public function rules(): array
     {
         return [
-            'title' => $this->contentRule('string|max:255'),
-            'content' => $this->contentRule('string'),
+            'title' => $this->content_rule('string|max:255'),
+            'content' => $this->content_rule('string'),
             'section_label' => 'sometimes|nullable|string|max:100',
             'email' => 'sometimes|nullable|email|max:255',
             'phone' => 'sometimes|nullable|string|max:50',
