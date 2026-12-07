@@ -15,7 +15,6 @@ Route::group([
     Route::group(['middleware' => "portal.auth"], function () {
         Route::get('/', ['as' => 'dashboard', 'uses' => 'MainController@index']);
         Route::get('logout', ['as' => 'logout', 'uses' => 'AuthenticationController@logout']);
-
         include app_path("Laravel/Routes/Portal/Articles.php");
         include app_path("Laravel/Routes/Portal/Profile.php");
     });

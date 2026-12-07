@@ -10,7 +10,7 @@
                 <h1 class="h3 fw-bold text-dark mb-1">Manage Your Articles</h1>
                 <p class="text-secondary mb-0">Your articles are visible on the website only while you are logged in.</p>
             </div>
-            <a href="{{ route('web.articles') }}" target="_blank" class="btn btn-outline-info">Preview Website</a>
+            <a href="{{ route('portal.articles.deleted') }}" target="_blank" class="btn btn-outline-danger">Archive</a>
         </div>
 
         <div class="card shadow-sm border-0 mb-4">
