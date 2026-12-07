@@ -23,7 +23,7 @@
             </div>
 
             <div class="card shadow-sm border-0 overflow-hidden">
-                <form action="{{ route('backoffice.admin_account_management.store') }}" method="POST">
+                <form action="{{ route('backoffice.admin_account_management.store') }}" method="POST" novalidate>
                     @csrf
                     <div class="card-body p-4 p-md-5">
                         <div class="row g-3">
@@ -32,8 +32,7 @@
                                     Full Name
                                 </label>
                                 <input type="text" class="form-control @error('name') is-invalid @enderror"
-                                    id="name" name="name" value="{{ old('name') }}" placeholder="Enter full name"
-                                    required>
+                                    id="name" name="name" value="{{ old('name') }}" placeholder="Enter full name">
                                 @error('name')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
@@ -44,8 +43,7 @@
                                     Email Address
                                 </label>
                                 <input type="email" class="form-control @error('email') is-invalid @enderror"
-                                    id="email" name="email" value="{{ old('email') }}" placeholder="name@example.com"
-                                    required>
+                                    id="email" name="email" value="{{ old('email') }}" placeholder="name@example.com">
                                 @error('email')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
@@ -56,8 +54,7 @@
                                     Password
                                 </label>
                                 <input type="password" class="form-control @error('password') is-invalid @enderror"
-                                    id="password" name="password" placeholder="Create a password (min. 8 characters)"
-                                    required>
+                                    id="password" name="password" placeholder="Create a password (min. 8 characters)">
                                 @error('password')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
@@ -69,7 +66,7 @@
                                     Confirm Password
                                 </label>
                                 <input type="password" class="form-control" id="password_confirmation"
-                                    name="password_confirmation" placeholder="Re-enter password" required>
+                                    name="password_confirmation" placeholder="Re-enter password">
                             </div>
                         </div>
 

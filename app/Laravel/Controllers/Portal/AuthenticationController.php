@@ -2,6 +2,7 @@
 
 namespace App\Laravel\Controllers\Portal;
 
+use App\Laravel\Requests\LoginRequest;
 use App\Laravel\Requests\PageRequest;
 
 class AuthenticationController extends Controller
@@ -24,7 +25,7 @@ class AuthenticationController extends Controller
         return redirect()->route('portal.auth.login');
     }
 
-    public function authenticate(PageRequest $request)
+    public function authenticate(LoginRequest $request)
     {
         $credentials = [
             'email' => strtolower($request->input('email')),
@@ -38,7 +39,9 @@ class AuthenticationController extends Controller
         }
 
         session()->flash('notification-status', "failed");
-        session()->flash('notification-msg', "Invalid credentials. Please try again.");
-        return redirect()->back()->withInput($request->only('email'));
+        session()->flash('notification-msg', "Invalid email or password.");
+        return redirect()->back()
+            ->withErrors(['password' => 'Invalid email or password.'])
+            ->withInput($request->only('email'));
     }
 }

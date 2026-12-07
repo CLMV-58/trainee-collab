@@ -51,11 +51,6 @@ class Authenticate extends BaseMiddleware
             return $requested_guard === null || $requested_guard === $guard ? $user : null;
         });
 
-        // event( new UserAction($user, ['update_device']) );
-
-        // $request->get('device_reg_id');
-        // $request->get('device_name');
-        // $request->get('device_id');
 
         return $next($request);
     }
@@ -107,11 +102,6 @@ class Authenticate extends BaseMiddleware
                 break;
         }
 
-        // $successful = $this->events->fire($event, $payload, true);
-
-        // if($successful) {
-        //     return $successful;
-        // }
         return response()->json($this->api_response($response), 401);
     }
 }
