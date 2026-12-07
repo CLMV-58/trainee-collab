@@ -93,8 +93,9 @@ class UserAccountManagementController extends Controller
         return view('backoffice.user-account-management.show', $this->data);
     }
 
-    public function delete(PageRequest $request, $id = null)
+    public function delete(PageRequest $request)
     {
+        $id = $request->input('id');
         $user = User::findOrFail($id);
         $user->delete();
 
@@ -103,8 +104,9 @@ class UserAccountManagementController extends Controller
         return redirect()->route('backoffice.user_account_management.index');
     }
 
-    public function restore(PageRequest $request, $id = null)
+    public function restore(PageRequest $request)
     {
+        $id = $request->input('id');
         $user = User::onlyTrashed()->findOrFail($id);
         $user->restore();
 

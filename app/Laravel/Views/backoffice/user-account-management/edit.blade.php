@@ -38,7 +38,7 @@
 
                 </div>
 
-                <form action="{{ route('backoffice.user_account_management.update', $record->id) }}" method="POST">
+                <form method="POST">
                     @csrf
                     <div class="card-body p-4 p-md-5">
                         <div class="row g-3">
@@ -46,8 +46,9 @@
                                 <label for="name" class="form-label fw-semibold text-secondary small text-uppercase">
                                     Full Name
                                 </label>
-                                <input type="text" class="form-control @error('name') is-invalid @enderror" id="name"
-                                    name="name" placeholder="Juan Dela Cruz" value="{{ old('name', $record->name) }}">
+                                <input type="text" class="form-control @error('name') is-invalid @enderror"
+                                    id="name" name="name" placeholder="Juan Dela Cruz"
+                                    value="{{ old('name', $record->name) }}">
                                 @if ($errors->first('name'))
                                     <div class="text-danger small mt-1">{{ $errors->first('name') }}</div>
                                 @endif
@@ -57,8 +58,9 @@
                                 <label for="email" class="form-label fw-semibold text-secondary small text-uppercase">
                                     Email Address
                                 </label>
-                                <input type="email" class="form-control @error('email') is-invalid @enderror" id="email"
-                                    name="email" placeholder="name@example.com" value="{{ old('email', $record->email) }}">
+                                <input type="email" class="form-control @error('email') is-invalid @enderror"
+                                    id="email" name="email" placeholder="name@example.com"
+                                    value="{{ old('email', $record->email) }}">
                                 @if ($errors->first('email'))
                                     <div class="text-danger small mt-1">{{ $errors->first('email') }}</div>
                                 @endif
@@ -88,11 +90,11 @@
 @section('page-scripts')
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             const submitBtn = document.querySelector('.submit-btn');
             const form = submitBtn.closest('form');
 
-            form.addEventListener('submit', function (event) {
+            form.addEventListener('submit', function(event) {
                 event.preventDefault();
 
                 Swal.fire({

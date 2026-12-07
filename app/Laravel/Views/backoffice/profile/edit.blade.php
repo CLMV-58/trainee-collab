@@ -11,13 +11,14 @@
 
             <div class="card shadow-sm border-0">
                 <div class="card-body p-4 p-md-5">
-                    <form action="{{ route('backoffice.profile.update') }}" method="POST" enctype="multipart/form-data">
+                    <form method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="row g-4">
                             <div class="col-md-4 text-center">
                                 @if ($record->profile_photo_path)
-                                    <img src="{{ asset('storage/' . $record->profile_photo_path) }}" alt="Current profile photo"
-                                        class="rounded-circle object-fit-cover mb-3" width="128" height="128">
+                                    <img src="{{ asset('storage/' . $record->profile_photo_path) }}"
+                                        alt="Current profile photo" class="rounded-circle object-fit-cover mb-3"
+                                        width="128" height="128">
                                 @else
                                     <div class="rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center fw-bold fs-1 mb-3"
                                         style="width: 128px; height: 128px;">
@@ -38,15 +39,17 @@
                                     <label for="name" class="form-label fw-semibold">Full Name</label>
                                     <input type="text" class="form-control" id="name" name="name"
                                         value="{{ old('name', $record->name) }}" required>
-                                    @if ($errors->first('name')) <small
-                                    class="text-danger">{{ $errors->first('name') }}</small> @endif
+                                    @if ($errors->first('name'))
+                                        <small class="text-danger">{{ $errors->first('name') }}</small>
+                                    @endif
                                 </div>
                                 <div class="mb-3">
                                     <label for="email" class="form-label fw-semibold">Email Address</label>
                                     <input type="email" class="form-control" id="email" name="email"
                                         value="{{ old('email', $record->email) }}" required>
-                                    @if ($errors->first('email')) <small
-                                    class="text-danger">{{ $errors->first('email') }}</small> @endif
+                                    @if ($errors->first('email'))
+                                        <small class="text-danger">{{ $errors->first('email') }}</small>
+                                    @endif
                                 </div>
                                 <hr class="my-4">
                                 <p class="text-secondary small">Leave the password fields blank to keep your current
@@ -63,12 +66,13 @@
                                             name="password_confirmation">
                                     </div>
                                 </div>
-                                @if ($errors->first('password')) <small
-                                class="text-danger d-block mt-1">{{ $errors->first('password') }}</small> @endif
+                                @if ($errors->first('password'))
+                                    <small class="text-danger d-block mt-1">{{ $errors->first('password') }}</small>
+                                @endif
                             </div>
                         </div>
                         <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
-                            <a href="{{ route('backoffice.profile.show') }}"
+                            <a href="{{ route('backoffice.profile.index') }}"
                                 class="btn submit-btn btn-outline-secondary">Cancel</a>
                             <button type="submit" class="btn btn-primary">Save Changes</button>
                         </div>
@@ -82,11 +86,11 @@
 @section('page-scripts')
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             const submitBtn = document.querySelector('.submit-btn');
             const form = submitBtn.closest('form');
 
-            form.addEventListener('submit', function (event) {
+            form.addEventListener('submit', function(event) {
                 event.preventDefault();
 
                 Swal.fire({

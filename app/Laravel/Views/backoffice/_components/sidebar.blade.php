@@ -155,7 +155,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a href="{{ route('backoffice.profile.show') }}" title="Profile"
+                    <a href="{{ route('backoffice.profile.index') }}" title="Profile"
                         class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('backoffice.profile.*') ? 'active fw-semibold' : 'text-dark' }}"
                         @if (request()->routeIs('backoffice.profile.*')) style="background-color: #0d6efd; color: #ffffff !important;" @endif>
                         <svg class="flex-shrink-0" width="18" height="18" fill="currentColor"

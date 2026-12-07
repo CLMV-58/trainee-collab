@@ -12,7 +12,8 @@
                     {{ $total_records }} {{ Str::plural('Article', $total_records) }}
                 </span>
             </div>
-            <p class="text-muted small mb-0 mt-1">Moderate articles by activating or deactivating their public visibility.</p>
+            <p class="text-muted small mb-0 mt-1">Moderate articles by activating or deactivating their public visibility.
+            </p>
         </div>
 
         <div class="card border-0 shadow-sm">
@@ -43,33 +44,38 @@
                                     </td>
                                     <td>
                                         @if ($record->status === 'active')
-                                            <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">
+                                            <span
+                                                class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">
                                                 Active
                                             </span>
                                         @else
-                                            <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-2 py-1">
+                                            <span
+                                                class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-2 py-1">
                                                 Inactive
                                             </span>
                                         @endif
                                     </td>
                                     <td>
                                         @if ($record->is_featured)
-                                            <span class="badge bg-warning-subtle text-warning border border-warning-subtle px-2 py-1">
+                                            <span
+                                                class="badge bg-warning-subtle text-warning border border-warning-subtle px-2 py-1">
                                                 Featured
                                             </span>
                                         @else
-                                            <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-2 py-1">
+                                            <span
+                                                class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-2 py-1">
                                                 Not featured
                                             </span>
                                         @endif
                                     </td>
                                     <td class="text-end pe-4">
                                         <div class="article-status-actions">
-                                            <form action="{{ route('backoffice.article_status_management.toggle', $record->id) }}"
-                                                method="POST" class="m-0 toggle-status-form"
+                                            <form method="POST" class="m-0 toggle-status-form"
                                                 data-title="{{ $record->name }}"
                                                 data-action="{{ $record->status === 'active' ? 'deactivate' : 'activate' }}">
                                                 @csrf
+
+                                                <input type="hidden" name="id" value="{{ $record->id }}">
                                                 @if ($record->status === 'active')
                                                     <button type="submit" class="btn btn-sm btn-outline-danger">
                                                         Deactivate
@@ -80,11 +86,13 @@
                                                     </button>
                                                 @endif
                                             </form>
-                                            <form action="{{ route('backoffice.article_status_management.toggle_featured', $record->id) }}"
-                                                method="POST" class="m-0 toggle-featured-form"
+                                            <form method="POST" class="m-0 toggle-featured-form"
                                                 data-title="{{ $record->name }}"
                                                 data-action="{{ $record->is_featured ? 'remove from featured' : 'mark as featured' }}">
                                                 @csrf
+                                                @method('PATCH')
+
+                                                <input type="hidden" name="id" value="{{ $record->id }}">
                                                 @if ($record->is_featured)
                                                     <button type="submit" class="btn btn-sm btn-outline-secondary">
                                                         Remove featured
@@ -102,7 +110,8 @@
                                 <tr>
                                     <td colspan="7" class="text-center py-5 text-muted">
                                         <div class="fw-semibold mb-1">No articles found</div>
-                                        <div class="small">Articles created by portal users will appear here for moderation.</div>
+                                        <div class="small">Articles created by portal users will appear here for
+                                            moderation.</div>
                                     </td>
                                 </tr>
                             @endforelse
@@ -125,40 +134,50 @@
                             </div>
                             <div class="d-flex flex-wrap gap-2 mt-2">
                                 @if ($record->status === 'active')
-                                    <span class="badge bg-success-subtle text-success border border-success-subtle">Active</span>
+                                    <span
+                                        class="badge bg-success-subtle text-success border border-success-subtle">Active</span>
                                 @else
-                                    <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">Inactive</span>
+                                    <span
+                                        class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">Inactive</span>
                                 @endif
                                 @if ($record->is_featured)
-                                    <span class="badge bg-warning-subtle text-warning border border-warning-subtle">Featured</span>
+                                    <span
+                                        class="badge bg-warning-subtle text-warning border border-warning-subtle">Featured</span>
                                 @else
-                                    <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">Not featured</span>
+                                    <span
+                                        class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">Not
+                                        featured</span>
                                 @endif
                             </div>
                             <div class="text-secondary small mt-2">
                                 Created {{ $record->created_at ? $record->created_at->format('M d, Y h:i A') : 'N/A' }}
                             </div>
                             <div class="d-grid gap-2 mt-3">
-                                <form action="{{ route('backoffice.article_status_management.toggle', $record->id) }}"
-                                    method="POST" class="m-0 toggle-status-form"
-                                    data-title="{{ $record->name }}"
+                                <form method="POST" class="m-0 toggle-status-form" data-title="{{ $record->name }}"
                                     data-action="{{ $record->status === 'active' ? 'deactivate' : 'activate' }}">
                                     @csrf
+
+                                    <input type="hidden" name="id" value="{{ $record->id }}">
                                     @if ($record->status === 'active')
-                                        <button type="submit" class="btn btn-sm btn-outline-danger w-100">Deactivate</button>
+                                        <button type="submit"
+                                            class="btn btn-sm btn-outline-danger w-100">Deactivate</button>
                                     @else
-                                        <button type="submit" class="btn btn-sm btn-outline-success w-100">Activate</button>
+                                        <button type="submit"
+                                            class="btn btn-sm btn-outline-success w-100">Activate</button>
                                     @endif
                                 </form>
-                                <form action="{{ route('backoffice.article_status_management.toggle_featured', $record->id) }}"
-                                    method="POST" class="m-0 toggle-featured-form"
-                                    data-title="{{ $record->name }}"
+                                <form method="POST" class="m-0 toggle-featured-form" data-title="{{ $record->name }}"
                                     data-action="{{ $record->is_featured ? 'remove from featured' : 'mark as featured' }}">
                                     @csrf
+                                    @method('PATCH')
+
+                                    <input type="hidden" name="id" value="{{ $record->id }}">
                                     @if ($record->is_featured)
-                                        <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Remove featured</button>
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Remove
+                                            featured</button>
                                     @else
-                                        <button type="submit" class="btn btn-sm btn-outline-primary w-100">Mark featured</button>
+                                        <button type="submit" class="btn btn-sm btn-outline-primary w-100">Mark
+                                            featured</button>
                                     @endif
                                 </form>
                             </div>
@@ -198,9 +217,9 @@
 @section('page-scripts')
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             document.querySelectorAll('.toggle-status-form, .toggle-featured-form').forEach(form => {
-                form.addEventListener('submit', function (event) {
+                form.addEventListener('submit', function(event) {
                     event.preventDefault();
                     const title = this.dataset.title || 'this article';
                     const action = this.dataset.action || 'update';

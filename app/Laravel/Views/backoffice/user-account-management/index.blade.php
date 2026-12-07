@@ -61,7 +61,8 @@
                     </thead>
                     <tbody>
                         @forelse ($records as $index => $record)
-                            <tr class="searchable-record" data-search="{{ strtolower($record->name . ' ' . $record->email) }}">
+                            <tr class="searchable-record"
+                                data-search="{{ strtolower($record->name . ' ' . $record->email) }}">
                                 <td class="ps-4 text-muted small">
                                     {{ method_exists($records, 'firstItem') && $records->firstItem() ? $records->firstItem() + $loop->index : $loop->iteration }}
                                 </td>
@@ -97,10 +98,12 @@
                                             </svg>
                                             <span>Edit</span>
                                         </a>
-                                        <form action="{{ route('backoffice.user_account_management.delete', $record->id) }}"
-                                            method="POST" class="d-inline m-0 delete-form" data-name="{{ $record->name }}">
+                                        <form method="POST" class="d-inline m-0 delete-form"
+                                            data-name="{{ $record->name }}">
                                             @csrf
                                             @method('DELETE')
+
+                                            <input type="hidden" name="id" value="{{ $record->id }}">
                                             <button type="submit"
                                                 class="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1"
                                                 title="Delete Account">
@@ -146,10 +149,10 @@
                                 class="btn btn-sm btn-outline-info flex-fill">View</a>
                             <a href="{{ route('backoffice.user_account_management.edit', $record->id) }}"
                                 class="btn btn-sm btn-outline-primary flex-fill">Edit</a>
-                            <form action="{{ route('backoffice.user_account_management.delete', $record->id) }}" method="POST"
-                                class="flex-fill m-0 delete-form" data-name="{{ $record->name }}">
+                            <form method="POST" class="flex-fill m-0 delete-form" data-name="{{ $record->name }}">
                                 @csrf
                                 @method('DELETE')
+                                <input type="hidden" name="id" value="{{ $record->id }}">
                                 <button type="submit" class="btn btn-sm btn-outline-danger w-100">Delete</button>
                             </form>
                         </div>
@@ -169,7 +172,8 @@
         </div>
 
         <div class="card border-0 shadow-sm mt-4">
-            <div class="card-header bg-white py-3 border-bottom d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+            <div
+                class="card-header bg-white py-3 border-bottom d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
                 <div>
                     <h4 class="h5 mb-1 fw-bold text-dark">Deleted User Accounts</h4>
                     <p class="text-muted small mb-0">Restore portal user accounts that were soft-deleted.</p>
@@ -203,9 +207,12 @@
                                         {{ $record->deleted_at ? $record->deleted_at->format('M d, Y h:i A') : 'N/A' }}
                                     </td>
                                     <td class="text-end pe-4">
-                                        <form action="{{ route('backoffice.user_account_management.restore', $record->id) }}"
-                                            method="POST" class="d-inline restore-form" data-name="{{ $record->name }}">
+                                        <form method="POST" class="d-inline restore-form"
+                                            data-name="{{ $record->name }}">
                                             @csrf
+                                            @method('PATCH')
+
+                                            <input type="hidden" name="id" value="{{ $record->id }}">
                                             <button type="submit" class="btn btn-sm btn-outline-success">Restore</button>
                                         </form>
                                     </td>
@@ -230,9 +237,11 @@
                         <div class="text-secondary small mt-1">
                             Deleted {{ $record->deleted_at ? $record->deleted_at->format('M d, Y h:i A') : 'N/A' }}
                         </div>
-                        <form action="{{ route('backoffice.user_account_management.restore', $record->id) }}"
-                            method="POST" class="restore-form mt-2" data-name="{{ $record->name }}">
+                        <form method="POST" class="restore-form mt-2" data-name="{{ $record->name }}">
                             @csrf
+                            @method('PATCH')
+
+                            <input type="hidden" name="id" value="{{ $record->id }}">
                             <button type="submit" class="btn btn-sm btn-outline-success w-100">Restore Account</button>
                         </form>
                     </div>
@@ -255,14 +264,14 @@
 @section('page-scripts')
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             const searchInput = document.getElementById('userTableSearch');
             const visibleCountEl = document.getElementById('userVisibleCount');
             const desktopRows = document.querySelectorAll('.searchable-record');
             const mobileRows = document.querySelectorAll('.searchable-mobile-record');
 
             if (searchInput) {
-                searchInput.addEventListener('input', function () {
+                searchInput.addEventListener('input', function() {
                     const query = this.value.trim().toLowerCase();
                     let visible = 0;
 
@@ -284,7 +293,7 @@
             }
 
             document.querySelectorAll('.delete-form').forEach(form => {
-                form.addEventListener('submit', function (event) {
+                form.addEventListener('submit', function(event) {
                     event.preventDefault();
                     const accountName = this.dataset.name || 'this user account';
 
@@ -305,7 +314,7 @@
             });
 
             document.querySelectorAll('.restore-form').forEach(form => {
-                form.addEventListener('submit', function (event) {
+                form.addEventListener('submit', function(event) {
                     event.preventDefault();
                     const accountName = this.dataset.name || 'this user account';
 

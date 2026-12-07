@@ -8,7 +8,8 @@
                     Content Management
                 </p>
                 <h1 class="h3 fw-bold text-dark mb-1">Edit About Page</h1>
-                <p class="text-secondary mb-0">Manage the About page text and contact button label. The image and button destination stay fixed.</p>
+                <p class="text-secondary mb-0">Manage the About page text and contact button label. The image and button
+                    destination stay fixed.</p>
             </div>
 
             <div class="d-flex gap-2">
@@ -24,15 +25,16 @@
         </div>
 
         <div class="card shadow-sm border-0 overflow-hidden">
-            <form action="{{ route('backoffice.cms.update_about') }}" method="POST">
+            <form method="POST">
                 @csrf
                 <div class="card-body p-4 p-md-5">
                     <div class="mb-4">
                         <label for="title" class="form-label fw-semibold text-secondary small text-uppercase">
                             Page Title / Heading
                         </label>
-                        <input type="text" class="form-control @error('title') is-invalid @enderror" id="title" name="title"
-                            placeholder="Welcome to Rtcl" value="{{ old('title', $record->title ?? 'Welcome to Rtcl') }}">
+                        <input type="text" class="form-control @error('title') is-invalid @enderror" id="title"
+                            name="title" placeholder="Welcome to Rtcl"
+                            value="{{ old('title', $record->title ?? 'Welcome to Rtcl') }}">
                         @if ($errors->first('title'))
                             <div class="text-danger small mt-1">{{ $errors->first('title') }}</div>
                         @endif
@@ -55,8 +57,7 @@
                             Page Content
                         </label>
                         <div id="editor">
-                            <textarea class="form-control editor" id="content"
-                                name="content">{{ old('content', $record->content ?? '') }}</textarea>
+                            <textarea class="form-control editor" id="content" name="content">{{ old('content', $record->content ?? '') }}</textarea>
                         </div>
                         @if ($errors->first('content'))
                             <div class="text-danger small mt-1">{{ $errors->first('content') }}</div>
@@ -107,7 +108,8 @@
                         @enderror
                     </div>
                     <div class="mb-2">
-                        <label for="contact_button_label" class="form-label fw-semibold text-secondary small text-uppercase">
+                        <label for="contact_button_label"
+                            class="form-label fw-semibold text-secondary small text-uppercase">
                             Contact Button Label
                         </label>
                         <input type="text" class="form-control @error('contact_button_label') is-invalid @enderror"
@@ -146,22 +148,40 @@
                 'undo', 'redo'
             ],
             heading: {
-                options: [
-                    { model: 'paragraph', title: 'Paragraph', class: 'ck-heading_paragraph' },
-                    { model: 'heading1', view: 'h1', title: 'Heading 1', class: 'ck-heading_heading1' },
-                    { model: 'heading2', view: 'h2', title: 'Heading 2', class: 'ck-heading_heading2' },
-                    { model: 'heading3', view: 'h3', title: 'Heading 3', class: 'ck-heading_heading3' }
+                options: [{
+                        model: 'paragraph',
+                        title: 'Paragraph',
+                        class: 'ck-heading_paragraph'
+                    },
+                    {
+                        model: 'heading1',
+                        view: 'h1',
+                        title: 'Heading 1',
+                        class: 'ck-heading_heading1'
+                    },
+                    {
+                        model: 'heading2',
+                        view: 'h2',
+                        title: 'Heading 2',
+                        class: 'ck-heading_heading2'
+                    },
+                    {
+                        model: 'heading3',
+                        view: 'h3',
+                        title: 'Heading 3',
+                        class: 'ck-heading_heading3'
+                    }
                 ]
             }
         }));
         const editorsReady = Promise.all(editorPromises);
         editorsReady.catch(error => console.error(error));
 
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             const submitBtn = document.querySelector('.submit-btn');
             const form = submitBtn.closest('form');
 
-            form.addEventListener('submit', function (event) {
+            form.addEventListener('submit', function(event) {
                 event.preventDefault();
 
                 Swal.fire({

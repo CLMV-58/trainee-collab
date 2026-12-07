@@ -6,6 +6,7 @@ use App\Laravel\Requests\PageRequest;
 use App\Laravel\Models\Admin;
 use App\Laravel\Requests\Backoffice\AdminAccountRequest;
 use App\Laravel\Requests\Backoffice\AdminAccountUpdateRequest;
+use Illuminate\Support\Facades\DB;
 
 class AdminAccountManagementController extends Controller
 {
@@ -31,11 +32,22 @@ class AdminAccountManagementController extends Controller
 
     public function store(AdminAccountRequest $request)
     {
-        $admin = new Admin();
-        $admin->name = strtoupper($request->input('name'));
-        $admin->email = strtolower($request->input('email'));
-        $admin->password = bcrypt($request->input('password'));
-        $admin->save();
+        DB::beginTransaction();
+
+        try {
+            $admin = new Admin();
+            $admin->name = strtoupper($request->input('name'));
+            $admin->email = strtolower($request->input('email'));
+            $admin->password = bcrypt($request->input('password'));
+            $admin->save();
+
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollback();
+            session()->flash('notification-status', "failed");
+            session()->flash('notification-msg', "Server failed. Please try again later.");
+            return redirect()->back();
+        }
 
         session()->flash('notification-status', "success");
         session()->flash('notification-msg', "Administrator account successfully created.");
@@ -72,37 +84,6 @@ class AdminAccountManagementController extends Controller
         }
     }
 
-    /*
-    public function password(PageRequest $request, $id = null)
-    {
-        $this->data['record'] = Admin::findOrFail($id);
-
-        return view('backoffice.admin-account-management.password', $this->data);
-    }
-
-    public function update_password(AdminAccountPasswordRequest $request, $id = null)
-    {
-        DB::beginTransaction();
-
-        try {
-            $user = Admin::findOrFail($id);
-            $user->password = bcrypt($request->input('password'));
-            $user->save();
-
-            DB::commit();
-
-            session()->flash('notification-status', "success");
-            session()->flash('notification-msg', "Admin password successfully updated.");
-            return redirect()->route('backoffice.admin_account_management.edit', $user->id);
-        } catch (\Exception $e) {
-            DB::rollback();
-            session()->flash('notification-status', "failed");
-            session()->flash('notification-msg', "Server failed. Please try again later.");
-            return redirect()->back();
-        }
-    }
-    */
-
     public function show(PageRequest $request, $id = null)
     {
         $this->data['record'] = Admin::findOrFail($id);
@@ -110,8 +91,10 @@ class AdminAccountManagementController extends Controller
         return view('backoffice.admin-account-management.show', $this->data);
     }
 
-    public function delete(PageRequest $request, $id = null)
+    public function delete(PageRequest $request)
     {
+        $id = $request->input('id');
+
         if ((int) $id === (int) Auth('admin')->id()) {
             session()->flash('notification-status', "failed");
             session()->flash('notification-msg', "You cannot delete the account currently in use.");
@@ -126,8 +109,10 @@ class AdminAccountManagementController extends Controller
         return redirect()->route('backoffice.admin_account_management.index');
     }
 
-    public function restore(PageRequest $request, $id = null)
+    public function restore(PageRequest $request)
     {
+        $id = $request->input('id');
+
         $admin = Admin::onlyTrashed()->findOrFail($id);
         $admin->restore();
 

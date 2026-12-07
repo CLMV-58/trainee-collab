@@ -47,11 +47,12 @@
                                         {{ $record->created_at ? $record->created_at->format('M d, Y h:i A') : 'N/A' }}
                                     </td>
                                     <td class="text-end pe-4">
-                                        <form action="{{ route('backoffice.contact_messages.delete', $record->id) }}"
-                                            method="POST" class="d-inline m-0 delete-form"
+                                        <form method="POST" class="d-inline m-0 delete-form"
                                             data-name="{{ $record->name }}">
                                             @csrf
                                             @method('DELETE')
+
+                                            <input type="hidden" name="id" value="{{ $record->id }}">
                                             <button type="submit" class="btn btn-sm btn-outline-danger">
                                                 Delete
                                             </button>
@@ -62,7 +63,8 @@
                                 <tr>
                                     <td colspan="6" class="text-center py-5 text-muted">
                                         <div class="fw-semibold mb-1">No contact messages yet</div>
-                                        <div class="small">Messages submitted from the public Contact page will appear here.</div>
+                                        <div class="small">Messages submitted from the public Contact page will appear
+                                            here.</div>
                                     </td>
                                 </tr>
                             @endforelse
@@ -77,7 +79,8 @@
                             <div class="d-flex justify-content-between align-items-start gap-2">
                                 <div class="min-w-0">
                                     <h5 class="h6 fw-bold text-dark mb-1 text-break">{{ $record->name }}</h5>
-                                    <a href="mailto:{{ $record->email }}" class="small text-break">{{ $record->email }}</a>
+                                    <a href="mailto:{{ $record->email }}"
+                                        class="small text-break">{{ $record->email }}</a>
                                 </div>
                                 <span class="text-muted small flex-shrink-0">
                                     #{{ ($records->currentPage() - 1) * $records->perPage() + $index + 1 }}
@@ -96,11 +99,11 @@
                             <div class="text-secondary small mt-3">
                                 Submitted {{ $record->created_at ? $record->created_at->format('M d, Y h:i A') : 'N/A' }}
                             </div>
-                            <form action="{{ route('backoffice.contact_messages.delete', $record->id) }}"
-                                method="POST" class="delete-form mt-3"
-                                data-name="{{ $record->name }}">
+                            <form method="POST" class="delete-form mt-3" data-name="{{ $record->name }}">
                                 @csrf
                                 @method('DELETE')
+
+                                <input type="hidden" name="id" value="{{ $record->id }}">
                                 <button type="submit" class="btn btn-sm btn-outline-danger w-100">Delete message</button>
                             </form>
                         </div>
@@ -124,9 +127,9 @@
 @section('page-scripts')
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             document.querySelectorAll('.delete-form').forEach(form => {
-                form.addEventListener('submit', function (event) {
+                form.addEventListener('submit', function(event) {
                     event.preventDefault();
                     const senderName = this.dataset.name || 'this message';
 

@@ -158,7 +158,7 @@
                                         style="width: 30px; height: 30px;">&#8599;</span>
                                 </a>
 
-                                <a href="{{ route('backoffice.profile.show') }}"
+                                <a href="{{ route('backoffice.profile.index') }}"
                                     class="p-3 rounded-3 text-decoration-none d-flex justify-content-between align-items-center border"
                                     style="background-color: honeydew;">
                                     <div>
@@ -190,7 +190,7 @@
 
 @section('page-scripts')
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             const dateTimeEl = document.getElementById('live-date-time');
 
             function updateDateTime() {
