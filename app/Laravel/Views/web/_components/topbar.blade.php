@@ -74,10 +74,34 @@
                   <hr class="dropdown-divider">
                 </li>
                 <li>
-                  <form action="{{ route('portal.logout') }}" method="POST" class="m-0">
+                  <form action="{{ route('portal.logout') }}" method="POST" class="m-0 logout-confirm-form">
                     @csrf
                     <button type="submit" class="dropdown-item">Logout</button>
                   </form>
+                  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+                  <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                      document.querySelectorAll('.logout-confirm-form').forEach(form => {
+                        form.addEventListener('submit', function (event) {
+                          event.preventDefault();
+
+                          Swal.fire({
+                            title: 'Are you sure?',
+                            text: 'Do you want to sign out?',
+                            icon: 'question',
+                            showCancelButton: true,
+                            confirmButtonColor: '#3085d6',
+                            cancelButtonColor: '#6c757d',
+                            confirmButtonText: 'Yes, sign out!'
+                          }).then((result) => {
+                            if (result.isConfirmed) {
+                              this.submit();
+                            }
+                          });
+                        });
+                      });
+                    });
+                  </script>
                 </li>
               </ul>
             </div>

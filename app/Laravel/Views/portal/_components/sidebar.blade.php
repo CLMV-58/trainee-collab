@@ -115,7 +115,7 @@
             <hr class="text-secondary opacity-25 w-100 my-3">
 
             <div class="w-100">
-                <form action="{{ route('portal.logout') }}" method="POST" class="m-0">
+                <form action="{{ route('portal.logout') }}" method="POST" class="m-0 logout-confirm-form">
                     @csrf
                     <button type="submit" title="Sign Out"
                         class="btn btn-outline-danger btn-sm w-100 d-flex align-items-center justify-content-center gap-2">
@@ -128,6 +128,30 @@
                         <span class="sidebar-text">Sign Out</span>
                     </button>
                 </form>
+                <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+                <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                        document.querySelectorAll('.logout-confirm-form').forEach(form => {
+                            form.addEventListener('submit', function (event) {
+                                event.preventDefault();
+
+                                Swal.fire({
+                                    title: 'Are you sure?',
+                                    text: 'Do you want to sign out?',
+                                    icon: 'question',
+                                    showCancelButton: true,
+                                    confirmButtonColor: '#3085d6',
+                                    cancelButtonColor: '#6c757d',
+                                    confirmButtonText: 'Yes, sign out!'
+                                }).then((result) => {
+                                    if (result.isConfirmed) {
+                                        this.submit();
+                                    }
+                                });
+                            });
+                        });
+                    });
+                </script>
             </div>
         </div>
 

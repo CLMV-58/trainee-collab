@@ -23,7 +23,7 @@
             </div>
 
             <div class="card shadow-sm border-0 overflow-hidden">
-                <form action="{{ route('backoffice.user_account_management.store') }}" method="POST">
+                <form action="{{ route('backoffice.user_account_management.store') }}" method="POST" novalidate>
                     @csrf
                     <div class="card-body p-4 p-md-5">
                         <div class="row g-3">
