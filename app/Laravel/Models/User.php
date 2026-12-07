@@ -21,7 +21,7 @@ class User extends Authenticatable implements JWTSubject
 
     use SoftDeletes;
 
-    protected $table = 'user';
+    protected $table = 'users';
 
     /**
      * The attributes that are mass assignable.

@@ -5,14 +5,23 @@
         $total_records = method_exists($records, 'total') ? $records->total() : $records->count();
     @endphp
     <div class="container py-4 py-md-5">
-        <div class="mb-4">
-            <div class="d-flex align-items-center gap-2">
-                <h3 class="mb-0 fw-bold text-dark">Admin Account Management</h3>
-                <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle">
-                    {{ $total_records }} {{ Str::plural('Account', $total_records) }}
-                </span>
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+            <div>
+                <div class="d-flex align-items-center gap-2">
+                    <h3 class="mb-0 fw-bold text-dark">Admin Account Management</h3>
+                    <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle">
+                        {{ $total_records }} {{ Str::plural('Account', $total_records) }}
+                    </span>
+                </div>
+                <p class="text-muted small mb-0 mt-1">Manage administrator credentials, access levels, and account details.</p>
             </div>
-            <p class="text-muted small mb-0 mt-1">Manage administrator credentials, access levels, and account details.</p>
+            <a href="{{ route('backoffice.admin_account_management.create') }}"
+                class="btn btn-primary d-inline-flex align-items-center justify-content-center gap-2 shadow-sm">
+                <svg width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M8 1a.5.5 0 0 1 .5.5v6h6a.5.5 0 0 1 0 1h-6v6a.5.5 0 0 1-1 0v-6h-6a.5.5 0 0 1 0-1h6v-6A.5.5 0 0 1 8 1" />
+                </svg>
+                <span>Create Admin</span>
+            </a>
         </div>
 
         <div class="card border-0 shadow-sm">

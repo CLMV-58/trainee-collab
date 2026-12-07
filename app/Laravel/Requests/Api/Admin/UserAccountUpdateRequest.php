@@ -16,7 +16,7 @@ class UserAccountUpdateRequest extends ApiRequestManager
                 'required',
                 'email',
                 'max:255',
-                Rule::unique('user', 'email')->ignore($this->route('id')),
+                Rule::unique('users', 'email')->ignore($this->route('id')),
             ],
             'password' => 'sometimes|required|string|min:8|confirmed',
         ];

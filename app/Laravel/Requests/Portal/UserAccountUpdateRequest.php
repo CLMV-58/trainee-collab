@@ -9,7 +9,7 @@ class UserAccountUpdateRequest extends RequestManager
     {
         $rules = [
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:user,email,' . auth('user')->id(),
+            'email' => 'required|email|unique:users,email,' . auth('user')->id(),
             'password' => 'nullable|string|min:8|confirmed',
             'profile_photo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ];

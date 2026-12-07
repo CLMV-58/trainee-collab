@@ -12,7 +12,7 @@ class UserAccountUpdateRequest extends RequestManager
 
         return [
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:user,email,' . $id,
+            'email' => 'required|email|unique:users,email,' . $id,
         ];
     }
 

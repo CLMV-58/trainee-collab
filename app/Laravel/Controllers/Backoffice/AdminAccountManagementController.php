@@ -4,9 +4,8 @@ namespace App\Laravel\Controllers\Backoffice;
 
 use App\Laravel\Requests\PageRequest;
 use App\Laravel\Models\Admin;
-use Illuminate\Support\Facades\DB;
+use App\Laravel\Requests\Backoffice\AdminAccountRequest;
 use App\Laravel\Requests\Backoffice\AdminAccountUpdateRequest;
-use App\Laravel\Requests\Backoffice\AdminAccountPasswordRequest;
 
 class AdminAccountManagementController extends Controller
 {
@@ -23,6 +22,24 @@ class AdminAccountManagementController extends Controller
             ->paginate(10, ['*'], 'deleted_page');
 
         return view('backoffice.admin-account-management.index', $this->data);
+    }
+
+    public function create()
+    {
+        return view('backoffice.admin-account-management.create', $this->data);
+    }
+
+    public function store(AdminAccountRequest $request)
+    {
+        $admin = new Admin();
+        $admin->name = strtoupper($request->input('name'));
+        $admin->email = strtolower($request->input('email'));
+        $admin->password = bcrypt($request->input('password'));
+        $admin->save();
+
+        session()->flash('notification-status', "success");
+        session()->flash('notification-msg', "Administrator account successfully created.");
+        return redirect()->route('backoffice.admin_account_management.index');
     }
 
     public function edit(PageRequest $request, $id = null)

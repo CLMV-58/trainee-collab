@@ -84,9 +84,7 @@
 
                     <div class="card-footer bg-white text-center py-3">
                         <small class="text-body-secondary">
-                            Don't have an account?
-                            <a href="{{ route('backoffice.auth.register') }}"
-                                class="text-decoration-none fw-semibold">Register here</a>
+                            Administrator accounts are created by an existing administrator.
                         </small>
                     </div>
                 </form>
