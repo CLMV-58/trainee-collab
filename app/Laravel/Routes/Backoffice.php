@@ -10,7 +10,6 @@ Route::group([
     'prefix' => "admin",
     'middleware' => ["web"]
 ], function () {
-
     include app_path("Laravel/Routes/Backoffice/Auth.php");
 
     Route::group(['middleware' => "backoffice.auth"], function () {

@@ -56,7 +56,8 @@
                                 </span>
                                 <span
                                     class="badge bg-light text-dark border px-3 py-2 d-inline-flex align-items-center gap-1">
-                                    <svg width="8" height="8" fill="currentColor" class="text-success" viewBox="0 0 16 16">
+                                    <svg width="8" height="8" fill="currentColor" class="text-success"
+                                        viewBox="0 0 16 16">
                                         <circle cx="8" cy="8" r="8" />
                                     </svg>
                                     <span>Active</span>

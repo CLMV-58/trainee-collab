@@ -83,11 +83,11 @@
 @section('page-scripts')
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             const submitBtn = document.querySelector('.submit-btn');
             const form = submitBtn.closest('form');
 
-            form.addEventListener('submit', function (event) {
+            form.addEventListener('submit', function(event) {
                 event.preventDefault();
 
                 Swal.fire({

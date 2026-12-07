@@ -8,7 +8,8 @@
                     Content Management
                 </p>
                 <h1 class="h3 fw-bold text-dark mb-1">Edit Home Page</h1>
-                <p class="text-secondary mb-0">Manage the home page text and button labels. Images and button destinations stay fixed.</p>
+                <p class="text-secondary mb-0">Manage the home page text and button labels. Images and button destinations
+                    stay fixed.</p>
             </div>
 
             <div class="d-flex gap-2">
@@ -24,15 +25,16 @@
         </div>
 
         <div class="card shadow-sm border-0 overflow-hidden">
-            <form action="{{ route('backoffice.cms.update_home') }}" method="POST">
+            <form method="POST">
                 @csrf
                 <div class="card-body p-4 p-md-5">
                     <div class="mb-4">
                         <label for="title" class="form-label fw-semibold text-secondary small text-uppercase">
                             Page Title / Heading
                         </label>
-                        <input type="text" class="form-control @error('title') is-invalid @enderror" id="title" name="title"
-                            placeholder="Welcome to Rtcl" value="{{ old('title', $record->title ?? 'Welcome to Rtcl') }}">
+                        <input type="text" class="form-control @error('title') is-invalid @enderror" id="title"
+                            name="title" placeholder="Welcome to Rtcl"
+                            value="{{ old('title', $record->title ?? 'Welcome to Rtcl') }}">
                         @if ($errors->first('title'))
                             <div class="text-danger small mt-1">{{ $errors->first('title') }}</div>
                         @endif
@@ -43,15 +45,16 @@
                             <label for="badge_text" class="form-label fw-semibold text-secondary small text-uppercase">
                                 Badge Text
                             </label>
-                            <input type="text" class="form-control @error('badge_text') is-invalid @enderror" id="badge_text"
-                                name="badge_text"
+                            <input type="text" class="form-control @error('badge_text') is-invalid @enderror"
+                                id="badge_text" name="badge_text"
                                 value="{{ old('badge_text', $record->badge_text ?? 'Editorial & Knowledge Hub') }}">
                             @error('badge_text')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="col-md-6 mb-4">
-                            <label for="primary_button_label" class="form-label fw-semibold text-secondary small text-uppercase">
+                            <label for="primary_button_label"
+                                class="form-label fw-semibold text-secondary small text-uppercase">
                                 Primary Button Label
                             </label>
                             <input type="text" class="form-control @error('primary_button_label') is-invalid @enderror"
@@ -62,7 +65,8 @@
                             @enderror
                         </div>
                         <div class="col-md-6 mb-4">
-                            <label for="secondary_button_label" class="form-label fw-semibold text-secondary small text-uppercase">
+                            <label for="secondary_button_label"
+                                class="form-label fw-semibold text-secondary small text-uppercase">
                                 Secondary Button Label
                             </label>
                             <input type="text" class="form-control @error('secondary_button_label') is-invalid @enderror"
@@ -99,7 +103,8 @@
                             @enderror
                         </div>
                         <div class="col-md-6 mb-4">
-                            <label for="featured_link_label" class="form-label fw-semibold text-secondary small text-uppercase">
+                            <label for="featured_link_label"
+                                class="form-label fw-semibold text-secondary small text-uppercase">
                                 Articles Link Label
                             </label>
                             <input type="text" class="form-control @error('featured_link_label') is-invalid @enderror"
@@ -116,8 +121,7 @@
                             Page Content
                         </label>
                         <div id="editor">
-                            <textarea class="form-control editor" id="content"
-                                name="content">{{ old('content', $record->content ?? '') }}</textarea>
+                            <textarea class="form-control editor" id="content" name="content">{{ old('content', $record->content ?? '') }}</textarea>
                         </div>
                         @if ($errors->first('content'))
                             <div class="text-danger small mt-1">{{ $errors->first('content') }}</div>
@@ -152,22 +156,40 @@
                 'undo', 'redo'
             ],
             heading: {
-                options: [
-                    { model: 'paragraph', title: 'Paragraph', class: 'ck-heading_paragraph' },
-                    { model: 'heading1', view: 'h1', title: 'Heading 1', class: 'ck-heading_heading1' },
-                    { model: 'heading2', view: 'h2', title: 'Heading 2', class: 'ck-heading_heading2' },
-                    { model: 'heading3', view: 'h3', title: 'Heading 3', class: 'ck-heading_heading3' }
+                options: [{
+                        model: 'paragraph',
+                        title: 'Paragraph',
+                        class: 'ck-heading_paragraph'
+                    },
+                    {
+                        model: 'heading1',
+                        view: 'h1',
+                        title: 'Heading 1',
+                        class: 'ck-heading_heading1'
+                    },
+                    {
+                        model: 'heading2',
+                        view: 'h2',
+                        title: 'Heading 2',
+                        class: 'ck-heading_heading2'
+                    },
+                    {
+                        model: 'heading3',
+                        view: 'h3',
+                        title: 'Heading 3',
+                        class: 'ck-heading_heading3'
+                    }
                 ]
             }
         }));
         const editorsReady = Promise.all(editorPromises);
         editorsReady.catch(error => console.error(error));
 
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             const submitBtn = document.querySelector('.submit-btn');
             const form = submitBtn.closest('form');
 
-            form.addEventListener('submit', function (event) {
+            form.addEventListener('submit', function(event) {
                 event.preventDefault();
 
                 Swal.fire({

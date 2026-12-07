@@ -10,6 +10,7 @@ use App\Laravel\Models\User;
 class MainController extends Controller
 {
     public function __construct() {}
+
     public function index(PageRequest $request)
     {
         $this->data['page_title'] = "Dashboard";

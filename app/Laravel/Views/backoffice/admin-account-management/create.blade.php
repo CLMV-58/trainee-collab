@@ -23,8 +23,9 @@
             </div>
 
             <div class="card shadow-sm border-0 overflow-hidden">
-                <form action="{{ route('backoffice.admin_account_management.store') }}" method="POST" novalidate>
+                <form method="POST">
                     @csrf
+
                     <div class="card-body p-4 p-md-5">
                         <div class="row g-3">
                             <div class="col-md-6">
@@ -43,7 +44,8 @@
                                     Email Address
                                 </label>
                                 <input type="email" class="form-control @error('email') is-invalid @enderror"
-                                    id="email" name="email" value="{{ old('email') }}" placeholder="name@example.com">
+                                    id="email" name="email" value="{{ old('email') }}"
+                                    placeholder="name@example.com">
                                 @error('email')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror

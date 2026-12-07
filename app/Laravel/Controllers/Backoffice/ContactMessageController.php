@@ -19,8 +19,9 @@ class ContactMessageController extends Controller
         return view('backoffice.contact-messages.index', $this->data);
     }
 
-    public function delete(PageRequest $request, $id = null)
+    public function delete(PageRequest $request)
     {
+        $id = $request->input('id');
         $message = ContactMessage::findOrFail($id);
         $message->delete();
 
