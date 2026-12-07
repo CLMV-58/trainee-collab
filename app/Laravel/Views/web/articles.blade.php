@@ -33,15 +33,15 @@
                         <div class="card h-100 text-start shadow-sm border-0">
                             <a href="{{ route('web.article', $article['route_id'] ?? $article['id']) }}"
                                 class="ratio ratio-4x3 bg-light overflow-hidden rounded-top">
-                                <img src="{{ asset(!empty($article['image']) ? $article['image'] : 'assets/images/home1.svg') }}"
-                                    alt="{{ $article['title'] }}">
+                                <img src="{{ $article['image'] }}" alt="{{ $article['title'] }}">
                             </a>
                             <div class="card-body d-flex flex-column p-4">
                                 <div class="d-flex align-items-center justify-content-between text-muted small mb-2">
                                     <div>
                                         <span class="badge bg-primary-subtle text-primary">Editorial</span>
                                         @if (!empty($article['is_featured']))
-                                            <span class="badge bg-warning-subtle text-warning border border-warning-subtle">Featured</span>
+                                            <span
+                                                class="badge bg-warning-subtle text-warning border border-warning-subtle">Featured</span>
                                         @endif
                                     </div>
                                     <span>{{ $article['published_at'] ?? 'June 10, 2026' }}</span>
@@ -63,8 +63,10 @@
                         <div class="card border-0 shadow-sm text-center py-5">
                             <div class="card-body">
                                 <h5 class="fw-bold text-dark mb-1">No articles found</h5>
-                                <p class="text-secondary small mb-3">Try clearing your search filter or check back later.</p>
-                                <a href="{{ route('web.articles') }}" class="btn btn-outline-primary btn-sm">Reset Search</a>
+                                <p class="text-secondary small mb-3">Try clearing your search filter or check back later.
+                                </p>
+                                <a href="{{ route('web.articles') }}" class="btn btn-outline-primary btn-sm">Reset
+                                    Search</a>
                             </div>
                         </div>
                     </div>

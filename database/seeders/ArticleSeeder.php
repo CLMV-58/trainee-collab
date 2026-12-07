@@ -14,7 +14,7 @@ class ArticleSeeder extends Seeder
     public function run(): void
     {
         $authors = User::query()->pluck('id')->all();
-        $remaining = max(0, 10 - Article::withTrashed()->count());
+        $remaining = max(0, 100 - Article::withTrashed()->count());
 
         for ($i = 0; $i < $remaining; $i++) {
             $article = new Article();

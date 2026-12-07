@@ -14,7 +14,8 @@
                         <div class="lead text-secondary mb-4">{!! $home->content !!}</div>
                     @else
                         <p class="lead text-secondary mb-4">
-                            Discover well-crafted articles, practical guides, and curated insights built for curious readers.
+                            Discover well-crafted articles, practical guides, and curated insights built for curious
+                            readers.
                             Browse featured stories, explore topics in depth, and stay connected with our growing community.
                         </p>
                     @endif
@@ -50,14 +51,12 @@
                 <div class="btn-group btn-group-sm" role="group" aria-label="Filter home page articles">
                     <a href="{{ route('web.home', ['filter' => 'latest']) }}"
                         class="btn {{ $article_filter === 'latest' ? 'btn-primary' : 'btn-outline-primary' }}"
-                        data-home-article-filter="latest"
-                        @if ($article_filter === 'latest') aria-current="true" @endif>
+                        data-home-article-filter="latest" @if ($article_filter === 'latest') aria-current="true" @endif>
                         Latest
                     </a>
                     <a href="{{ route('web.home', ['filter' => 'featured']) }}"
                         class="btn {{ $article_filter === 'featured' ? 'btn-primary' : 'btn-outline-primary' }}"
-                        data-home-article-filter="featured"
-                        @if ($article_filter === 'featured') aria-current="true" @endif>
+                        data-home-article-filter="featured" @if ($article_filter === 'featured') aria-current="true" @endif>
                         Featured
                     </a>
                 </div>
@@ -71,8 +70,8 @@
                         <div class="card h-100 text-start shadow-sm border-0">
                             <a href="{{ route('web.article', $article['route_id'] ?? $article['id']) }}"
                                 class="ratio ratio-4x3 bg-light overflow-hidden rounded-top">
-                                <img src="{{ asset(!empty($article['image']) ? $article['image'] : 'assets/images/home1.svg') }}"
-                                    class="w-100 h-100 object-fit-cover" alt="{{ $article['title'] }}">
+                                <img src="{{ $article['image'] }}" class="w-100 h-100 object-fit-cover"
+                                    alt="{{ $article['title'] }}">
                             </a>
                             <div class="card-body d-flex flex-column">
                                 <div class="d-flex align-items-center justify-content-between text-muted small mb-2">
@@ -91,8 +90,7 @@
                         </div>
                     </div>
                 @endforeach
-                <div class="col-12" data-home-article-empty
-                    @if ($article_filter !== 'featured' || $has_featured_articles) hidden @endif>
+                <div class="col-12" data-home-article-empty @if ($article_filter !== 'featured' || $has_featured_articles) hidden @endif>
                     <div class="card border-0 shadow-sm text-center py-4">
                         <div class="card-body">
                             <h5 class="fw-bold text-dark mb-1">No featured articles yet</h5>
@@ -115,7 +113,7 @@
 
 @section('page-scripts')
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             const filterLinks = Array.from(document.querySelectorAll('[data-home-article-filter]'));
             const articleCards = Array.from(document.querySelectorAll('[data-home-article-card]'));
             const emptyState = document.querySelector('[data-home-article-empty]');
@@ -124,17 +122,17 @@
                 return;
             }
 
-            const applyFilter = function (filter) {
+            const applyFilter = function(filter) {
                 let visibleCount = 0;
 
-                articleCards.forEach(function (card) {
+                articleCards.forEach(function(card) {
                     const visible = filter === 'latest' || card.dataset.featured === 'true';
                     card.hidden = !visible;
                     if (visible) visibleCount++;
                 });
 
                 emptyState.hidden = visibleCount > 0;
-                filterLinks.forEach(function (link) {
+                filterLinks.forEach(function(link) {
                     const active = link.dataset.homeArticleFilter === filter;
                     link.classList.toggle('btn-primary', active);
                     link.classList.toggle('btn-outline-primary', !active);
@@ -146,27 +144,29 @@
                 });
             };
 
-            const activeLink = filterLinks.find(function (link) {
+            const activeLink = filterLinks.find(function(link) {
                 return link.getAttribute('aria-current') === 'true';
             });
             let activeFilter = activeLink?.dataset.homeArticleFilter || 'latest';
             applyFilter(activeFilter);
 
-            filterLinks.forEach(function (link) {
-                link.addEventListener('click', function (event) {
+            filterLinks.forEach(function(link) {
+                link.addEventListener('click', function(event) {
                     event.preventDefault();
                     const filter = link.dataset.homeArticleFilter;
                     if (!filter || filter === activeFilter) {
                         return;
                     }
 
-                    history.pushState({ filter }, '', link.href);
+                    history.pushState({
+                        filter
+                    }, '', link.href);
                     activeFilter = filter;
                     applyFilter(activeFilter);
                 });
             });
 
-            window.addEventListener('popstate', function () {
+            window.addEventListener('popstate', function() {
                 const filter = new URLSearchParams(window.location.search).get('filter');
                 activeFilter = filter === 'featured' ? 'featured' : 'latest';
                 applyFilter(activeFilter);

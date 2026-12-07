@@ -3,7 +3,6 @@
 namespace App\Laravel\Controllers\Backoffice;
 
 use App\Laravel\Requests\PageRequest;
-use Illuminate\Support\Facades\Auth;
 
 class AuthenticationController extends Controller
 {
@@ -42,5 +41,4 @@ class AuthenticationController extends Controller
         session()->flash('notification-msg', "Invalid credentials. Please try again.");
         return redirect()->back()->withInput($request->only('email'));
     }
-
 }

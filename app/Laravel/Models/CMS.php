@@ -32,15 +32,6 @@ class CMS extends Model
         'support_content',
     ];
 
-    public static function home(?int $user_id = null): ?CMSHome
-    {
-        // Global CMS: returns the active CMS configuration regardless of individual user
-        return (new CMSHome)->newQuery()
-            ->orderByDesc('created_at')
-            ->orderByDesc('id')
-            ->first();
-    }
-
     public static function model(string $page): CMS
     {
         return match (strtolower($page)) {
@@ -51,18 +42,24 @@ class CMS extends Model
         };
     }
 
-    public static function about(?int $user_id = null): ?CMSAbout
+    public static function home(): ?CMSHome
     {
-        // Global CMS: returns the active CMS configuration regardless of individual user
+        return (new CMSHome)->newQuery()
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->first();
+    }
+
+    public static function about(): ?CMSAbout
+    {
         return (new CMSAbout)->newQuery()
             ->orderByDesc('created_at')
             ->orderByDesc('id')
             ->first();
     }
 
-    public static function contact(?int $user_id = null): ?CMSContact
+    public static function contact(): ?CMSContact
     {
-        // Global CMS: returns the active CMS configuration regardless of individual user
         return (new CMSContact)->newQuery()
             ->orderByDesc('created_at')
             ->orderByDesc('id')

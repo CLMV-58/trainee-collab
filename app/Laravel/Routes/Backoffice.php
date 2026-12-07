@@ -15,8 +15,7 @@ Route::group([
 
     Route::group(['middleware' => "backoffice.auth"], function () {
         Route::get('/', ['as' => 'dashboard', 'uses' => 'MainController@index']);
-
-        Route::post('logout', ['as' => 'logout', 'uses' => 'AuthenticationController@logout']);
+        Route::get('logout', ['as' => 'logout', 'uses' => 'AuthenticationController@logout']);
 
         include app_path("Laravel/Routes/Backoffice/AdminAccountManagement.php");
         include app_path("Laravel/Routes/Backoffice/UserAccountManagement.php");

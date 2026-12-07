@@ -8,7 +8,7 @@ class ArticleRequest extends RequestManager
 {
     public function rules()
     {
-        $is_update = (bool) $this->route('id');
+        $is_update = (bool) $this->input('id');
 
         return [
             'name' => "required|between:2,30|regex:/^[A-Za-z0-9'-. \s]+$/",

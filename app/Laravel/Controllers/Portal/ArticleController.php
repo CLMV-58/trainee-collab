@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Laravel\Controllers\Portal\CMS;
+namespace App\Laravel\Controllers\Portal;
 
 use App\Laravel\Controllers\Portal\Controller;
 use App\Laravel\Models\Article;
@@ -8,6 +8,7 @@ use App\Laravel\Requests\PageRequest;
 use App\Laravel\Requests\Portal\CMS\ArticleRequest;
 use App\Laravel\Services\ImageUploader;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class ArticleController extends Controller
 {
@@ -18,46 +19,74 @@ class ArticleController extends Controller
             ->orderByDesc('updated_at')
             ->get();
 
-        return view('portal.cms.articles', $this->data);
+        return view('portal.articles', $this->data);
     }
 
     public function store(ArticleRequest $request)
     {
-        $article = new Article;
-        $article->user_id = Auth::guard('user')->id();
-        $article->name = $request->input('name');
-        $article->description = $request->input('description');
-        $article->status = 'active';
+        DB::beginTransaction();
 
-        $this->set_article_image($article, $request);
-        $article->save();
+        try {
+            $article = new Article;
+            $article->user_id = Auth::guard('user')->id();
+            $article->name = $request->input('name');
+            $article->description = $request->input('description');
+            $article->status = 'active';
+
+            $this->set_article_image($article, $request);
+            $article->save();
+
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollback();
+
+            session()->flash('notification-status', 'failed');
+            session()->flash('notification-msg', 'Server error. Please try again later.');
+
+            return redirect()->back()->withInput();
+        }
 
         session()->flash('notification-status', 'success');
         session()->flash('notification-msg', 'Article successfully created.');
 
-        return redirect()->route('portal.cms.articles');
+        return redirect()->route('portal.articles.index');
     }
 
-    public function update(ArticleRequest $request, $id)
+    public function update(ArticleRequest $request)
     {
-        $article = Article::where('user_id', Auth::guard('user')->id())
-            ->whereKey($id)
-            ->firstOrFail();
+        $id = $request->input('id');
+        DB::beginTransaction();
 
-        $article->name = $request->input('name');
-        $article->description = $request->input('description');
+        try {
+            $article = Article::where('user_id', Auth::guard('user')->id())
+                ->whereKey($id)
+                ->firstOrFail();
 
-        $this->set_article_image($article, $request);
-        $article->save();
+            $article->name = $request->input('name');
+            $article->description = $request->input('description');
+
+            $this->set_article_image($article, $request);
+            $article->save();
+
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollback();
+
+            session()->flash('notification-status', 'failed');
+            session()->flash('notification-msg', 'Server error. Please try again later.');
+
+            return redirect()->back()->withInput();
+        }
 
         session()->flash('notification-status', 'success');
         session()->flash('notification-msg', 'Article successfully updated.');
 
-        return redirect()->route('portal.cms.articles');
+        return redirect()->route('portal.articles.index');
     }
 
-    public function destroy(PageRequest $request, $id)
+    public function destroy(PageRequest $request)
     {
+        $id = $request->input('id');
         $article = Article::where('user_id', Auth::guard('user')->id())
             ->whereKey($id)
             ->firstOrFail();
@@ -67,7 +96,7 @@ class ArticleController extends Controller
         session()->flash('notification-status', 'success');
         session()->flash('notification-msg', 'Article successfully deleted.');
 
-        return redirect()->route('portal.cms.articles');
+        return redirect()->route('portal.articles.index');
     }
 
     private function set_article_image(Article $article, ArticleRequest $request): void
