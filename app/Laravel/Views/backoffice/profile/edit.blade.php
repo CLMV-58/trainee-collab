@@ -11,7 +11,7 @@
 
             <div class="card shadow-sm border-0">
                 <div class="card-body p-4 p-md-5">
-                    <form method="POST" enctype="multipart/form-data">
+                    <form action="" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="row g-4">
                             <div class="col-md-4 text-center">

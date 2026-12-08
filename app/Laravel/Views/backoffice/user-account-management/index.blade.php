@@ -98,7 +98,7 @@
                                             </svg>
                                             <span>Edit</span>
                                         </a>
-                                        <form method="POST" class="d-inline m-0 delete-form"
+                                        <form action="" method="POST" class="d-inline m-0 delete-form"
                                             data-name="{{ $record->name }}">
                                             @csrf
                                             @method('DELETE')
@@ -149,7 +149,7 @@
                                 class="btn btn-sm btn-outline-info flex-fill">View</a>
                             <a href="{{ route('backoffice.user_account_management.edit', $record->id) }}"
                                 class="btn btn-sm btn-outline-primary flex-fill">Edit</a>
-                            <form method="POST" class="flex-fill m-0 delete-form" data-name="{{ $record->name }}">
+                            <form action="" method="POST" class="flex-fill m-0 delete-form" data-name="{{ $record->name }}">
                                 @csrf
                                 @method('DELETE')
                                 <input type="hidden" name="id" value="{{ $record->id }}">
@@ -207,7 +207,7 @@
                                         {{ $record->deleted_at ? $record->deleted_at->format('M d, Y h:i A') : 'N/A' }}
                                     </td>
                                     <td class="text-end pe-4">
-                                        <form method="POST" class="d-inline restore-form"
+                                        <form action="" method="POST" class="d-inline restore-form"
                                             data-name="{{ $record->name }}">
                                             @csrf
                                             @method('PATCH')
@@ -237,7 +237,7 @@
                         <div class="text-secondary small mt-1">
                             Deleted {{ $record->deleted_at ? $record->deleted_at->format('M d, Y h:i A') : 'N/A' }}
                         </div>
-                        <form method="POST" class="restore-form mt-2" data-name="{{ $record->name }}">
+                        <form action="" method="POST" class="restore-form mt-2" data-name="{{ $record->name }}">
                             @csrf
                             @method('PATCH')
 

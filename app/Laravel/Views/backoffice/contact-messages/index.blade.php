@@ -47,7 +47,7 @@
                                         {{ $record->created_at ? $record->created_at->format('M d, Y h:i A') : 'N/A' }}
                                     </td>
                                     <td class="text-end pe-4">
-                                        <form method="POST" class="d-inline m-0 delete-form"
+                                        <form action="" method="POST" class="d-inline m-0 delete-form"
                                             data-name="{{ $record->name }}">
                                             @csrf
                                             @method('DELETE')
@@ -99,7 +99,7 @@
                             <div class="text-secondary small mt-3">
                                 Submitted {{ $record->created_at ? $record->created_at->format('M d, Y h:i A') : 'N/A' }}
                             </div>
-                            <form method="POST" class="delete-form mt-3" data-name="{{ $record->name }}">
+                            <form action="" method="POST" class="delete-form mt-3" data-name="{{ $record->name }}">
                                 @csrf
                                 @method('DELETE')
 

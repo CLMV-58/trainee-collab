@@ -57,7 +57,7 @@ class ProfileController extends Controller
 
             session()->flash('notification-status', "success");
             session()->flash('notification-msg', "Profile successfully updated.");
-            return redirect()->route('portal.my-profile.index');
+            return redirect()->route('portal.profile.index');
         } catch (\Exception $e) {
             DB::rollback();
 

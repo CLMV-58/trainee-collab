@@ -17,7 +17,7 @@
             <div class="card-header bg-white py-3">
                 <h2 class="h6 fw-bold mb-0">Create Article</h2>
             </div>
-            <form method="POST" enctype="multipart/form-data">
+            <form action="" method="POST" enctype="multipart/form-data">
                 @csrf
 
                 <div class="card-body p-4">
@@ -58,7 +58,7 @@
 
         @forelse ($articles as $article)
             <div class="card shadow-sm border-0 mb-3">
-                <form method="POST" enctype="multipart/form-data">
+                <form action="" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PATCH')
 
@@ -108,7 +108,7 @@
                     </div>
                 </form>
                 <div class="card-footer bg-white text-end">
-                    <form method="POST" onsubmit="return confirm('Delete this article?')">
+                    <form action="" method="POST" onsubmit="return confirm('Delete this article?')">
                         @csrf
                         @method('DELETE')
                         <input type="hidden" name="id" value="{{ $article->id }}">

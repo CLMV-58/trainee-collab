@@ -70,7 +70,7 @@
                                     </td>
                                     <td class="text-end pe-4">
                                         <div class="article-status-actions">
-                                            <form method="POST" class="m-0 toggle-status-form"
+                                            <form action="" method="POST" class="m-0 toggle-status-form"
                                                 data-title="{{ $record->name }}"
                                                 data-action="{{ $record->status === 'active' ? 'deactivate' : 'activate' }}">
                                                 @csrf
@@ -86,7 +86,7 @@
                                                     </button>
                                                 @endif
                                             </form>
-                                            <form method="POST" class="m-0 toggle-featured-form"
+                                            <form action="" method="POST" class="m-0 toggle-featured-form"
                                                 data-title="{{ $record->name }}"
                                                 data-action="{{ $record->is_featured ? 'remove from featured' : 'mark as featured' }}">
                                                 @csrf
@@ -153,7 +153,7 @@
                                 Created {{ $record->created_at ? $record->created_at->format('M d, Y h:i A') : 'N/A' }}
                             </div>
                             <div class="d-grid gap-2 mt-3">
-                                <form method="POST" class="m-0 toggle-status-form" data-title="{{ $record->name }}"
+                                <form action="" method="POST" class="m-0 toggle-status-form" data-title="{{ $record->name }}"
                                     data-action="{{ $record->status === 'active' ? 'deactivate' : 'activate' }}">
                                     @csrf
 
@@ -166,7 +166,7 @@
                                             class="btn btn-sm btn-outline-success w-100">Activate</button>
                                     @endif
                                 </form>
-                                <form method="POST" class="m-0 toggle-featured-form" data-title="{{ $record->name }}"
+                                <form action="" method="POST" class="m-0 toggle-featured-form" data-title="{{ $record->name }}"
                                     data-action="{{ $record->is_featured ? 'remove from featured' : 'mark as featured' }}">
                                     @csrf
                                     @method('PATCH')

@@ -23,7 +23,7 @@
             </div>
 
             <div class="card shadow-sm border-0 overflow-hidden">
-                <form method="POST">
+                <form action="" method="POST">
                     @csrf
 
                     <div class="card-body p-4 p-md-5">
