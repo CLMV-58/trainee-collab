@@ -4,7 +4,7 @@ namespace App\Laravel\Controllers\Backoffice;
 
 use App\Laravel\Models\Admin;
 use App\Laravel\Requests\PageRequest;
-use App\Laravel\Requests\Backoffice\AdminAccountUpdateRequest;
+use App\Laravel\Requests\Backoffice\AdminProfileRequest;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
@@ -29,7 +29,7 @@ class ProfileController extends Controller
         return view('backoffice.profile.edit', $this->data);
     }
 
-    public function update(AdminAccountUpdateRequest $request)
+    public function update(AdminProfileRequest $request)
     {
         $admin_id = Auth('admin')->user()->id;
         DB::beginTransaction();

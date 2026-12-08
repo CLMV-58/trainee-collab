@@ -4,13 +4,14 @@ namespace App\Laravel\Controllers\Api\User;
 
 use App\Laravel\Controllers\Api\Controller;
 use App\Laravel\Models\Article;
-use App\Laravel\Requests\Api\ArticleRequest;
 use App\Laravel\Requests\Api\PaginationRequest;
+use App\Laravel\Requests\Api\User\ArticleRequest;
 use App\Laravel\Requests\PageRequest;
 use App\Laravel\Services\ImageUploader;
 use App\Laravel\Traits\ResponseGenerator;
 use App\Laravel\Transformers\ArticleTransformer;
 use App\Laravel\Transformers\TransformerManager;
+use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -123,7 +124,7 @@ class ArticleController extends Controller
         return $this->item_response($article, 'ARTICLE_RESTORED', 'Article restored.');
     }
 
-    private function set_article_image(Article $article, ArticleRequest $request): void
+    private function set_article_image(Article $article, FormRequest $request): void
     {
         if (! $request->hasFile('image')) {
             return;

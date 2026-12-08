@@ -4,9 +4,8 @@ namespace App\Laravel\Controllers\Backoffice;
 
 use App\Laravel\Requests\PageRequest;
 use App\Laravel\Models\User;
+use App\Laravel\Requests\Backoffice\UserAccountRequest;
 use Illuminate\Support\Facades\DB;
-use App\Laravel\Requests\Backoffice\UserAccountCreateRequest;
-use App\Laravel\Requests\Backoffice\UserAccountUpdateRequest;
 
 class UserAccountManagementController extends Controller
 {
@@ -30,7 +29,7 @@ class UserAccountManagementController extends Controller
         return view('backoffice.user-account-management.create', $this->data);
     }
 
-    public function store(UserAccountCreateRequest $request)
+    public function store(UserAccountRequest $request)
     {
         DB::beginTransaction();
 
@@ -62,7 +61,7 @@ class UserAccountManagementController extends Controller
         return view('backoffice.user-account-management.edit', $this->data);
     }
 
-    public function update(UserAccountUpdateRequest $request, $id = null)
+    public function update(UserAccountRequest $request, $id = null)
     {
         DB::beginTransaction();
 

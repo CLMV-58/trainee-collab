@@ -4,7 +4,7 @@ namespace App\Laravel\Controllers\Api\Admin;
 
 use App\Laravel\Controllers\Api\Controller;
 use App\Laravel\Models\Admin;
-use App\Laravel\Requests\Api\Admin\AdminAccountCreateRequest;
+use App\Laravel\Requests\Api\Admin\AdminAccountRequest;
 use App\Laravel\Requests\Api\Admin\PasswordUpdateRequest;
 use App\Laravel\Requests\Api\Auth\LoginRequest;
 use App\Laravel\Requests\PageRequest;
@@ -60,7 +60,7 @@ class AuthController extends Controller
         ]);
     }
 
-    public function register(AdminAccountCreateRequest $request)
+    public function register(AdminAccountRequest $request)
     {
         $data = $request->validated();
 

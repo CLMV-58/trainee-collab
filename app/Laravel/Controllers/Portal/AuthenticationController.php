@@ -2,8 +2,8 @@
 
 namespace App\Laravel\Controllers\Portal;
 
-use App\Laravel\Requests\LoginRequest;
 use App\Laravel\Requests\PageRequest;
+use App\Laravel\Requests\Portal\LoginRequest;
 
 class AuthenticationController extends Controller
 {

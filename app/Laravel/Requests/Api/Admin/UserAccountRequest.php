@@ -5,13 +5,34 @@ namespace App\Laravel\Requests\Api\Admin;
 use App\Laravel\Requests\ApiRequestManager;
 use Illuminate\Validation\Rule;
 
-class AdminAccountCreateRequest extends ApiRequestManager
+class UserAccountRequest extends ApiRequestManager
 {
     public function rules(): array
     {
+        $isUpdate = $this->route('id') !== null;
+
+        if ($isUpdate) {
+            return [
+                'name' => 'sometimes|required|string|max:255',
+                'email' => [
+                    'sometimes',
+                    'required',
+                    'email',
+                    'max:255',
+                    Rule::unique('users', 'email')->ignore($this->route('id')),
+                ],
+                'password' => 'sometimes|required|string|min:8|confirmed',
+            ];
+        }
+
         return [
             'name' => 'required|string|max:255',
-            'email' => ['required', 'email', 'max:255', Rule::unique('admin', 'email')],
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('users', 'email'),
+            ],
             'password' => 'required|string|min:8|confirmed',
         ];
     }

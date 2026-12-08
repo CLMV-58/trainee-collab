@@ -6,8 +6,7 @@ use App\Laravel\Controllers\Api\Controller;
 use App\Laravel\Models\Admin;
 use App\Laravel\Models\Article;
 use App\Laravel\Models\ContactMessage;
-use App\Laravel\Requests\Api\Admin\AdminAccountCreateRequest;
-use App\Laravel\Requests\Api\Admin\AdminAccountUpdateRequest;
+use App\Laravel\Requests\Api\Admin\AdminAccountRequest;
 use App\Laravel\Requests\Api\PaginationRequest;
 use App\Laravel\Requests\PageRequest;
 use App\Laravel\Traits\ResponseGenerator;
@@ -35,7 +34,7 @@ class AdminController extends Controller
         return $this->collection_response($admins, 'ADMIN_LIST', 'Administrator accounts retrieved.');
     }
 
-    public function store(AdminAccountCreateRequest $request)
+    public function store(AdminAccountRequest $request)
     {
         $data = $request->validated();
 
@@ -57,7 +56,7 @@ class AdminController extends Controller
         return $this->item_response(Admin::findOrFail($id), 'ADMIN_DETAIL', 'Administrator account retrieved.');
     }
 
-    public function update(AdminAccountUpdateRequest $request, int $id)
+    public function update(AdminAccountRequest $request, int $id)
     {
         $admin = Admin::findOrFail($id);
         $data = $request->validated();
@@ -123,7 +122,7 @@ class AdminController extends Controller
         return response()->json([
             'status' => true,
             'status_code' => 'ARTICLE_STATUS_UPDATED',
-            'msg' => 'Article status updated to '.ucfirst($article->status).'.',
+            'msg' => 'Article status updated to ' . ucfirst($article->status) . '.',
             'data' => $this->transformer->transform($article, new ArticleTransformer, 'item'),
         ]);
     }

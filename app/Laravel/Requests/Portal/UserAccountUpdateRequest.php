@@ -3,29 +3,39 @@
 namespace App\Laravel\Requests\Portal;
 
 use App\Laravel\Requests\RequestManager;
+use Illuminate\Validation\Rule;
+
 class UserAccountUpdateRequest extends RequestManager
 {
-    public function rules()
+    public function rules(): array
     {
-        $rules = [
+        return [
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,' . auth('user')->id(),
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('users', 'email')->ignore(auth('user')->id()),
+            ],
             'password' => 'nullable|string|min:8|confirmed',
             'profile_photo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ];
-
-        return $rules;
     }
 
-    public function messages()
+    public function messages(): array
     {
         return [
             'name.required' => 'Name is required.',
+            'name.max' => 'The name may not be greater than 255 characters.',
             'email.required' => 'Email address is required.',
             'email.email' => 'Please provide a valid email address.',
+            'email.max' => 'The email address may not be greater than 255 characters.',
             'email.unique' => 'This email is already registered.',
             'password.min' => 'Password must be at least 8 characters long.',
-            'password.confirmed' => 'Password does not match.',
+            'password.confirmed' => 'Password confirmation does not match.',
+            'profile_photo.image' => 'The profile picture must be an image.',
+            'profile_photo.mimes' => 'Use a JPG, PNG, or WebP image.',
+            'profile_photo.max' => 'The profile picture may not be larger than 2 MB.',
         ];
     }
 }
