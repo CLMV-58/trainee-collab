@@ -65,8 +65,7 @@
             <div class="row g-4 mt-2">
                 @foreach ($articles as $article)
                     <div class="col-12 col-sm-6 col-lg-3" data-home-article-card
-                        data-featured="{{ !empty($article['is_featured']) ? 'true' : 'false' }}"
-                        @if ($article_filter === 'featured' && empty($article['is_featured'])) hidden @endif>
+                        data-featured="{{ !empty($article['is_featured']) ? 'true' : 'false' }}">
                         <div class="card h-100 text-start shadow-sm border-0">
                             <a href="{{ route('web.article', $article['route_id'] ?? $article['id']) }}"
                                 class="ratio ratio-4x3 bg-light overflow-hidden rounded-top">
@@ -90,14 +89,16 @@
                         </div>
                     </div>
                 @endforeach
-                <div class="col-12" data-home-article-empty @if ($article_filter !== 'featured' || $has_featured_articles) hidden @endif>
-                    <div class="card border-0 shadow-sm text-center py-4">
-                        <div class="card-body">
-                            <h5 class="fw-bold text-dark mb-1">No featured articles yet</h5>
-                            <p class="text-secondary small mb-0">Check back soon for featured stories.</p>
+                @if ($article_filter === 'featured' && empty($articles))
+                    <div class="col-12" data-home-article-empty>
+                        <div class="card border-0 shadow-sm text-center py-4">
+                            <div class="card-body">
+                                <h5 class="fw-bold text-dark mb-1">No featured articles yet</h5>
+                                <p class="text-secondary small mb-0">Check back soon for featured stories.</p>
+                            </div>
                         </div>
                     </div>
-                </div>
+                @endif
             </div>
         </div>
     </main>
@@ -115,62 +116,22 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const filterLinks = Array.from(document.querySelectorAll('[data-home-article-filter]'));
-            const articleCards = Array.from(document.querySelectorAll('[data-home-article-card]'));
-            const emptyState = document.querySelector('[data-home-article-empty]');
 
-            if (!filterLinks.length || !emptyState) {
+            if (!filterLinks.length) {
                 return;
             }
-
-            const applyFilter = function(filter) {
-                let visibleCount = 0;
-
-                articleCards.forEach(function(card) {
-                    const visible = filter === 'latest' || card.dataset.featured === 'true';
-                    card.hidden = !visible;
-                    if (visible) visibleCount++;
-                });
-
-                emptyState.hidden = visibleCount > 0;
-                filterLinks.forEach(function(link) {
-                    const active = link.dataset.homeArticleFilter === filter;
-                    link.classList.toggle('btn-primary', active);
-                    link.classList.toggle('btn-outline-primary', !active);
-                    if (active) {
-                        link.setAttribute('aria-current', 'true');
-                    } else {
-                        link.removeAttribute('aria-current');
-                    }
-                });
-            };
 
             const activeLink = filterLinks.find(function(link) {
                 return link.getAttribute('aria-current') === 'true';
             });
-            let activeFilter = activeLink?.dataset.homeArticleFilter || 'latest';
-            applyFilter(activeFilter);
 
-            filterLinks.forEach(function(link) {
-                link.addEventListener('click', function(event) {
-                    event.preventDefault();
-                    const filter = link.dataset.homeArticleFilter;
-                    if (!filter || filter === activeFilter) {
-                        return;
-                    }
-
-                    history.pushState({
-                        filter
-                    }, '', link.href);
-                    activeFilter = filter;
-                    applyFilter(activeFilter);
+            if (activeLink) {
+                filterLinks.forEach(function(link) {
+                    const active = link === activeLink;
+                    link.classList.toggle('btn-primary', active);
+                    link.classList.toggle('btn-outline-primary', !active);
                 });
-            });
-
-            window.addEventListener('popstate', function() {
-                const filter = new URLSearchParams(window.location.search).get('filter');
-                activeFilter = filter === 'featured' ? 'featured' : 'latest';
-                applyFilter(activeFilter);
-            });
+            }
         });
     </script>
 @endsection
