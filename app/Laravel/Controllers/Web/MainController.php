@@ -58,7 +58,7 @@ class MainController extends Controller
 
         try {
             $message = new ContactMessage();
-            $message->name = strip_tags($request->input('name'));
+            $message->name = strtoupper(strip_tags($request->input('name')));
             $message->email = strtolower(trim($request->input('email')));
             $message->subject = $request->filled('subject') ? strip_tags($request->input('subject')) : null;
             $message->content = strip_tags($request->input('content'));

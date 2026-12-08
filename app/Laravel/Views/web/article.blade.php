@@ -21,9 +21,9 @@
                                 {{ strtoupper(substr($article['author'] ?? 'J', 0, 1)) }}
                             </div>
                             <div>
-                                <div class="fw-semibold text-dark small">{{ $article['author'] ?? 'John Doe' }}</div>
+                                <div class="fw-semibold text-dark small">{{ $article['author'] }}</div>
                                 <div class="text-muted small">
-                                    Published on {{ $article['published_at'] ?? 'June 10, 2026' }}
+                                    Published on {{ $article['published_at'] }}
                                 </div>
                             </div>
                         </div>
@@ -40,14 +40,8 @@
                     </div>
 
                     <div class="fs-6" style="line-height: 1.85;">
-                        @if (!empty($article['summary']))
-                            <p class="mb-4">
-                                {{ $article['summary'] }}
-                            </p>
-                        @endif
-
                         @if (!empty($article['content']))
-                            <p class="mb-4">{{ $article['content'] }}</p>
+                            <p class="mb-4">{!! $article['content'] !!}</p>
                         @endif
                     </div>
 

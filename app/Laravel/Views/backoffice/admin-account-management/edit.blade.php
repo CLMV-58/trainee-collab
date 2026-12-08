@@ -37,7 +37,7 @@
                     </div>
                 </div>
 
-                <form method="POST">
+                <form action="" method="POST">
                     @csrf
 
                     <div class="card-body p-4 p-md-5">

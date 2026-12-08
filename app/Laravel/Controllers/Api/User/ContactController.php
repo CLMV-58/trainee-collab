@@ -14,7 +14,7 @@ class ContactController extends Controller
 
         $message = new ContactMessage;
         $message->fill([
-            'name' => strip_tags($data['name']),
+            'name' => strtoupper(strip_tags($data['name'])),
             'email' => strtolower(trim($data['email'])),
             'subject' => isset($data['subject']) ? strip_tags($data['subject']) : null,
             'content' => strip_tags($data['content']),

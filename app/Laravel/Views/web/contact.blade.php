@@ -23,7 +23,7 @@
                         <div class="card-body p-4 p-md-5">
                             <h5 class="fw-bold text-dark mb-4">Send a Message</h5>
 
-                            <form method="POST">
+                            <form action="" method="POST">
                                 @csrf
 
                                 <div class="row g-3 mb-3">

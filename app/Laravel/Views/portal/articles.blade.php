@@ -8,7 +8,7 @@
                     Content Management
                 </p>
                 <h1 class="h3 fw-bold text-dark mb-1">Manage Your Articles</h1>
-                <p class="text-secondary mb-0">Your articles are visible on the website only while you are logged in.</p>
+                <p class="text-secondary mb-0">Your published articles are visible on the public website.</p>
             </div>
             <a href="{{ route('web.articles') }}" target="_blank" class="btn btn-outline-info">Preview Website</a>
         </div>
@@ -17,7 +17,7 @@
             <div class="card-header bg-white py-3">
                 <h2 class="h6 fw-bold mb-0">Create Article</h2>
             </div>
-            <form method="POST" enctype="multipart/form-data">
+            <form action="" method="POST" enctype="multipart/form-data">
                 @csrf
 
                 <div class="card-body p-4">
@@ -53,12 +53,12 @@
 
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h2 class="h5 fw-bold mb-0">Your Articles</h2>
-            <span class="text-secondary small">{{ $articles->count() }} total</span>
+            <span class="text-secondary small">{{ $articles->total() }} total</span>
         </div>
 
         @forelse ($articles as $article)
             <div class="card shadow-sm border-0 mb-3">
-                <form method="POST" enctype="multipart/form-data">
+                <form action="" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PATCH')
 
@@ -108,7 +108,7 @@
                     </div>
                 </form>
                 <div class="card-footer bg-white text-end">
-                    <form method="POST" onsubmit="return confirm('Delete this article?')">
+                    <form action="" method="POST" onsubmit="return confirm('Delete this article?')">
                         @csrf
                         @method('DELETE')
                         <input type="hidden" name="id" value="{{ $article->id }}">
@@ -123,6 +123,12 @@
                 </div>
             </div>
         @endforelse
+
+        @if ($articles->hasPages())
+            <div class="d-flex justify-content-center mt-4">
+                {{ $articles->links('pagination::bootstrap-5') }}
+            </div>
+        @endif
     </div>
 @endsection
 
