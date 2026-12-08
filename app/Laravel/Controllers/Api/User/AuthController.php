@@ -3,7 +3,7 @@
 namespace App\Laravel\Controllers\Api\User;
 
 use App\Laravel\Controllers\Api\Controller;
-use App\Laravel\Requests\Api\Auth\LoginRequest;
+use App\Laravel\Requests\Api\User\LoginRequest;
 use App\Laravel\Requests\PageRequest;
 use App\Laravel\Traits\ResponseGenerator;
 use App\Laravel\Transformers\TransformerManager;
