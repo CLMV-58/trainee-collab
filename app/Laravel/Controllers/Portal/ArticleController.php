@@ -5,8 +5,10 @@ namespace App\Laravel\Controllers\Portal;
 use App\Laravel\Controllers\Portal\Controller;
 use App\Laravel\Models\Article;
 use App\Laravel\Requests\PageRequest;
-use App\Laravel\Requests\Portal\CMS\ArticleRequest;
+use App\Laravel\Requests\Portal\ArticleStoreRequest;
+use App\Laravel\Requests\Portal\ArticleUpdateRequest;
 use App\Laravel\Services\ImageUploader;
+use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -34,7 +36,7 @@ class ArticleController extends Controller
         return view('portal.articles_deleted', $this->data);
     }
 
-    public function store(ArticleRequest $request)
+    public function store(ArticleStoreRequest $request)
     {
         $user_id = Auth::guard('user')->id();
         DB::beginTransaction();
@@ -65,7 +67,7 @@ class ArticleController extends Controller
         return redirect()->route('portal.articles.index');
     }
 
-    public function update(ArticleRequest $request)
+    public function update(ArticleUpdateRequest $request)
     {
         $id = $request->input('id');
         $user_id = Auth::guard('user')->id();
@@ -140,7 +142,7 @@ class ArticleController extends Controller
         return redirect()->route('portal.articles.deleted');
     }
 
-    private function set_article_image(Article $article, ArticleRequest $request): void
+    private function set_article_image(Article $article, FormRequest $request): void
     {
         if (! $request->hasFile('image')) {
             return;

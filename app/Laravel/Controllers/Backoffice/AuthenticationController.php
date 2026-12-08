@@ -2,7 +2,7 @@
 
 namespace App\Laravel\Controllers\Backoffice;
 
-use App\Laravel\Requests\LoginRequest;
+use App\Laravel\Requests\Backoffice\LoginRequest;
 use App\Laravel\Requests\PageRequest;
 
 class AuthenticationController extends Controller

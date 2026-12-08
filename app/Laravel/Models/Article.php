@@ -16,6 +16,15 @@ class Article extends Model
     protected $softDelete = true;
 
     /**
+     * The attributes that should be cast.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'is_featured' => 'boolean',
+    ];
+
+    /**
      * The database table used by the model.
      *
      * @var string

@@ -4,8 +4,7 @@ namespace App\Laravel\Controllers\Api\Admin;
 
 use App\Laravel\Controllers\Api\Controller;
 use App\Laravel\Models\User;
-use App\Laravel\Requests\Api\Admin\UserAccountCreateRequest;
-use App\Laravel\Requests\Api\Admin\UserAccountUpdateRequest;
+use App\Laravel\Requests\Api\Admin\UserAccountRequest;
 use App\Laravel\Requests\Api\PaginationRequest;
 use App\Laravel\Requests\PageRequest;
 use App\Laravel\Traits\ResponseGenerator;
@@ -23,7 +22,7 @@ class UserController extends Controller
         return $this->collection_response($users, 'USER_LIST', 'User accounts retrieved.');
     }
 
-    public function store(UserAccountCreateRequest $request)
+    public function store(UserAccountRequest $request)
     {
         $data = $request->validated();
 
@@ -45,7 +44,7 @@ class UserController extends Controller
         return $this->item_response(User::findOrFail($id), 'USER_DETAIL', 'User account retrieved.');
     }
 
-    public function update(UserAccountUpdateRequest $request, int $id)
+    public function update(UserAccountRequest $request, int $id)
     {
         $user = User::findOrFail($id);
         $data = $request->validated();

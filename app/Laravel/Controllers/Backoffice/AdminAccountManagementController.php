@@ -5,7 +5,6 @@ namespace App\Laravel\Controllers\Backoffice;
 use App\Laravel\Requests\PageRequest;
 use App\Laravel\Models\Admin;
 use App\Laravel\Requests\Backoffice\AdminAccountRequest;
-use App\Laravel\Requests\Backoffice\AdminAccountUpdateRequest;
 use Illuminate\Support\Facades\DB;
 
 class AdminAccountManagementController extends Controller
@@ -61,7 +60,7 @@ class AdminAccountManagementController extends Controller
         return view('backoffice.admin-account-management.edit', $this->data);
     }
 
-    public function update(AdminAccountUpdateRequest $request, $id = null)
+    public function update(AdminAccountRequest $request, $id = null)
     {
         DB::beginTransaction();
 

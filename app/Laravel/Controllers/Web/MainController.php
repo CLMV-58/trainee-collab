@@ -11,26 +11,31 @@ use Illuminate\Support\Facades\DB;
 
 class MainController extends Controller
 {
-    public function __construct() {}
-
     public function index(PageRequest $request)
     {
         $this->data['page_title'] = 'Home Page';
         $this->data['home'] = CMS::home();
 
         $filter = strtolower(trim((string) $request->query('filter', 'latest')));
-        if (! in_array($filter, ['latest', 'featured'], true)) {
-            $filter = 'latest';
+        $filter = in_array($filter, ['latest', 'featured'], true) ? $filter : 'latest';
+
+        $articles_query = Article::with('user')
+            ->where('status', 'active')
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->limit(12);
+
+        if ($filter === 'featured') {
+            $articles_query->where('is_featured', true);
         }
 
-        $articles = collect($this->visible_articles())
-            ->sortByDesc(fn(array $article) => $article['published_at'] ?? '')
+        $articles = $articles_query
+            ->get()
+            ->map(fn(Article $article) => $this->format_user_article($article, $article->user->name ?? 'Unknown Author'))
             ->values();
 
-        $this->data['has_featured_articles'] = $articles->contains(
-            fn(array $article) => ! empty($article['is_featured'])
-        );
-        $this->data['articles'] = $articles->values()->all();
+        $this->data['has_featured_articles'] = $articles->contains(fn(array $article) => !empty($article['is_featured']));
+        $this->data['articles'] = $articles->all();
         $this->data['article_filter'] = $filter;
 
         return view('web.home', $this->data);
@@ -54,48 +59,28 @@ class MainController extends Controller
 
     public function submit_contact(ContactMessageRequest $request)
     {
-        DB::beginTransaction();
+        $message = new ContactMessage();
+        $message->name = strip_tags($request->validated('name'));
+        $message->email = strtolower(trim($request->validated('email')));
+        $message->subject = $request->filled('subject') ? strip_tags($request->validated('subject')) : null;
+        $message->content = strip_tags($request->validated('content'));
+        $message->save();
 
-        try {
-            $message = new ContactMessage();
-            $message->name = strtoupper(strip_tags($request->input('name')));
-            $message->email = strtolower(trim($request->input('email')));
-            $message->subject = $request->filled('subject') ? strip_tags($request->input('subject')) : null;
-            $message->content = strip_tags($request->input('content'));
-            $message->save();
+        session()->flash('notification-status', 'success');
+        session()->flash('notification-msg', 'Your message has been sent! We will get back to you soon.');
 
-            DB::commit();
-
-            session()->flash('notification-status', 'success');
-            session()->flash('notification-msg', 'Your message has been sent! We will get back to you soon.');
-            return redirect()->route('web.contact');
-        } catch (\Exception $e) {
-            DB::rollback();
-
-            session()->flash('notification-status', 'failed');
-            session()->flash('notification-msg', 'Unable to send your message right now. Please try again later.');
-            return redirect()->back()->withInput();
-        }
+        return redirect()->route('web.contact');
     }
 
-    public function article(PageRequest $request, $id = null)
+    public function article(PageRequest $request,  $id = null)
     {
         $this->data['page_title'] = 'Article Page';
 
-        if (preg_match('/^user-(\d+)$/D', (string) $id, $matches) === 1) {
-            $article = Article::with('user')
-                ->where('status', 'active')
-                ->whereKey((int) $matches[1])
-                ->first();
+        $article = Article::with('user')
+            ->where('status', 'active')
+            ->findOrFail($id);
 
-            if (! $article) {
-                abort(404);
-            }
-
-            $this->data['article'] = $this->format_user_article($article, $article->user->name ?? 'Unknown Author');
-        } else {
-            abort(404);
-        }
+        $this->data['article'] = $this->format_user_article($article, $article->user->name ?? 'Unknown Author');
 
         return view('web.article', $this->data);
     }
@@ -106,22 +91,28 @@ class MainController extends Controller
 
         $search = trim((string) $request->query('search', ''));
         $filter = strtolower(trim((string) $request->query('filter', 'all')));
-        if (! in_array($filter, ['all', 'featured', 'recent'], true)) {
-            $filter = 'all';
+        $filter = in_array($filter, ['all', 'featured', 'recent'], true) ? $filter : 'all';
+
+        $query = Article::with('user')
+            ->where('status', 'active');
+
+        if ($filter === 'featured') {
+            $query->where('is_featured', true);
+        } elseif ($filter === 'recent') {
+            $query->where('created_at', '>=', now()->subDays(30));
         }
 
-        $this->data['articles'] = Article::with('user')
-            ->where('status', 'active')
-            ->when($filter === 'featured', fn($q) => $q->where('is_featured', true))
-            ->when($search !== '', function ($q) use ($search) {
-                $term = '%' . addcslashes($search, '\\%_') . '%';
+        if ($search !== '') {
+            $term = '%' . str_replace(['%', '_'], ['\\%', '\\_'], $search) . '%';
 
-                $q->where(function ($q) use ($term) {
-                    $q->where('name', 'like', $term)
-                        ->orWhere('description', 'like', $term)
-                        ->orWhereHas('user', fn($u) => $u->where('name', 'like', $term));
-                });
-            })
+            $query->where(function ($q) use ($term) {
+                $q->where('name', 'like', $term)
+                    ->orWhere('description', 'like', $term)
+                    ->orWhereHas('user', fn($u) => $u->where('name', 'like', $term));
+            });
+        }
+
+        $this->data['articles'] = $query
             ->orderByDesc('created_at')
             ->orderByDesc('id')
             ->paginate(12)
@@ -137,31 +128,22 @@ class MainController extends Controller
         return view('web.articles', $this->data);
     }
 
-    private function visible_articles(): array
-    {
-        return Article::with('user')
-            ->where('status', 'active')
-            ->orderByDesc('created_at')
-            ->limit(12)
-            ->get()
-            ->map(fn(Article $article) => $this->format_user_article($article, $article->user->name ?? 'Unknown Author'))
-            ->all();
-    }
-
     private function format_user_article(Article $article, string $author): array
     {
         $description = (string) ($article->description ?? '');
         $image = 'assets/images/home1.svg';
 
-        if ($article->filename && $article->getRawOriginal('directory')) {
+        if ($article->filename && $article->directory) {
             $directory = (string) $article->directory;
 
-            if (($article->source ?? 'file') === 'file') {
-                $localPath = parse_url($directory, PHP_URL_PATH);
-                if (is_string($localPath) && $localPath !== '') {
-                    $directory = $localPath;
+            if (filter_var($directory, FILTER_VALIDATE_URL)) {
+                $parsedUrl = parse_url($directory);
+                if (isset($parsedUrl['path']) && $parsedUrl['path'] !== '') {
+                    $directory = $parsedUrl['path'];
                 }
+            }
 
+            if (!filter_var($directory, FILTER_VALIDATE_URL)) {
                 $directory = '/' . ltrim($directory, '/');
             }
 

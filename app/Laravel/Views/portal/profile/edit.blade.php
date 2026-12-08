@@ -57,18 +57,23 @@
                                 <div class="row g-3">
                                     <div class="col-sm-6">
                                         <label for="password" class="form-label fw-semibold">New Password</label>
-                                        <input type="password" class="form-control" id="password" name="password">
+                                        <input type="password" class="form-control @error('password') is-invalid @enderror"
+                                            id="password" name="password">
+                                        @error('password')
+                                            <small class="text-danger d-block mt-1">{{ $message }}</small>
+                                        @enderror
                                     </div>
                                     <div class="col-sm-6">
                                         <label for="password_confirmation" class="form-label fw-semibold">Confirm
                                             Password</label>
-                                        <input type="password" class="form-control" id="password_confirmation"
-                                            name="password_confirmation">
+                                        <input type="password"
+                                            class="form-control @error('password_confirmation') is-invalid @enderror"
+                                            id="password_confirmation" name="password_confirmation">
+                                        @error('password_confirmation')
+                                            <small class="text-danger d-block mt-1">{{ $message }}</small>
+                                        @enderror
                                     </div>
                                 </div>
-                                @if ($errors->first('password'))
-                                    <small class="text-danger d-block mt-1">{{ $errors->first('password') }}</small>
-                                @endif
                             </div>
                         </div>
                         <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
