@@ -6,7 +6,7 @@
     }
 
     body {
-        background-color: floralwhite;
+        background-color: #f5f7fb;
         color: #212529;
     }
 

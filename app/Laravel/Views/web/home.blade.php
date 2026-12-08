@@ -103,14 +103,6 @@
     </main>
 @endsection
 
-@section('page-styles')
-    <style>
-        body {
-            background-color: aliceblue;
-        }
-    </style>
-@endsection
-
 @section('page-scripts')
     <script>
         document.addEventListener('DOMContentLoaded', function() {

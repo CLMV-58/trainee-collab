@@ -4,10 +4,11 @@
     <main class="flex-fill py-5">
         <div class="container">
             <div class="text-center mx-auto mb-5" style="max-width: 720px;">
-                <p class="text-uppercase text-primary fw-semibold small mb-1" style="letter-spacing: 0.05em;">Publications
-                </p>
-                <h1 class="display-5 fw-bold text-dark mb-3">Rtcl Articles</h1>
-                <p class="lead text-secondary mb-0">
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill">
+                    Publications
+                </span>
+                <h1 class="display-4 fw-bold text-dark mb-3">Rtcl Articles</h1>
+                <p class="lead text-secondary mb-4">
                     Explore our collection of published articles, tutorials, and editorial stories curated for readers and
                     contributors.
                 </p>
@@ -30,7 +31,7 @@
             <div class="row g-4">
                 @forelse ($articles as $article)
                     <div class="col-12 col-sm-6 col-lg-4">
-                        <div class="card h-100 text-start shadow-sm border-0">
+                        <div class="card content-card h-100 text-start overflow-hidden">
                             <a href="{{ route('web.article', $article['route_id'] ?? $article['id']) }}"
                                 class="ratio ratio-4x3 bg-light overflow-hidden rounded-top">
                                 <img src="{{ asset($article['image']) }}" alt="{{ $article['title'] }}">
@@ -74,18 +75,10 @@
             </div>
 
             @if ($articles->hasPages())
-                <div class="d-flex justify-content-center mt-5">
+                <div class="d-flex justify-content-center mt-5 px-3">
                     {{ $articles->links('pagination::bootstrap-5') }}
                 </div>
             @endif
         </div>
     </main>
-@endsection
-
-@section('page-styles')
-    <style>
-        body {
-            background-color: aliceblue;
-        }
-    </style>
 @endsection

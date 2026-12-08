@@ -3,16 +3,16 @@
 @section('content')
     <main class="flex-fill py-5" style="min-height: 78vh;">
         <div class="container" style="max-width: 920px;">
-            <article class="card border-0 shadow-sm overflow-hidden mb-4">
-                <div class="card-body p-4 p-md-5">
-                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+            <article class="card content-card shadow-sm overflow-hidden mb-4">
+                <div class="card-body p-4 px-md-5 pt-md-4 pb-md-5">
+                    <!-- <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
                         <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1">
                             Article
                         </span>
                         <span class="text-muted small">5 min read</span>
-                    </div>
+                    </div> -->
 
-                    <h1 class="display-6 fw-bold text-dark mb-3">{{ $article['title'] ?? 'Article Title' }}</h1>
+                    <h1 class="display-4 fw-bold text-dark mb-3">{{ $article['title'] ?? 'Article Title' }}</h1>
 
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pb-4 mb-4 border-bottom">
                         <div class="d-flex align-items-center gap-3">
@@ -75,12 +75,4 @@
             </article>
         </div>
     </main>
-@endsection
-
-@section('page-styles')
-    <style>
-        body {
-            background-color: floralwhite;
-        }
-    </style>
 @endsection

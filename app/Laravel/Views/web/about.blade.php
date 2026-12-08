@@ -9,9 +9,10 @@
                 </div>
 
                 <div class="col-md-6 text-center text-md-start order-md-2">
-                    <p class="text-uppercase text-primary fw-semibold small mb-1" style="letter-spacing: 0.05em;">
+                    <span
+                        class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill">
                         {{ $about?->section_label ?: 'Who We Are' }}
-                    </p>
+                    </span>
                     <h1 class="display-4 fw-bold mb-3 text-dark">{{ $about->title ?? 'About Rtcl' }}</h1>
                     @if (!empty($about?->content))
                         <div class="lead text-secondary mb-4">{!! $about->content !!}</div>
@@ -37,9 +38,9 @@
                                 {{ $about?->mission_title ?: 'Our Mission' }}
                             </h3>
                             @if (!empty($about?->mission_content))
-                                <div class="card-text text-secondary flex-grow-1 mb-0">{!! $about->mission_content !!}</div>
+                                <div class="card-text text-secondary mb-1 flex-grow-1">{!! $about->mission_content !!}</div>
                             @else
-                                <p class="card-text text-secondary flex-grow-1 mb-0">
+                                <p class="card-text text-secondary mb-1 flex-grow-1">
                                     To empower writers, editors, and administrators with an intuitive, structured workspace
                                     that makes publishing clear, reliable, and accessible to every reader.
                                 </p>
@@ -68,15 +69,4 @@
             </div>
         </div>
     </main>
-@endsection
-
-@section('page-styles')
-    <style>
-        body {
-            background-color: lavenderblush;
-        }
-    </style>
-@endsection
-
-@section('page-scripts')
 @endsection

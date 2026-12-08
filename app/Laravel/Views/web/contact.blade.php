@@ -4,14 +4,14 @@
     <main class="flex-fill d-flex align-items-center justify-content-center py-5">
         <div class="container" style="max-width: 980px;">
             <div class="text-center mx-auto mb-5" style="max-width: 640px;">
-                <p class="text-uppercase text-primary fw-semibold small mb-1" style="letter-spacing: 0.05em;">
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill">
                     {{ $contact?->section_label ?: 'Get In Touch' }}
-                </p>
-                <h1 class="display-5 fw-bold mb-2 text-dark">{{ $contact->title ?? 'Contact us' }}</h1>
+                </span>
+                <h1 class="display-4 fw-bold mb-2 text-dark">{{ $contact->title ?? 'Contact us' }}</h1>
                 @if (!empty($contact?->content))
                     <div class="text-secondary mb-0">{!! $contact->content !!}</div>
                 @else
-                    <p class="text-secondary mb-0">
+                    <p class="lead text-secondary mb-4">
                         Have questions or feedback about Rtcl? Send us a message and our team will respond shortly.
                     </p>
                 @endif
@@ -20,8 +20,8 @@
             <div class="row g-4 align-items-stretch">
                 <div class="col-lg-7">
                     <div class="card h-100 shadow-sm border border-secondary border-opacity-10 bg-white bg-opacity-75">
-                        <div class="card-body p-4 p-md-5">
-                            <h5 class="fw-bold text-dark mb-4">Send a Message</h5>
+                        <div class="card-body p-4">
+                            <h4 class="fw-bold text-dark mb-2">Send a Message</h4>
 
                             <div class="my-3">@include('backoffice._components.notifications')</div>
 
@@ -71,7 +71,7 @@
                                     <label for="content"
                                         class="form-label fw-semibold text-secondary small text-uppercase">Message</label>
                                     <textarea class="form-control bg-white border-secondary border-opacity-25 @error('content') is-invalid @enderror"
-                                        id="content" name="content" rows="5" placeholder="Write your message here...">{{ old('content') }}</textarea>
+                                        id="content" name="content" rows="3" placeholder="Write your message here...">{{ old('content') }}</textarea>
                                     @error('content')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
@@ -93,7 +93,7 @@
                 <div class="col-lg-5 d-flex flex-column gap-3">
                     <div class="card shadow-sm border border-secondary border-opacity-10 bg-white bg-opacity-75">
                         <div class="card-body p-4">
-                            <h6 class="fw-bold text-dark mb-3">Contact Information</h6>
+                            <h4 class="fw-bold text-dark mb-3">Contact Information</h4>
                             
                             <div class="d-flex align-items-start gap-3 mb-3">
                                 <div class="rounded bg-primary-subtle text-primary p-2 flex-shrink-0">
@@ -148,12 +148,12 @@
                     <div class="card flex-fill shadow-sm border border-secondary border-opacity-10 bg-white bg-opacity-75">
                         <div class="card-body p-4 d-flex flex-column justify-content-center">
                             <span
-                                class="badge bg-success-subtle text-success border border-success-subtle align-self-start mb-2">
+                                class="badge bg-success-subtle text-success border border-success-subtle align-self-start mb-3">
                                 {{ $contact?->support_badge ?: 'Support Hours' }}
                             </span>
-                            <h6 class="fw-bold text-dark mb-1">
+                            <h4 class="fw-bold text-dark mb-3">
                                 {{ $contact?->support_title ?: 'Monday to Friday' }}
-                            </h6>
+                            </h4>
                             @if (!empty($contact?->support_content))
                                 <div class="text-secondary small mb-0">{!! $contact->support_content !!}</div>
                             @else
@@ -168,14 +168,6 @@
             </div>
         </div>
     </main>
-@endsection
-
-@section('page-styles')
-    <style>
-        body {
-            background-color: seashell;
-        }
-    </style>
 @endsection
 
 @section('page-scripts')
