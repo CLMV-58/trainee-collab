@@ -40,7 +40,7 @@ class ArticleController extends Controller
         $article = DB::transaction(function () use ($request) {
             $article = new Article;
             $article->user_id = Auth::guard('api')->id();
-            $article->name = $request->input('name');
+            $article->name = strtoupper($request->input('name'));
             $article->description = $request->input('description');
             $this->set_article_image($article, $request);
             $article->save();
@@ -78,7 +78,7 @@ class ArticleController extends Controller
         $article = Article::where('user_id', Auth::guard('api')->id())->findOrFail($id);
 
         DB::transaction(function () use ($article, $request) {
-            $article->name = $request->input('name');
+            $article->name = strtoupper($request->input('name'));
             $article->description = $request->input('description');
             $this->set_article_image($article, $request);
             $article->save();

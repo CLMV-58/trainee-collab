@@ -13,7 +13,7 @@ class Article extends Model
      * Enable soft delete in table
      * @var boolean
      */
-    protected $soft_delete = true;
+    protected $softDelete = true;
 
     /**
      * The database table used by the model.

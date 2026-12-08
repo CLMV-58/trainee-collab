@@ -12,7 +12,7 @@ class UserAccountManagementController extends Controller
 {
     public function __construct()
     {
-        $this->data['page-title'] = "User Account Management";
+        $this->data['page_title'] = "User Account Management";
     }
 
     public function index(PageRequest $request)

@@ -8,7 +8,7 @@
                     Content Management
                 </p>
                 <h1 class="h3 fw-bold text-dark mb-1">Manage Your Articles</h1>
-                <p class="text-secondary mb-0">Your articles are visible on the website only while you are logged in.</p>
+                <p class="text-secondary mb-0">Your published articles are visible on the public website.</p>
             </div>
             <a href="{{ route('web.articles') }}" target="_blank" class="btn btn-outline-info">Preview Website</a>
         </div>
@@ -53,7 +53,7 @@
 
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h2 class="h5 fw-bold mb-0">Your Articles</h2>
-            <span class="text-secondary small">{{ $articles->count() }} total</span>
+            <span class="text-secondary small">{{ $articles->total() }} total</span>
         </div>
 
         @forelse ($articles as $article)
@@ -123,6 +123,12 @@
                 </div>
             </div>
         @endforelse
+
+        @if ($articles->hasPages())
+            <div class="d-flex justify-content-center mt-4">
+                {{ $articles->links('pagination::bootstrap-5') }}
+            </div>
+        @endif
     </div>
 @endsection
 

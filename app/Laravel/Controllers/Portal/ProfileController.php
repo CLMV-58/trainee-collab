@@ -19,14 +19,14 @@ class ProfileController extends Controller
     {
         $this->data['record'] = Auth('user')->user();
 
-        return view('portal.my-profile.index', $this->data);
+        return view('portal.profile.index', $this->data);
     }
 
     public function edit(PageRequest $request)
     {
         $this->data['record'] = Auth('user')->user();
 
-        return view('portal.my-profile.edit', $this->data);
+        return view('portal.profile.edit', $this->data);
     }
 
     public function update(UserAccountUpdateRequest $request)

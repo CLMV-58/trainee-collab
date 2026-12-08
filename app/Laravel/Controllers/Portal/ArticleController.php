@@ -14,22 +14,24 @@ class ArticleController extends Controller
 {
     public function index(PageRequest $request)
     {
+        $user_id = Auth::guard('user')->id();
         $this->data['page_title'] = 'Manage Articles';
-        $this->data['articles'] = Article::where('user_id', Auth::guard('user')->id())
+        $this->data['articles'] = Article::where('user_id', $user_id)
             ->orderByDesc('updated_at')
-            ->get();
+            ->paginate(15);
 
         return view('portal.articles', $this->data);
     }
 
     public function store(ArticleRequest $request)
     {
+        $user_id = Auth::guard('user')->id();
         DB::beginTransaction();
 
         try {
             $article = new Article;
-            $article->user_id = Auth::guard('user')->id();
-            $article->name = $request->input('name');
+            $article->user_id = $user_id;
+            $article->name = strtoupper($request->input('name'));
             $article->description = $request->input('description');
             $article->status = 'active';
 
@@ -55,14 +57,15 @@ class ArticleController extends Controller
     public function update(ArticleRequest $request)
     {
         $id = $request->input('id');
+        $user_id = Auth::guard('user')->id();
         DB::beginTransaction();
 
         try {
-            $article = Article::where('user_id', Auth::guard('user')->id())
+            $article = Article::where('user_id', $user_id)
                 ->whereKey($id)
                 ->firstOrFail();
 
-            $article->name = $request->input('name');
+            $article->name = strtoupper($request->input('name'));
             $article->description = $request->input('description');
 
             $this->set_article_image($article, $request);
@@ -87,7 +90,8 @@ class ArticleController extends Controller
     public function destroy(PageRequest $request)
     {
         $id = $request->input('id');
-        $article = Article::where('user_id', Auth::guard('user')->id())
+        $user_id = Auth::guard('user')->id();
+        $article = Article::where('user_id', $user_id)
             ->whereKey($id)
             ->firstOrFail();
 
