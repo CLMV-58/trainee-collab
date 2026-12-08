@@ -1,4 +1,3 @@
-
 <style>
     :root {
         --rtcl-primary: #3157d5;
