@@ -14,15 +14,14 @@
             @include('portal._components.sidebar')
         @endauth
         <div class="flex-fill d-flex flex-column">
-            <div class="container flex-fill d-flex flex-column">
+            <div class="container-fluid flex-fill d-flex flex-column px-3 px-md-4">
                 <div class="row flex-fill">
                     <div class="col d-flex flex-column">
                         @yield('content')
                     </div>
                 </div>
             </div>
-            @include('portal._components.notifications')
-            @include('portal._components.footer')
+
         </div>
     </div>
     @include('portal._components.scripts')

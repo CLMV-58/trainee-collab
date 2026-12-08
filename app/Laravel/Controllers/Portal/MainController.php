@@ -13,9 +13,15 @@ class MainController extends Controller
     public function index(PageRequest $request)
     {
         $user_id = Auth::guard('user')->id();
+        $articles = Article::where('user_id', $user_id);
+
         $this->data['page_title'] = 'Dashboard';
         $this->data['stats'] = [
-            'published_articles' => Article::where('user_id', $user_id)->count(),
+            'published_articles' => (clone $articles)->count(),
+            'total_articles' => (clone $articles)->count(),
+            'featured_articles' => (clone $articles)->where('is_featured', true)->count(),
+            'active_articles' => (clone $articles)->where('status', 'active')->where('is_featured', false)->count(),
+            'inactive_articles' => (clone $articles)->where('status', '!=', 'active')->count(),
             'site_status' => 'Live',
         ];
 
@@ -35,6 +41,8 @@ class MainController extends Controller
                     'image' => $image,
                     'uploaded_at' => $article->updated_at?->format('M j, Y') ?? '',
                     'url' => route('web.article', 'user-' . $article->id),
+                    'status' => $article->status ?? 'active',
+                    'is_featured' => (bool) $article->is_featured,
                 ];
             });
 

@@ -232,6 +232,24 @@
         border-color: var(--rtcl-primary);
     }
 
+    /* File Input Fix */
+    input[type="file"].form-control {
+        height: 42px;
+        min-height: 42px;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    input[type="file"].form-control::file-selector-button {
+        height: 42px;
+        margin: 0 12px 0 0;
+        padding: 0 1rem;
+        border: none;
+        border-right: 1px solid #dfe4ed;
+        background-color: #f8f9fa;
+        color: var(--rtcl-ink);
+    }
+
     footer {
         background: var(--rtcl-surface) !important;
         border-color: var(--rtcl-border) !important;

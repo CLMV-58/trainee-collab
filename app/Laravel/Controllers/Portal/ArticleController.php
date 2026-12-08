@@ -21,6 +21,9 @@ class ArticleController extends Controller
         $this->data['articles'] = Article::where('user_id', $user_id)
             ->orderByDesc('updated_at')
             ->paginate(15);
+        $this->data['deleted_articles_count'] = Article::onlyTrashed()
+            ->where('user_id', $user_id)
+            ->count();
 
         return view('portal.articles', $this->data);
     }

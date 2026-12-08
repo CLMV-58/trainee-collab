@@ -5,7 +5,7 @@
         $total_records = $articles->count();
     @endphp
 
-    <div class="container py-4 py-md-5" style="max-width: 1040px;">
+    <div class="container-fluid py-4 py-md-5">
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
             <div>
                 <p class="text-uppercase text-primary fw-semibold small mb-1" style="letter-spacing: 0.05em;">
@@ -34,7 +34,7 @@
 
                             <input type="text"
                                 id="articleTableSearch"
-                                class="form-control border-start-0 ps-0"
+                                class="form-control border-start-0 px-3"
                                 placeholder="Filter by article title..."
                                 aria-label="Filter archived articles">
                         </div>

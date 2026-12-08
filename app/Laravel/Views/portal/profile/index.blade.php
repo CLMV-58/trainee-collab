@@ -2,7 +2,7 @@
 
 @section('content')
     <main class="flex-fill py-4 py-md-5">
-        <div class="container" style="max-width: 860px;">
+        <div class="container-fluid">
             <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
                 <div>
                     <p class="text-uppercase text-primary fw-semibold small mb-1" style="letter-spacing: 0.05em;">Account
@@ -10,15 +10,19 @@
                     <h1 class="h3 fw-bold text-dark mb-1">My Profile</h1>
                     <p class="text-secondary mb-0">Manage your User Portal account details.</p>
                 </div>
-                <a href="{{ route('portal.profile.edit') }}"
-                    class="btn btn-primary d-inline-flex align-items-center justify-content-center gap-2 shadow-sm">
-                    <svg width="15" height="15" fill="currentColor" viewBox="0 0 16 16">
-                        <path
-                            d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325" />
-                    </svg>
-                    <span>Edit Profile</span>
-                </a>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ route('portal.profile.edit') }}"
+                        class="btn btn-primary d-inline-flex align-items-center justify-content-center gap-2 shadow-sm">
+                        <svg width="15" height="15" fill="currentColor" viewBox="0 0 16 16">
+                            <path
+                                d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325" />
+                        </svg>
+                        <span>Edit Profile</span>
+                    </a>
+                </div>
             </div>
+
+            <div class="my-3">@include('portal._components.notifications')</div>
 
             <div class="card shadow-sm border-0 overflow-hidden">
                 <div class="card-body p-4 p-md-5">

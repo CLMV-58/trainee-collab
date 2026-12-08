@@ -1,7 +1,7 @@
 @extends('portal._layouts.main')
 
 @section('content')
-    <div class="container py-4 py-md-5" style="max-width: 1040px;">
+    <div class="container-fluid py-4 py-md-5">
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
             <div>
                 <p class="text-uppercase text-primary fw-semibold small mb-1" style="letter-spacing: 0.05em;">
@@ -10,7 +10,15 @@
                 <h1 class="h3 fw-bold text-dark mb-1">Manage Your Articles</h1>
                 <p class="text-secondary mb-0">Your published articles are visible on the public website.</p>
             </div>
-            <a href="{{ route('portal.articles.deleted') }}" class="btn btn-outline-danger">Archive</a>
+            <a href="{{ route('portal.articles.deleted') }}" class="btn btn-warning d-inline-flex align-items-center gap-2">
+                <i class="bi bi-archive"></i>
+                <span>Archive</span>
+                @if(isset($deleted_articles_count))
+                    <span class="badge bg-warning-subtle text-warning border border-warning-subtle">
+                        {{ $deleted_articles_count }}
+                    </span>
+                @endif
+            </a>
         </div>
 
         <div class="card shadow-sm border-0 mb-4">
