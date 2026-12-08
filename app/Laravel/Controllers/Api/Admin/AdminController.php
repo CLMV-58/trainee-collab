@@ -81,7 +81,7 @@ class AdminController extends Controller
 
     public function destroy(PageRequest $request, int $id)
     {
-        if ((int) $request->user('admin_api')?->getKey() === $id) {
+        if ((int) $request->user('admin-api')?->getKey() === $id) {
             return response()->json([
                 'status' => false,
                 'status_code' => 'ADMIN_DELETE_FORBIDDEN',
