@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    private string $guard = 'admin_api';
+    private string $guard = 'admin-api';
 
     public function login(LoginRequest $request)
     {

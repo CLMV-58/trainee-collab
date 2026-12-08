@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::group(['prefix' => 'cms/about', 'as' => 'cms.about.', 'middleware' => 'api.auth:admin_api'], function () {
+Route::group(['prefix' => 'cms/about', 'as' => 'cms.about.', 'middleware' => 'api.auth:admin-api'], function () {
     Route::post('/', ['as' => 'index', 'uses' => 'Admin\CMS\AboutController@index']);
     Route::post('create', ['as' => 'create', 'uses' => 'Admin\CMS\AboutController@store']);
     Route::post('info/{id}', ['as' => 'info', 'uses' => 'Admin\CMS\AboutController@show']);

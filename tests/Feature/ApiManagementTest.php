@@ -26,7 +26,7 @@ it('lets an authenticated administrator manage users and restore deleted users',
         'email' => 'api-admin@example.test',
         'password' => Hash::make('Password123!'),
     ]);
-    $token = Auth::guard('admin_api')->login($admin);
+    $token = Auth::guard('admin-api')->login($admin);
     Auth::forgetGuards();
 
     $created = $this->withToken($token)->postJson('/api/admin/users/create', [
@@ -67,7 +67,7 @@ it('provides administrator account CRUD and deleted-account restoration', functi
         'email' => 'admin-crud@example.test',
         'password' => Hash::make('Password123!'),
     ]);
-    $token = Auth::guard('admin_api')->login($admin);
+    $token = Auth::guard('admin-api')->login($admin);
     Auth::forgetGuards();
 
     $created = $this->withToken($token)->postJson('/api/admin/admins/create', [
@@ -160,7 +160,7 @@ it('provides CRUD, deleted lists, and restore for each CMS page', function () {
         'email' => 'cms-admin@example.test',
         'password' => Hash::make('Password123!'),
     ]);
-    $token = Auth::guard('admin_api')->login($admin);
+    $token = Auth::guard('admin-api')->login($admin);
     Auth::forgetGuards();
 
     foreach (['home', 'about', 'contact'] as $page) {
@@ -204,7 +204,7 @@ it('creates separate API CMS rows and lets backoffice update the latest row', fu
         'email' => 'cms-latest-admin@example.test',
         'password' => Hash::make('Password123!'),
     ]);
-    $token = Auth::guard('admin_api')->login($admin);
+    $token = Auth::guard('admin-api')->login($admin);
     Auth::forgetGuards();
 
     $tables = [
@@ -258,7 +258,7 @@ it('supports admin article status, contact-message, and password endpoints', fun
         'email' => 'admin-features@example.test',
         'password' => Hash::make('Password123!'),
     ]);
-    $token = Auth::guard('admin_api')->login($admin);
+    $token = Auth::guard('admin-api')->login($admin);
     Auth::forgetGuards();
 
     $user = User::create([
@@ -442,7 +442,7 @@ it('returns the standard API validation response for invalid request data', func
         'email' => 'validation-admin@example.test',
         'password' => Hash::make('Password123!'),
     ]);
-    $token = Auth::guard('admin_api')->login($admin);
+    $token = Auth::guard('admin-api')->login($admin);
     Auth::forgetGuards();
 
     $this->withToken($token)->postJson('/api/admin/admins/create', [

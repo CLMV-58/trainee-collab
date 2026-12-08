@@ -52,7 +52,7 @@ return [
             'driver' => 'jwt',
             'provider' => 'users',
         ],
-        'admin_api' => [
+        'admin-api' => [
             'driver' => 'jwt',
             'provider' => 'admins',
         ],

@@ -154,7 +154,18 @@ class MainController extends Controller
         $image = 'assets/images/home1.svg';
 
         if ($article->filename && $article->getRawOriginal('directory')) {
-            $image = rtrim((string) $article->directory, '/') . '/resized/' . $article->filename;
+            $directory = (string) $article->directory;
+
+            if (($article->source ?? 'file') === 'file') {
+                $localPath = parse_url($directory, PHP_URL_PATH);
+                if (is_string($localPath) && $localPath !== '') {
+                    $directory = $localPath;
+                }
+
+                $directory = '/' . ltrim($directory, '/');
+            }
+
+            $image = rtrim($directory, '/') . '/resized/' . $article->filename;
         }
 
         return [

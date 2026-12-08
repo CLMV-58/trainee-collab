@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::group(['prefix' => 'cms/contact', 'as' => 'cms.contact.', 'middleware' => 'api.auth:admin_api'], function () {
+Route::group(['prefix' => 'cms/contact', 'as' => 'cms.contact.', 'middleware' => 'api.auth:admin-api'], function () {
     Route::post('/', ['as' => 'index', 'uses' => 'Admin\CMS\ContactController@index']);
     Route::post('create', ['as' => 'create', 'uses' => 'Admin\CMS\ContactController@store']);
     Route::post('info/{id}', ['as' => 'info', 'uses' => 'Admin\CMS\ContactController@show']);

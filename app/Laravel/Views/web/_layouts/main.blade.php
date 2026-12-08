@@ -5,7 +5,9 @@
     @include('web._components.metas')
     @include('web._components.styles')
     @yield('page-styles')
-    <link rel="icon" href="{{ asset('assets/images/RTCL.svg') }}?v=1">
+
+    <link rel="icon" type="image/svg+xml" href="{{ asset('assets/images/RTCL.svg') }}?v=2">
+    <title>@yield('title', 'Web')</title>
 </head>
 
 <body class="d-flex flex-column min-vh-100">
