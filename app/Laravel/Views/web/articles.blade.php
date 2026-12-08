@@ -33,7 +33,7 @@
                         <div class="card h-100 text-start shadow-sm border-0">
                             <a href="{{ route('web.article', $article['route_id'] ?? $article['id']) }}"
                                 class="ratio ratio-4x3 bg-light overflow-hidden rounded-top">
-                                <img src="{{ $article['image'] }}" alt="{{ $article['title'] }}">
+                                <img src="{{ asset($article['image']) }}" alt="{{ $article['title'] }}">
                             </a>
                             <div class="card-body d-flex flex-column p-4">
                                 <div class="d-flex align-items-center justify-content-between text-muted small mb-2">
