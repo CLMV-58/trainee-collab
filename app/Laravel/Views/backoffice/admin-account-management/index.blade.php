@@ -4,7 +4,7 @@
     @php
         $total_records = method_exists($records, 'total') ? $records->total() : $records->count();
     @endphp
-    <div class="container py-4 py-md-5">
+    <div class="container-fluid py-4 py-md-5">
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
             <div>
                 <div class="d-flex align-items-center gap-2">
@@ -16,15 +16,30 @@
                 <p class="text-muted small mb-0 mt-1">Manage administrator credentials, access levels, and account details.
                 </p>
             </div>
-            <a href="{{ route('backoffice.admin_account_management.create') }}"
-                class="btn btn-primary d-inline-flex align-items-center justify-content-center gap-2 shadow-sm">
-                <svg width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
-                    <path
-                        d="M8 1a.5.5 0 0 1 .5.5v6h6a.5.5 0 0 1 0 1h-6v6a.5.5 0 0 1-1 0v-6h-6a.5.5 0 0 1 0-1h6v-6A.5.5 0 0 1 8 1" />
-                </svg>
-                <span>Create Admin</span>
-            </a>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ route('backoffice.admin_account_management.create') }}"
+                    class="btn btn-primary d-inline-flex align-items-center justify-content-center gap-2 shadow-sm">
+                    <svg width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                        <path
+                            d="M8 1a.5.5 0 0 1 .5.5v6h6a.5.5 0 0 1 0 1h-6v6a.5.5 0 0 1-1 0v-6h-6a.5.5 0 0 1 0-1h6v-6A.5.5 0 0 1 8 1" />
+                    </svg>
+                    <span>Create Admin</span>
+                </a>
+
+                <a href="#" class="btn btn-warning d-inline-flex align-items-center gap-2">
+                    <i class="bi bi-archive"></i>
+                    <span>Archive</span>
+                    @if(isset($deleted_records))
+                        <span class="badge bg-warning-subtle text-warning border border-warning-subtle">
+                            {{ $deleted_records->total() }}
+                        </span>
+                    @endif
+                </a>
+            </div>
         </div>
+
+        <div class="my-3">@include('backoffice._components.notifications')</div>
 
         <div class="card border-0 shadow-sm">
             <div class="card-header bg-white py-3 border-bottom">

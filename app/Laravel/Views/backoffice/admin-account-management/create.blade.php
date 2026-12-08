@@ -2,7 +2,7 @@
 
 @section('content')
     <main class="flex-fill py-4 py-md-5">
-        <div class="container" style="max-width: 860px;">
+        <div class="container-fluid">
             <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
                 <div>
                     <p class="text-uppercase text-primary fw-semibold small mb-1" style="letter-spacing: 0.05em;">
@@ -25,7 +25,6 @@
             <div class="card shadow-sm border-0 overflow-hidden">
                 <form action="" method="POST">
                     @csrf
-
                     <div class="card-body p-4 p-md-5">
                         <div class="row g-3">
                             <div class="col-md-6">
@@ -35,7 +34,7 @@
                                 <input type="text" class="form-control @error('name') is-invalid @enderror"
                                     id="name" name="name" value="{{ old('name') }}" placeholder="Enter full name">
                                 @error('name')
-                                    <div class="invalid-feedback">{{ $message }}</div>
+                                       <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
 
@@ -44,8 +43,7 @@
                                     Email Address
                                 </label>
                                 <input type="email" class="form-control @error('email') is-invalid @enderror"
-                                    id="email" name="email" value="{{ old('email') }}"
-                                    placeholder="name@example.com">
+                                    id="email" name="email" value="{{ old('email') }}" placeholder="name@example.com">
                                 @error('email')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror

@@ -2,7 +2,7 @@
 
 @section('content')
     <main class="flex-fill py-4 py-md-5">
-        <div class="container" style="max-width: 860px;">
+        <div class="container-fluid">
             <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
                 <div>
                     <p class="text-uppercase text-primary fw-semibold small mb-1" style="letter-spacing: 0.05em;">Account
@@ -21,6 +21,8 @@
                     </a>
                 </div>
             </div>
+
+            <div class="my-3">@include('backoffice._components.notifications')</div>
 
             <div class="card shadow-sm border-0 overflow-hidden">
                 <div class="card-body p-4 p-md-5">

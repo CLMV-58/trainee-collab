@@ -21,7 +21,7 @@
                     </div>
                 </div>
             </div>
-            @include('backoffice._components.notifications')
+
         </div>
     </div>
     @include('backoffice._components.scripts')

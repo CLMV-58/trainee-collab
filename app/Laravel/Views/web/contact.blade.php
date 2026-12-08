@@ -23,7 +23,9 @@
                         <div class="card-body p-4 p-md-5">
                             <h5 class="fw-bold text-dark mb-4">Send a Message</h5>
 
-                            <form action="" method="POST">
+                            <div class="my-3">@include('backoffice._components.notifications')</div>
+
+                            <form method="POST">
                                 @csrf
 
                                 <div class="row g-3 mb-3">
@@ -92,8 +94,6 @@
                     <div class="card shadow-sm border border-secondary border-opacity-10 bg-white bg-opacity-75">
                         <div class="card-body p-4">
                             <h6 class="fw-bold text-dark mb-3">Contact Information</h6>
-
-                            <div class="my-3">@include('backoffice._components.notifications')</div>
                             
                             <div class="d-flex align-items-start gap-3 mb-3">
                                 <div class="rounded bg-primary-subtle text-primary p-2 flex-shrink-0">

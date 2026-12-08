@@ -4,7 +4,7 @@
     @php
         $total_records = method_exists($records, 'total') ? $records->total() : $records->count();
     @endphp
-    <div class="container py-4 py-md-5">
+    <div class="container-fluid py-4 py-md-5">
         <div class="mb-4">
             <div class="d-flex align-items-center gap-2">
                 <h3 class="mb-0 fw-bold text-dark">Article Status Management</h3>
@@ -14,6 +14,37 @@
             </div>
             <p class="text-muted small mb-0 mt-1">Moderate articles by activating or deactivating their public visibility.
             </p>
+            <div class="my-3">@include('backoffice._components.notifications')</div>
+        </div>
+
+        <div class="card-body mb-4 ">
+            <div class="row g-2 align-items-center justify-content-between">
+                <div class="col-9">
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text bg-light border-end-0 text-muted">
+                            <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                            </svg>
+                        </span>
+
+                        <input type="text"
+                            id="articleSearch"
+                            class="form-control border-start-0 px-3"
+                            placeholder="Filter by article title or author..."
+                            aria-label="Filter articles">
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <select class="form-select" id="articleStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="featured">Featured</option>
+                        <option value="not-featured">Not Featured</option>
+                    </select>
+                </div>
+            </div>
         </div>
 
         <div class="card border-0 shadow-sm">
@@ -33,7 +64,7 @@
                         </thead>
                         <tbody>
                             @forelse ($records as $index => $record)
-                                <tr>
+                                <tr class="searchable-article" data-search="{{ strtolower($record->name . ' ' . ($record->user->name ?? 'Unknown Author')) }}">
                                     <td class="ps-4 text-muted">
                                         {{ ($records->currentPage() - 1) * $records->perPage() + $index + 1 }}
                                     </td>
@@ -121,7 +152,7 @@
             </div>
             <div class="d-xl-none p-3">
                 @forelse ($records as $record)
-                    <article class="card border shadow-none mb-3">
+                    <article class="card border shadow-none mb-3 searchable-article" data-search="{{ strtolower($record->name . ' ' . ($record->user->name ?? 'Unknown Author')) }}">>
                         <div class="card-body p-3">
                             <div class="d-flex justify-content-between align-items-start gap-2">
                                 <h5 class="h6 fw-bold text-dark mb-1 text-break">{{ $record->name }}</h5>
@@ -240,5 +271,19 @@
                 });
             });
         });
+
+        const articleSearch = document.getElementById('articleSearch');
+
+        if (articleSearch) {
+            articleSearch.addEventListener('input', function () {
+                const query = this.value.trim().toLowerCase();
+
+                document.querySelectorAll('.searchable-article').forEach(article => {
+                    const text = article.dataset.search || '';
+                    article.classList.toggle('d-none', !text.includes(query));
+                });
+            });
+        }
+
     </script>
 @endsection

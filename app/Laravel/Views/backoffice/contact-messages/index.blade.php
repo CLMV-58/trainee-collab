@@ -4,16 +4,30 @@
     @php
         $total_records = method_exists($records, 'total') ? $records->total() : $records->count();
     @endphp
-    <div class="container py-4 py-md-5">
+    <div class="container-fluid py-4 py-md-5">
         <div class="mb-4">
-            <div class="d-flex align-items-center gap-2">
-                <h3 class="mb-0 fw-bold text-dark">Contact Messages</h3>
-                <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle">
-                    {{ $total_records }} {{ Str::plural('Message', $total_records) }}
-                </span>
+            <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <h3 class="mb-0 fw-bold text-dark">Contact Messages</h3>
+                    <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle">
+                        {{ $total_records }} {{ Str::plural('Message', $total_records) }}
+                    </span>
+                </div>
+
+                <a href="#" class="btn btn-warning d-inline-flex align-items-center gap-2">
+                    <i class="bi bi-archive"></i>
+                    <span>Archive</span>
+                    @if(isset($deleted_records))
+                        <span class="badge bg-warning-subtle text-warning border border-warning-subtle">
+                            {{ $deleted_records->total() }}
+                        </span>
+                    @endif
+                </a>
             </div>
             <p class="text-muted small mb-0 mt-1">View inquiries submitted through the public Contact page.</p>
         </div>
+
+        <div class="my-3">@include('backoffice._components.notifications')</div>
 
         <div class="card border-0 shadow-sm">
             <div class="card-body p-0 d-none d-xl-block">

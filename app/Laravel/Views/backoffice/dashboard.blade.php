@@ -1,6 +1,7 @@
 @extends('backoffice._layouts.main')
 
 @section('content')
+
     @php
         $totalArticles = max(1, (int) ($stats['total_articles'] ?? 0));
         $activePct = round((($stats['active_articles'] ?? 0) / $totalArticles) * 100, 1);
@@ -34,7 +35,6 @@
                     </div>
                 </div>
             </div>
-
             {{-- Box 2: Key Metrics + Visual Article Breakdown --}}
             <div class="border rounded-3 p-3 p-md-4">
                 <div class="row g-3 text-center text-sm-start border-bottom pb-3 mb-3">
@@ -75,6 +75,7 @@
                                 class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">{{ $stats['site_status'] }}</span>
                             <span class="text-secondary small">All pages active</span>
                         </div>
+
                     </div>
                 </div>
 

@@ -1,7 +1,7 @@
 @extends('backoffice._layouts.main')
 
 @section('content')
-    <div class="container py-4 py-md-5" style="max-width: 960px;">
+    <div class="container-fluid py-4 py-md-5">
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
             <div>
                 <p class="text-uppercase text-primary fw-semibold small mb-1" style="letter-spacing: 0.05em;">
@@ -23,6 +23,8 @@
                 </a>
             </div>
         </div>
+
+        <div class="my-3">@include('backoffice._components.notifications')</div>
 
         <div class="card shadow-sm border-0 overflow-hidden">
             <form action="" method="POST">

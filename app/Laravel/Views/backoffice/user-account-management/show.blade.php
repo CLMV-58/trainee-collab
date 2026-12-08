@@ -2,7 +2,7 @@
 
 @section('content')
     <main class="flex-fill py-4 py-md-5">
-        <div class="container" style="max-width: 860px;">
+        <div class="container-fluid">
             <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
                 <div>
                     <p class="text-uppercase text-primary fw-semibold small mb-1" style="letter-spacing: 0.05em;">

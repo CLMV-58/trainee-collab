@@ -15,6 +15,7 @@ class MainController extends Controller
     public function index(PageRequest $request)
     {
         $this->data['page_title'] = "Dashboard";
+
         $this->data['stats'] = [
             'admin_accounts' => Admin::count(),
             'user_accounts' => User::count(),

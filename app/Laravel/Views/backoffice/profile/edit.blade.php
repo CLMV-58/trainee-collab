@@ -2,7 +2,7 @@
 
 @section('content')
     <main class="flex-fill py-4 py-md-5">
-        <div class="container" style="max-width: 860px;">
+        <div class="container-fluid">
             <div class="mb-4">
                 <p class="text-uppercase text-primary fw-semibold small mb-1">Account settings</p>
                 <h1 class="h3 fw-bold text-dark mb-1">Edit Admin Profile</h1>
