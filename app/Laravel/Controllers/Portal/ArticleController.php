@@ -23,6 +23,17 @@ class ArticleController extends Controller
         return view('portal.articles', $this->data);
     }
 
+    public function deleted(PageRequest $request)
+    {
+        $this->data['page_title'] = 'Archived Articles';
+        $this->data['articles'] = Article::onlyTrashed()
+            ->where('user_id', Auth::guard('user')->id())
+            ->orderByDesc('deleted_at')
+            ->get();
+
+        return view('portal.articles_deleted', $this->data);
+    }
+
     public function store(ArticleRequest $request)
     {
         $user_id = Auth::guard('user')->id();
@@ -101,6 +112,32 @@ class ArticleController extends Controller
         session()->flash('notification-msg', 'Article successfully deleted.');
 
         return redirect()->route('portal.articles.index');
+    }
+    
+    public function restore(PageRequest $request, $id)
+    {
+        DB::beginTransaction();
+
+        try {
+            $article = Article::onlyTrashed()
+                ->where('user_id', Auth::guard('user')->id())
+                ->findOrFail($id);
+            $article->restore();
+
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            session()->flash('notification-status', 'failed');
+            session()->flash('notification-msg', 'An error occurred while restoring the article. Please try again.');
+
+            return redirect()->route('portal.articles.deleted');
+        }
+
+        session()->flash('notification-status', 'success');
+        session()->flash('notification-msg', 'Article successfully restored.');
+
+        return redirect()->route('portal.articles.deleted');
     }
 
     private function set_article_image(Article $article, ArticleRequest $request): void

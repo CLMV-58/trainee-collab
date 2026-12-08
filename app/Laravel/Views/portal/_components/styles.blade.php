@@ -1,8 +1,15 @@
 <style>
     :root {
-        --rtcl-primary: #0d6efd;
-        --rtcl-border: rgba(108, 117, 125, 0.18);
-        --rtcl-surface: rgba(255, 255, 255, 0.78);
+        --rtcl-primary: #3157d5;
+        --rtcl-primary-dark: #2445b5;
+        --rtcl-primary-soft: #eef2ff;
+        --rtcl-ink: #172033;
+        --rtcl-muted: #687386;
+        --rtcl-border: #e5e9f0;
+        --rtcl-page: #f5f7fb;
+        --rtcl-surface: #ffffff;
+        --rtcl-radius: 14px;
+        --rtcl-shadow: 0 4px 18px rgba(20, 35, 70, .045);
     }
 
     body {
